@@ -60,7 +60,7 @@ export function Hero() {
         </div>
         </div>
 
-        <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch sm:gap-4">
+        <div className="relative flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <Link
             href="/contact"
             className={cn(
@@ -70,6 +70,9 @@ export function Hero() {
           >
             ご家族の相談（無料）
           </Link>
+          <div className="pointer-events-none ml-auto mr-4 flex justify-end sm:mr-8" aria-hidden>
+            <Image src="/ritanowa-kuwagata.svg" alt="" width={250} height={200} unoptimized className="h-auto w-24 rotate-[-12deg] sm:w-32 lg:w-40" />
+          </div>
         </div>
 
         <nav
