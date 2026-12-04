@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { RevealSection } from "@/components/motion/RevealSection";
-import { SectionTitle } from "@/components/SectionTitle";
 import { director } from "@/lib/staff-data";
 
 export function DirectorMessage() {
@@ -11,14 +10,14 @@ export function DirectorMessage() {
       className="bg-[color-mix(in_srgb,var(--ritanowa-sand)_30%,var(--background))] py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 md:px-8">
-        <div className="relative">
-          <Image src="/ritanowa-yellow-drawing.svg" alt="" width={1040} height={760} unoptimized className="pointer-events-none absolute -left-8 -top-12 hidden h-auto w-[calc((100%_-_44rem)/2)] xl:block 2xl:-left-24 2xl:w-72" />
-        <SectionTitle
-          eyebrow="Message"
-          title="代表挨拶"
-          lead="お子さまとご家族に寄り添い、地域の小児精神科訪問看護を誠実に支えます。"
-        />
-          <Image src="/ritanowa-yellow-drawing.svg" alt="" width={1040} height={760} unoptimized className="pointer-events-none mt-3 h-auto w-40 xl:hidden" />
+        <div className="mx-auto max-w-3xl px-4 text-center">
+          <p className="text-sm font-semibold tracking-wide text-[var(--ritanowa-gold)] sm:text-base md:text-lg">Message</p>
+          <div className="relative mt-3 inline-block sm:mt-4">
+            <Image src="/ritanowa-yellow-drawing.svg" alt="" width={1040} height={760} unoptimized className="pointer-events-none absolute right-full top-1/2 mr-6 hidden h-auto w-44 -translate-y-1/2 lg:block xl:w-56" />
+            <h2 className="text-balance text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl md:text-4xl">代表挨拶</h2>
+          </div>
+          <p className="mt-3 text-pretty text-base leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg md:text-xl">お子さまとご家族に寄り添い、地域の小児精神科訪問看護を誠実に支えます。</p>
+          <Image src="/ritanowa-yellow-drawing.svg" alt="" width={1040} height={760} unoptimized className="pointer-events-none mt-2 h-auto w-24 lg:hidden" />
         </div>
 
         <div className="mt-12 flex flex-col gap-10 md:mt-16 md:flex-row md:items-start md:gap-12 lg:gap-16">
