@@ -12,7 +12,7 @@ const heroImage =
 
 export function Hero() {
   return (
-    <RevealSection className="relative overflow-hidden">
+    <RevealSection className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <Image
           src={heroImage}
@@ -23,7 +23,7 @@ export function Hero() {
           sizes="100vw"
         />
         <div
-          className="absolute inset-0 bg-[color-mix(in_srgb,var(--background)_78%,transparent)] md:bg-transparent md:bg-gradient-to-br md:from-[color-mix(in_srgb,var(--background)_85%,transparent)] md:via-[color-mix(in_srgb,var(--ritanowa-sand)_50%,transparent)] md:to-[color-mix(in_srgb,var(--ritanowa-terracotta)_22%,transparent)]"
+          className="absolute inset-0 bg-[color-mix(in_srgb,var(--background)_78%,transparent)] md:bg-transparent md:bg-gradient-to-br md:from-[color-mix(in_srgb,var(--background)_85%,transparent)] md:via-[color-mix(in_srgb,var(--ritanowa-sand)_50%,transparent)] md:to-[color-mix(in_srgb,var(--ritanowa-sand)_28%,transparent)]"
           aria-hidden
         />
       </div>
@@ -35,7 +35,9 @@ export function Hero() {
         <CircleRing size={140} strokeWidth={2} />
       </div>
 
-      <div className="mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-8 px-4 py-16 sm:gap-10 sm:py-20 md:gap-14 md:px-8 md:py-32">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-32 bg-gradient-to-t from-[#faf5ec]/80 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute right-4 top-8 -z-[1] h-24 w-24 rounded-full bg-[#e8d9b4]/30 blur-xl md:right-12 md:h-40 md:w-40" />
+      <div className="relative mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-8 px-4 py-16 sm:gap-10 sm:py-20 md:gap-14 md:px-8 md:py-32">
         <div className="max-w-3xl min-w-0 space-y-4 sm:space-y-6">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_88%,#fff)] px-3.5 py-1 text-sm font-bold tracking-wide text-white shadow-sm sm:px-4 sm:text-base">
@@ -73,6 +75,10 @@ export function Hero() {
           >
             ご家族の相談（無料）
           </Link>
+        </div>
+
+        <div className="pointer-events-none flex justify-end md:absolute md:bottom-24 md:right-8" aria-hidden>
+          <Image src="/ritanowa-handwriting.svg" alt="" width={1110} height={408} unoptimized className="h-auto w-40 rotate-[-4deg] opacity-70 sm:w-52 lg:w-64" />
         </div>
 
         <nav
