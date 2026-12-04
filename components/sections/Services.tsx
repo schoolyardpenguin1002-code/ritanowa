@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   BookOpen,
@@ -50,11 +51,15 @@ export function Services() {
   return (
     <RevealSection id="services" className="py-16 md:py-24 lg:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
+        <div className="relative">
+          <Image src="/ritanowa-jellyfish.svg" alt="" width={1080} height={720} unoptimized className="pointer-events-none absolute -right-4 -top-12 hidden h-auto w-[calc((100%_-_48rem)/2)] xl:block 2xl:-right-24 2xl:w-72" />
         <SectionTitle
           eyebrow="Services"
           title="小児精神科訪問看護でできること"
           lead="医師の指示とケアプランに基づき、お子さまの在宅療養とご家族の暮らしを支えます。"
         />
+          <Image src="/ritanowa-jellyfish.svg" alt="" width={1080} height={720} unoptimized className="pointer-events-none ml-auto mt-3 h-auto w-40 xl:hidden" />
+        </div>
 
         <RevealRingList className="mt-16 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
           {services.map((s) => (
