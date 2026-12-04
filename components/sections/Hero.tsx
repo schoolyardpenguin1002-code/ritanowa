@@ -72,6 +72,10 @@ export function Hero() {
           </Link>
         </div>
 
+        <div className="pointer-events-none flex justify-start px-3" aria-hidden>
+          <Image src="/ritanowa-faces.svg" alt="" width={1060} height={660} unoptimized className="h-auto w-36 rotate-[5deg] sm:w-44 lg:w-52" />
+        </div>
+
         <nav
           aria-label="主要ガイド"
           className="flex flex-wrap gap-x-4 gap-y-2 border-t border-foreground/10 pt-5 text-sm sm:gap-x-6 sm:pt-6 sm:text-base"
