@@ -11,11 +11,15 @@ export function DirectorMessage() {
       className="bg-[color-mix(in_srgb,var(--ritanowa-sand)_30%,var(--background))] py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 md:px-8">
+        <div className="relative">
+          <Image src="/ritanowa-yellow-drawing.svg" alt="" width={1040} height={760} unoptimized className="pointer-events-none absolute -left-8 -top-12 hidden h-auto w-[calc((100%_-_44rem)/2)] xl:block 2xl:-left-24 2xl:w-72" />
         <SectionTitle
           eyebrow="Message"
           title="代表挨拶"
           lead="お子さまとご家族に寄り添い、地域の小児精神科訪問看護を誠実に支えます。"
         />
+          <Image src="/ritanowa-yellow-drawing.svg" alt="" width={1040} height={760} unoptimized className="pointer-events-none mt-3 h-auto w-40 xl:hidden" />
+        </div>
 
         <div className="mt-12 flex flex-col gap-10 md:mt-16 md:flex-row md:items-start md:gap-12 lg:gap-16">
           <div className="mx-auto w-full max-w-sm shrink-0 md:mx-0 md:w-[min(100%,380px)]">
