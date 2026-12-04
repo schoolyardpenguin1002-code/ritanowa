@@ -19,7 +19,7 @@ export function SpecialtyPillars() {
           lead="りたのわは、お子さまのこころと暮らしに焦点を当てた小児精神科の訪問看護ステーションです。発達の特性、不登校、ご家族の負担など、ご家庭の文脈で伴走します。"
         />
         <div className="pointer-events-none mt-2 flex justify-end md:absolute md:right-0 md:top-3 md:mt-0" aria-hidden>
-          <Image src="/ritanowa-kuwagata.svg" alt="" width={250} height={200} unoptimized className="h-auto w-20 rotate-[-12deg] md:w-28 lg:w-36" />
+          <Image src="/ritanowa-kuwagata.svg" alt="" width={250} height={200} unoptimized className="h-auto w-20 rotate-[-40deg] md:w-28 lg:w-36" />
         </div>
         </div>
 
