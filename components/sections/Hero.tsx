@@ -7,8 +7,7 @@ import { buttonVariants } from "@/lib/button-variants";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-const heroImage =
-  "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=2000&q=80";
+const heroImage = "/ritanowa-hero.png";
 
 export function Hero() {
   return (
@@ -19,11 +18,11 @@ export function Hero() {
           alt=""
           fill
           priority
-          className="object-cover"
+          className="object-cover object-center md:object-right"
           sizes="100vw"
         />
         <div
-          className="absolute inset-0 bg-[color-mix(in_srgb,var(--background)_78%,transparent)] md:bg-transparent md:bg-gradient-to-br md:from-[color-mix(in_srgb,var(--background)_85%,transparent)] md:via-[color-mix(in_srgb,var(--ritanowa-sand)_50%,transparent)] md:to-[color-mix(in_srgb,var(--ritanowa-sand)_28%,transparent)]"
+          className="absolute inset-0 bg-[color-mix(in_srgb,var(--background)_78%,transparent)] md:bg-transparent md:bg-gradient-to-br md:from-[color-mix(in_srgb,var(--background)_85%,transparent)] md:via-[color-mix(in_srgb,var(--background)_70%,transparent)] md:to-[color-mix(in_srgb,var(--ritanowa-sand)_28%,transparent)]"
           aria-hidden
         />
       </div>
@@ -77,8 +76,8 @@ export function Hero() {
           </Link>
         </div>
 
-        <div className="pointer-events-none flex justify-end md:absolute md:bottom-24 md:right-8" aria-hidden>
-          <Image src="/ritanowa-handwriting.svg" alt="" width={1110} height={408} unoptimized className="h-auto w-40 rotate-[-4deg] opacity-70 sm:w-52 lg:w-64" />
+        <div className="pointer-events-none flex justify-end " aria-hidden>
+          <Image src="/ritanowa-handwriting.svg" alt="" width={1110} height={408} unoptimized className="h-auto w-72 max-w-full rotate-[-4deg] opacity-90 sm:w-96 lg:w-[32rem]" />
         </div>
 
         <nav
