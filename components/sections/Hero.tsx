@@ -12,20 +12,7 @@ const heroImage = "/ritanowa-hero.png";
 export function Hero() {
   return (
     <RevealSection className="relative isolate overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <Image
-          src={heroImage}
-          alt=""
-          fill
-          priority
-          className="object-cover object-center md:object-right"
-          sizes="100vw"
-        />
-        <div
-          className="absolute inset-0 bg-[color-mix(in_srgb,var(--background)_78%,transparent)] md:bg-transparent md:bg-gradient-to-br md:from-[color-mix(in_srgb,var(--background)_85%,transparent)] md:via-[color-mix(in_srgb,var(--background)_70%,transparent)] md:to-[color-mix(in_srgb,var(--ritanowa-sand)_28%,transparent)]"
-          aria-hidden
-        />
-      </div>
+      <div className="absolute inset-0 -z-10 bg-[var(--background)]" aria-hidden />
 
       <div className="pointer-events-none absolute -left-16 top-24 hidden text-[var(--ritanowa-gold)] opacity-40 sm:block md:top-32">
         <CircleRing size={180} strokeWidth={3} />
@@ -74,6 +61,18 @@ export function Hero() {
           >
             ご家族の相談（無料）
           </Link>
+        </div>
+
+        <div className="relative w-full overflow-hidden rounded-3xl bg-[var(--background)]">
+          <Image
+            src={heroImage}
+            alt="子どもたちの写真"
+            width={1536}
+            height={1024}
+            priority
+            className="h-auto w-full object-contain"
+            sizes="(min-width: 1152px) 1088px, 100vw"
+          />
         </div>
 
         <div className="pointer-events-none flex justify-end " aria-hidden>
