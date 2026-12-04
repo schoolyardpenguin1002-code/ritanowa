@@ -12,7 +12,10 @@ const heroImage = "/ritanowa-hero.png";
 export function Hero() {
   return (
     <RevealSection className="relative isolate overflow-hidden">
-      <div className="absolute inset-0 -z-10 bg-[var(--background)]" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-[var(--background)]" aria-hidden>
+        <Image src={heroImage} alt="" fill priority className="object-contain object-top lg:object-center" sizes="100vw" />
+        <div className="absolute inset-0 bg-[color-mix(in_srgb,var(--background)_65%,transparent)] lg:bg-gradient-to-r lg:from-[color-mix(in_srgb,var(--background)_88%,transparent)] lg:via-[color-mix(in_srgb,var(--background)_55%,transparent)] lg:to-transparent" />
+      </div>
 
       <div className="pointer-events-none absolute -left-16 top-24 hidden text-[var(--ritanowa-gold)] opacity-40 sm:block md:top-32">
         <CircleRing size={180} strokeWidth={3} />
@@ -67,18 +70,6 @@ export function Hero() {
           >
             ご家族の相談（無料）
           </Link>
-        </div>
-
-        <div className="relative w-full overflow-hidden rounded-3xl bg-[var(--background)]">
-          <Image
-            src={heroImage}
-            alt="子どもたちの写真"
-            width={1536}
-            height={1024}
-            priority
-            className="h-auto w-full object-contain"
-            sizes="(min-width: 1152px) 1088px, 100vw"
-          />
         </div>
 
         <nav
