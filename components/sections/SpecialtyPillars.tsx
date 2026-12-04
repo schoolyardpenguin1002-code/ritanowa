@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { RevealRingList } from "@/components/motion/RevealRingList";
 import { RevealSection } from "@/components/motion/RevealSection";
 import { SectionTitle } from "@/components/SectionTitle";
@@ -11,11 +12,16 @@ export function SpecialtyPillars() {
       className="border-b border-border/50 bg-background py-16 md:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
+        <div className="relative">
         <SectionTitle
           eyebrow="Pediatric × Mental health"
           title={`${siteConfig.specialtyCross}の訪問看護`}
           lead="りたのわは、お子さまのこころと暮らしに焦点を当てた小児精神科の訪問看護ステーションです。発達の特性、不登校、ご家族の負担など、ご家庭の文脈で伴走します。"
         />
+        <div className="pointer-events-none mt-2 flex justify-end md:absolute md:right-0 md:top-3 md:mt-0" aria-hidden>
+          <Image src="/ritanowa-kuwagata.svg" alt="" width={250} height={200} unoptimized className="h-auto w-20 rotate-[-12deg] md:w-28 lg:w-36" />
+        </div>
+        </div>
 
         <div
           className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:mt-10"
