@@ -39,7 +39,6 @@ export function Hero() {
             <span className="text-sm font-semibold text-[var(--ritanowa-blue)] sm:text-base">
               訪問看護
             </span>
-            <Image src="/ritanowa-kuwagata.svg" alt="" width={250} height={200} unoptimized className="pointer-events-none ml-2 h-auto w-16 shrink-0 rotate-[-12deg] sm:w-24 lg:w-28" />
           </div>
           <p className="text-base font-semibold tracking-wide text-[var(--ritanowa-blue)] sm:text-lg md:text-xl">
             {siteConfig.concept}
