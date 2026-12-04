@@ -14,7 +14,7 @@ export function ConcernGateway() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
         <div className="relative">
-          <Image src="/ritanowa-faces-upright.svg" alt="" width={1080} height={670} unoptimized className="pointer-events-none absolute -left-4 top-1 hidden h-auto w-[calc((100%_-_48rem)/2)] max-w-64 rotate-[-5deg] xl:block 2xl:-left-20 2xl:w-64" />
+          <Image src="/ritanowa-faces-upright.svg" alt="" width={1080} height={670} unoptimized className="pointer-events-none absolute -left-4 -top-8 hidden h-auto w-[calc((100%_-_48rem)/2)] max-w-64 rotate-[-5deg] xl:block 2xl:-left-20 2xl:w-64" />
         <SectionTitle
           eyebrow="For children & families"
           title="こんなことで困っていませんか"
