@@ -15,13 +15,15 @@ type Props = {
   searchParams: Promise<{ category?: string; sort?: string }>;
 };
 
-/** カテゴリごとの「サムネ」タイルの下地色（やわらかい色をローテーション） */
-const CATEGORY_TINTS = [
-  "color-mix(in srgb, var(--ritanowa-sand) 55%, var(--background))",
-  "color-mix(in srgb, var(--ritanowa-sage-light) 45%, var(--background))",
-  "color-mix(in srgb, var(--ritanowa-terracotta) 14%, var(--background))",
-  "color-mix(in srgb, var(--ritanowa-gold) 16%, var(--background))",
-] as const;
+/** カテゴリごとに固定した淡い背景色 */
+const CATEGORY_TINTS: Record<string, string> = {
+  "発達特性": "#DDECF8",
+  "ご家族向け": "#F7DFE7",
+  "不登校・学校生活": "#DFEDE0",
+  "家庭での関わり方": "#FFF0C9",
+  "訪問看護・連携": "#EAE1F5",
+  "制度・相談先": "#EFE5D8",
+};
 
 export default async function BlogPage({ searchParams }: Props) {
   const { category, sort } = await searchParams;
@@ -103,11 +105,7 @@ export default async function BlogPage({ searchParams }: Props) {
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((item) => {
-            const tint =
-              CATEGORY_TINTS[
-                categories.indexOf(item.frontmatter.category) %
-                  CATEGORY_TINTS.length
-              ];
+            const tint = CATEGORY_TINTS[item.frontmatter.category] ?? "#F0ECE7";
             return (
               <li key={item.slug} className="h-full">
                 <Link
@@ -116,7 +114,7 @@ export default async function BlogPage({ searchParams }: Props) {
                 >
                   <div
                     className="flex min-h-36 items-center p-5"
-                    style={{ background: tint }}
+                    style={{ background: tint, color: "#393632" }}
                   >
                     <h2 className="text-lg font-bold leading-snug">
                       {item.frontmatter.title}
