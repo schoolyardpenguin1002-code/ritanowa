@@ -21,10 +21,11 @@ export function RepresentativeNurseIntro() {
           title="管理者／代表看護師"
           lead="訪問看護の現場をまとめる代表看護師をご紹介します。"
         />
-          <Image src="/ritanowa-manager-face.svg" alt="" width={320} height={190} unoptimized className="pointer-events-none ml-auto mt-2 h-auto w-36 xl:absolute xl:right-0 xl:-top-6 xl:mt-0 xl:w-52" />
+          <Image src="/ritanowa-manager-face.svg" alt="" width={320} height={190} unoptimized className="pointer-events-none absolute right-0 -top-8 hidden h-auto w-40 xl:block xl:w-52" />
         </div>
-        <div className="mt-10 md:mt-14">
+        <div className="relative mt-10 md:mt-14">
           <RepresentativeNurseCard nurse={representativeNurse} showStaffLink />
+          <Image src="/ritanowa-manager-face.svg" alt="" width={320} height={190} unoptimized className="pointer-events-none ml-auto mt-2 h-auto w-24 sm:w-28 xl:hidden" />
         </div>
         <div className="mt-8 flex justify-center">
           <Link
