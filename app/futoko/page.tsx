@@ -22,7 +22,8 @@ export default function FutokoPage() {
   return (
     <SiteLayout>
       <header className="border-b border-border/60 bg-gradient-to-b from-[color-mix(in_srgb,var(--ritanowa-sage-light)_40%,var(--background))] to-[var(--background)] px-4 py-16 md:px-8 md:py-24">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto grid max-w-5xl items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
+        <div className="min-w-0 text-center">
           <p className="text-sm font-semibold tracking-widest text-[var(--ritanowa-sage-deep)]">
             不登校のお子さまとご家族へ
           </p>
@@ -34,6 +35,18 @@ export default function FutokoPage() {
           <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
             りたのわは、不登校のお子さまとご家族への支援に力を入れている、高崎市の訪問看護ステーションです。学校に行けなくても、支援は家に来られます。
           </p>
+        </div>
+          <svg aria-hidden="true" viewBox="0 0 180 150" className="pointer-events-none mx-auto h-auto w-24 shrink-0 sm:w-32 lg:w-40" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M38 65 L42 127 L139 130 L143 65" fill="#f4d981" fillOpacity=".35" stroke="#d4a64b" strokeWidth="4"/>
+            <path d="M19 70 L87 16 L158 68 L19 70Z" fill="#d98879" fillOpacity=".35" stroke="#c96d60" strokeWidth="5"/>
+            <path d="M25 66 L88 22 L151 66 M39 64 L87 31 L138 64 M51 65 L88 42 L123 65" stroke="#c96d60" strokeWidth="2.5" opacity=".7"/>
+            <path d="M47 76 L49 121 M54 74 L56 125 M61 78 L64 123 M131 76 L134 122" stroke="#e2bd5e" strokeWidth="3" opacity=".65"/>
+            <path d="M54 83 L77 82 L78 105 L53 104Z M65 83 L65 104 M54 94 L77 94" stroke="#729cb4" strokeWidth="3"/>
+            <path d="M108 82 L130 84 L129 105 L107 104Z M119 83 L118 105 M108 94 L129 95" stroke="#729cb4" strokeWidth="3"/>
+            <path d="M85 127 L84 98 Q94 91 103 98 L104 128" fill="#bc9168" fillOpacity=".3" stroke="#ad805b" strokeWidth="3.5"/>
+            <path d="M98 113 l1 1" stroke="#ad805b" strokeWidth="4"/>
+            <path d="M12 134 Q49 130 82 134 T166 132 M22 132 l-4 -12 m4 12 l7 -10 M151 132 l-5 -12 m5 12 l8 -11" stroke="#8ba36c" strokeWidth="3"/>
+          </svg>
         </div>
       </header>
 
