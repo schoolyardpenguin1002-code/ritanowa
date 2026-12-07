@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MapPin, Building2, BookOpen, Phone, ExternalLink } from "lucide-react";
 
 import { RevealSection } from "@/components/motion/RevealSection";
 import { SiteLayout } from "@/components/layout/SiteLayout";
@@ -77,25 +78,25 @@ export default function ResourcesPage() {
         description="群馬・高崎で、お子さまの発達・不登校・こころの不調に悩むご家族のための相談窓口と制度をまとめました。※2026年8月時点の情報です。最新の受付時間などは各機関にご確認ください。"
       />
 
-      <RevealSection className="mx-auto max-w-3xl space-y-12 px-4 py-12 text-lg leading-relaxed md:px-8 md:py-16">
-        <nav aria-label="ページ内メニュー" className="flex flex-wrap gap-2">
+      <RevealSection className="mx-auto max-w-4xl space-y-10 px-4 py-12 text-lg leading-relaxed md:px-8 md:py-16">
+        <nav aria-label="ページ内メニュー" className="grid grid-cols-2 gap-3">
           {[
             ["#madoguchi-takasaki", "高崎市の窓口"],
             ["#madoguchi-gunma", "群馬県の窓口"],
             ["#seido", "制度"],
             ["#kinkyu", "緊急のとき"],
-          ].map(([href, label]) => (
+          ].map(([href, label], i) => { const Icon = [MapPin, Building2, BookOpen, Phone][i]; return (
             <a
               key={href}
               href={href}
-              className="rounded-full border border-border bg-card px-4 py-2 text-base font-medium hover:bg-secondary"
+              className={cn("flex min-h-14 items-center gap-2 rounded-2xl border border-border/60 px-3 py-3 text-base font-medium dark:bg-card", ["bg-[#e8efe4]","bg-[#e7eef3]","bg-[#f5ecd9]","bg-[#f5e5e4]"][i])}
             >
-              {label}
+              <Icon aria-hidden className="size-5 shrink-0" />{label}
             </a>
-          ))}
+          ); })}
         </nav>
 
-        <section className="space-y-3 rounded-3xl border border-[var(--ritanowa-terracotta)]/40 bg-card p-6 shadow-sm md:p-8">
+        <section className="space-y-3 rounded-3xl border border-border/60 bg-[#e8efe4] dark:bg-card p-6 shadow-sm md:p-8">
           <h2 className="text-xl font-bold">どこに相談したらいいか迷ったら</h2>
           <p className="text-base text-muted-foreground">
             「うちの場合はどこ？」という段階で大丈夫です。{siteConfig.nameShort}
@@ -120,14 +121,14 @@ export default function ResourcesPage() {
         </section>
 
         <section id="madoguchi-takasaki" className="scroll-mt-24 space-y-4">
-          <h2 className="text-2xl font-bold">高崎市の相談窓口</h2>
+          <h2 className="flex items-center gap-2 rounded-xl bg-[#e8efe4] p-3 text-2xl font-bold dark:bg-card"><MapPin aria-hidden className="size-6" />高崎市の相談窓口</h2>
           <div className="space-y-4">
             {TAKASAKI.map((r) => (
               <div key={r.name} className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm">
                 <h3 className="text-lg font-bold">{r.name}</h3>
                 {r.tel ? (
                   <p className="mt-1 text-base font-semibold text-[var(--ritanowa-terracotta)]">
-                    TEL: {r.tel}
+                    <a href={`tel:${r.tel}`} className="inline-flex min-h-10 items-center gap-2 underline-offset-4 hover:underline"><Phone aria-hidden className="size-4" />TEL: {r.tel}</a>
                   </p>
                 ) : null}
                 <p className="mt-1 text-base text-muted-foreground">{r.body}</p>
@@ -135,9 +136,9 @@ export default function ResourcesPage() {
                   href={r.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-block text-sm text-muted-foreground underline underline-offset-4"
+                  className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-xl border border-border/60 px-3 text-sm font-medium text-muted-foreground hover:bg-muted"
                 >
-                  公式ページを見る
+                  公式ページを見る<ExternalLink aria-hidden className="size-4" />
                 </a>
               </div>
             ))}
@@ -145,22 +146,22 @@ export default function ResourcesPage() {
         </section>
 
         <section id="madoguchi-gunma" className="scroll-mt-24 space-y-4">
-          <h2 className="text-2xl font-bold">群馬県の相談窓口</h2>
+          <h2 className="flex items-center gap-2 rounded-xl bg-[#e7eef3] p-3 text-2xl font-bold dark:bg-card"><Building2 aria-hidden className="size-6" />群馬県の相談窓口</h2>
           <div className="space-y-4">
             {GUNMA.map((r) => (
               <div key={r.name} className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm">
                 <h3 className="text-lg font-bold">{r.name}</h3>
                 <p className="mt-1 text-base font-semibold text-[var(--ritanowa-terracotta)]">
-                  TEL: {r.tel}
+                  <a href={`tel:${r.tel}`} className="inline-flex min-h-10 items-center gap-2 underline-offset-4 hover:underline"><Phone aria-hidden className="size-4" />TEL: {r.tel}</a>
                 </p>
                 <p className="mt-1 text-base text-muted-foreground">{r.body}</p>
                 <a
                   href={r.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-block text-sm text-muted-foreground underline underline-offset-4"
+                  className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-xl border border-border/60 px-3 text-sm font-medium text-muted-foreground hover:bg-muted"
                 >
-                  公式ページを見る
+                  公式ページを見る<ExternalLink aria-hidden className="size-4" />
                 </a>
               </div>
             ))}
@@ -168,7 +169,7 @@ export default function ResourcesPage() {
         </section>
 
         <section id="seido" className="scroll-mt-24 space-y-4">
-          <h2 className="text-2xl font-bold">知っておきたい制度</h2>
+          <h2 className="flex items-center gap-2 rounded-xl bg-[#f5ecd9] p-3 text-2xl font-bold dark:bg-card"><BookOpen aria-hidden className="size-6" />知っておきたい制度</h2>
           <div className="space-y-4">
             {SYSTEMS.map((s) => (
               <div key={s.name} className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm">
@@ -183,7 +184,7 @@ export default function ResourcesPage() {
           </p>
         </section>
 
-        <section id="kinkyu" className="scroll-mt-24 space-y-3 rounded-3xl bg-[color-mix(in_srgb,var(--ritanowa-sand)_45%,var(--background))] p-6 md:p-8">
+        <section id="kinkyu" className="scroll-mt-24 space-y-3 rounded-3xl bg-[#f5e5e4] dark:bg-card p-6 md:p-8">
           <h2 className="text-xl font-bold">緊急のとき</h2>
           <p className="text-base text-muted-foreground">
             命の危険があるときは、ためらわず119番へ。つらい気持ちの相談は、こころの健康相談統一ダイヤル（0570-064-556）が利用できます。
