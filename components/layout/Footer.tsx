@@ -22,6 +22,19 @@ export function Footer() {
       id="contact"
       className="border-t border-border/70 bg-[color-mix(in_srgb,var(--ritanowa-sand)_35%,var(--background))] py-16 md:py-24"
     >
+      <div aria-hidden="true" className="pointer-events-none mx-auto mb-8 max-w-6xl px-4">
+        <svg viewBox="0 0 720 100" className="h-24 w-full sm:h-32" preserveAspectRatio="xMidYMid meet" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M0 89 Q90 78 180 89 T360 89 T540 89 T720 89 V100 H0Z" fill="#dce5d1"/>
+          {[{x:45,y:40,c:"#e58a9e",s:1},{x:120,y:59,c:"#efbc45",s:.72},{x:200,y:46,c:"#ae8bc5",s:.9},{x:520,y:55,c:"#e3b879",s:.8},{x:600,y:36,c:"#e58a9e",s:1.1},{x:675,y:57,c:"#efbc45",s:.75}].map(({x,y,c,s}) => (
+            <g key={x} transform={`translate(${x} ${y}) scale(${s})`}>
+              <path d="M0 9 Q-4 25 1 48 M0 32 Q-23 14 -18 29 Q-12 39 0 35 M0 39 Q20 20 19 31 Q17 42 0 43" stroke="#8da67b" strokeWidth="3"/>
+              <path d="M-4 -5 Q-20 -22 -8 -24 Q3 -25 4 -9 Q13 -25 23 -14 Q28 -4 10 2 Q26 7 15 17 Q4 23 0 9 Q-9 24 -20 13 Q-27 3 -9 0 Q-26 -7 -17 -15 Q-9 -18 -4 -5Z" stroke={c} strokeWidth="3" fill={c} fillOpacity=".85"/>
+              <path d="M-5 0 Q0 -7 6 -2 Q9 6 1 7 Q-6 7 -5 0Z" fill="#d6a64e"/>
+            </g>
+          ))}
+          <path d="M15 91 l-5 -13 m5 13 l7 -10 M260 91 l-6 -14 m6 14 l8 -11 M335 91 l-5 -12 m5 12 l7 -16 M400 91 l-7 -14 m7 14 l8 -10 M465 91 l-5 -12 m5 12 l7 -15 M700 91 l-5 -14" stroke="#99ad83" strokeWidth="2.5"/>
+        </svg>
+      </div>
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-5 md:grid-cols-[minmax(0,1fr)_minmax(260px,0.95fr)] md:gap-12 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.9fr)] lg:gap-14">
         <div className="min-w-0 max-w-xl space-y-5 md:max-w-none">
           <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
@@ -233,19 +246,6 @@ export function Footer() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="pointer-events-none mx-auto mt-8 max-w-6xl px-4">
-        <svg viewBox="0 0 720 100" className="h-auto w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M0 89 Q90 78 180 89 T360 89 T540 89 T720 89 V100 H0Z" fill="#dce5d1"/>
-          {[{x:45,y:40,c:"#d99ca5",s:1},{x:120,y:59,c:"#e2bd68",s:.72},{x:200,y:46,c:"#b9a0c7",s:.9},{x:520,y:55,c:"#e3b879",s:.8},{x:600,y:36,c:"#d99ca5",s:1.1},{x:675,y:57,c:"#e2bd68",s:.75}].map(({x,y,c,s}) => (
-            <g key={x} transform={`translate(${x} ${y}) scale(${s})`}>
-              <path d="M0 9 Q-4 25 1 48 M0 32 Q-23 14 -18 29 Q-12 39 0 35 M0 39 Q20 20 19 31 Q17 42 0 43" stroke="#8da67b" strokeWidth="3"/>
-              <path d="M-4 -5 Q-20 -22 -8 -24 Q3 -25 4 -9 Q13 -25 23 -14 Q28 -4 10 2 Q26 7 15 17 Q4 23 0 9 Q-9 24 -20 13 Q-27 3 -9 0 Q-26 -7 -17 -15 Q-9 -18 -4 -5Z" stroke={c} strokeWidth="3" fill={c} fillOpacity=".55"/>
-              <path d="M-5 0 Q0 -7 6 -2 Q9 6 1 7 Q-6 7 -5 0Z" fill="#d6a64e"/>
-            </g>
-          ))}
-          <path d="M15 91 l-5 -13 m5 13 l7 -10 M260 91 l-6 -14 m6 14 l8 -11 M335 91 l-5 -12 m5 12 l7 -16 M400 91 l-7 -14 m7 14 l8 -10 M465 91 l-5 -12 m5 12 l7 -15 M700 91 l-5 -14" stroke="#99ad83" strokeWidth="2.5"/>
-        </svg>
-      </div>
       <div className="mx-auto mt-3 max-w-6xl border-t border-border/60 px-4 pt-6 text-center text-sm text-muted-foreground md:mt-3 md:px-8 md:pt-8 md:text-base">
         <p>
           © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
