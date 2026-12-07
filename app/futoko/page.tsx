@@ -31,7 +31,7 @@ export default function FutokoPage() {
             学校に行けない朝を、
             <br className="md:hidden" />
             家で支える。
-          </h1><svg aria-hidden="true" viewBox="0 0 180 12" className="mx-auto mt-3 h-2 w-32 text-[#d7b477]"><path d="M3 7 Q22 2 44 6 T86 6 T129 5 T177 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".8"/></svg>
+          </h1>
           <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
             りたのわは、不登校のお子さまとご家族への支援に力を入れている、高崎市の訪問看護ステーションです。学校に行けなくても、支援は家に来られます。
           </p>
@@ -54,7 +54,7 @@ export default function FutokoPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold tracking-tight">
             毎朝の玄関で、ひとりで戦っていませんか
-          </h2><svg aria-hidden="true" viewBox="0 0 180 12" className="mt-2 h-2 w-32 text-[#d7b477]"><path d="M3 7 Q22 2 44 6 T86 6 T129 5 T177 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".8"/></svg>
+          </h2>
           <p className="text-muted-foreground">
             制服には着替えた。でも玄関から動けない。「おなかが痛い」と小さな声。学校からの電話、職場への連絡、周囲の目——不登校でいちばん消耗しているのは、実はご家族かもしれません。
           </p>
@@ -66,7 +66,7 @@ export default function FutokoPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold tracking-tight">
             訪問看護が、不登校にできること
-          </h2><svg aria-hidden="true" viewBox="0 0 180 12" className="mt-2 h-2 w-32 text-[#d7b477]"><path d="M3 7 Q22 2 44 6 T86 6 T129 5 T177 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".8"/></svg>
+          </h2>
           <p className="text-muted-foreground">
             不登校の背景には、こころの不調や発達の特性、体の病気（起立性調節障害など）が隠れていることがあります。看護師が定期的にご自宅に伺い、医療の目で見守りながら、こんな伴走をします。
           </p>
@@ -107,7 +107,7 @@ export default function FutokoPage() {
         <section className="space-y-4 rounded-3xl bg-[color-mix(in_srgb,var(--ritanowa-sand)_40%,var(--background))] p-7 md:p-9">
           <h2 className="text-2xl font-bold tracking-tight">
             「まず休ませる」は、甘やかしではありません
-          </h2><svg aria-hidden="true" viewBox="0 0 180 12" className="mt-2 h-2 w-32 text-[#d7b477]"><path d="M3 7 Q22 2 44 6 T86 6 T129 5 T177 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".8"/></svg>
+          </h2>
           <p className="text-muted-foreground">
             スマホの電池が切れかけのとき、まず充電するはずです。エネルギーが切れた子を無理に走らせ続けるより、安心できる環境でしっかり充電したほうが、結果的に回復は早い——これが、いま多くの支援現場で共有されている考え方です。
           </p>
@@ -119,7 +119,7 @@ export default function FutokoPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold tracking-tight">
             学校・地域とつながりながら支えます
-          </h2><svg aria-hidden="true" viewBox="0 0 180 12" className="mt-2 h-2 w-32 text-[#d7b477]"><path d="M3 7 Q22 2 44 6 T86 6 T129 5 T177 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".8"/></svg>
+          </h2>
           <p className="text-muted-foreground">
             不登校の支援は、家庭の中だけでは完結しません。りたのわは、学校の先生方、スクールソーシャルワーカー、教育支援センター、相談支援事業所、行政の窓口と連携しながら動きます。ご家族が窓口ごとに同じ説明を繰り返さなくて済むように、情報の整理役も担います。
           </p>
@@ -129,7 +129,7 @@ export default function FutokoPage() {
         </section>
         <svg aria-hidden="true" viewBox="0 0 600 16" preserveAspectRatio="none" className="h-4 w-full text-[#d7c9a6]"><path d="M0 8 Q37 1 75 8 T150 8 T225 8 T300 8 T375 8 T450 8 T525 8 T600 8" fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".65"/></svg>
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold tracking-tight">利用の流れと費用</h2><svg aria-hidden="true" viewBox="0 0 180 12" className="mt-2 h-2 w-32 text-[#d7b477]"><path d="M3 7 Q22 2 44 6 T86 6 T129 5 T177 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".8"/></svg>
+          <h2 className="text-2xl font-bold tracking-tight">利用の流れと費用</h2>
           <p className="text-muted-foreground">
             訪問看護は医療サービスで、主治医の指示書に基づいて始まります。健康保険が使え、自立支援医療の対象になれば自己負担は原則1割です。「かかりつけ医がいない」「主治医の予約が先すぎる」という場合の進め方も、連携クリニックを含めてご相談に乗れます。
           </p>
@@ -141,7 +141,7 @@ export default function FutokoPage() {
         <section className="space-y-3 rounded-3xl border border-border/80 bg-card p-7 shadow-sm md:p-9">
           <h2 className="text-xl font-bold tracking-tight">
             支援者・関係機関の皆様へ
-          </h2><svg aria-hidden="true" viewBox="0 0 180 12" className="mt-2 h-2 w-32 text-[#d7b477]"><path d="M3 7 Q22 2 44 6 T86 6 T129 5 T177 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".8"/></svg>
+          </h2>
           <p className="text-base text-muted-foreground">
             「本人がまだ外部の人に会いたがらない」「医療につながっていない」段階のケースも、あきらめる前にご相談ください。導入前のケース相談は無料です。支援検討時の整理には<Link href="/blog/support-staff-psychiatric-visit-nursing-checklist" className="font-medium text-[var(--ritanowa-terracotta)] underline-offset-4 hover:underline">支援者向けチェックリスト</Link>もご活用いただけます。
           </p>
@@ -151,7 +151,7 @@ export default function FutokoPage() {
           <section className="space-y-4">
             <h2 className="text-2xl font-bold tracking-tight">
               不登校について、もっと読む
-            </h2><svg aria-hidden="true" viewBox="0 0 180 12" className="mt-2 h-2 w-32 text-[#d7b477]"><path d="M3 7 Q22 2 44 6 T86 6 T129 5 T177 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".8"/></svg>
+            </h2>
             <ul className="grid gap-4 sm:grid-cols-2">
               {futokoPosts.map((p) => (
                 <li key={p.slug}>
@@ -180,7 +180,7 @@ export default function FutokoPage() {
         <section className="space-y-4 rounded-3xl border border-[var(--ritanowa-terracotta)]/40 bg-card p-7 text-center shadow-sm md:p-9">
           <h2 className="text-2xl font-bold tracking-tight">
             「話だけ聞いてほしい」で、大丈夫です
-          </h2><svg aria-hidden="true" viewBox="0 0 180 12" className="mt-2 h-2 w-32 text-[#d7b477]"><path d="M3 7 Q22 2 44 6 T86 6 T129 5 T177 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".8"/></svg>
+          </h2>
           <p className="mx-auto max-w-xl text-base text-muted-foreground">
             朝のこと、学校とのやりとり、この先のこと。何から話せばいいか分からないままで構いません。ご本人が会いたがらない段階の、ご家族だけのご相談も受けています。
           </p>
