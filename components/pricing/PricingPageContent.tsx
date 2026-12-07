@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -15,9 +14,6 @@ import {
 } from "@/lib/pricing-content";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
-
-const heroImage =
-  "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=2000&q=80";
 
 const LINE_GREEN = "#06C755";
 
@@ -46,22 +42,8 @@ export function PricingPageContent() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border/60">
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src={heroImage}
-            alt=""
-            fill
-            priority
-            className="object-cover"
-            sizes="100vw"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-br from-[color-mix(in_srgb,var(--background)_90%,transparent)] via-[color-mix(in_srgb,var(--ritanowa-sand)_55%,transparent)] to-[color-mix(in_srgb,var(--ritanowa-gold)_18%,transparent)]"
-            aria-hidden
-          />
-        </div>
-        <div className="page-container py-12 md:py-20">
+      <section className="border-b border-border/60 bg-[color-mix(in_srgb,var(--ritanowa-sand)_30%,var(--background))]">
+        <div className="page-container py-10 md:py-14">
           <p className="text-sm font-semibold tracking-wide text-[var(--ritanowa-gold)] sm:text-base">
             Pricing
           </p>
@@ -77,11 +59,11 @@ export function PricingPageContent() {
             </strong>
             で受けられます。手続きの前から、りたのわをご家族の駆け込み寺としてお使いください。
           </p>
-          <div className="mt-8 inline-flex flex-col gap-1 rounded-3xl border-2 border-[var(--ritanowa-gold)]/50 bg-card/90 px-6 py-5 shadow-sm backdrop-blur-sm sm:px-8 sm:py-6">
+          <div className="mt-6 flex w-full max-w-2xl flex-col gap-2 rounded-3xl border border-border/70 bg-card px-5 py-5 sm:px-8 sm:py-6">
             <span className="text-sm font-semibold text-[var(--ritanowa-gold)]">
               目安
             </span>
-            <span className="text-4xl font-bold tracking-tight text-[var(--ritanowa-terracotta)] sm:text-5xl">
+            <span className="text-3xl font-bold tracking-tight text-[var(--ritanowa-terracotta)] sm:text-5xl">
               自己負担 0円
             </span>
             <span className="text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -94,7 +76,7 @@ export function PricingPageContent() {
         </div>
       </section>
 
-      <RevealSection className="page-container py-14 md:py-20">
+      <RevealSection className="page-container py-12 md:py-16">
         <SectionTitle
           eyebrow="Points"
           title="料金・費用で知っておきたいこと"
@@ -107,9 +89,9 @@ export function PricingPageContent() {
             return (
               <article
                 key={item.id}
-                className="flex h-full flex-col gap-4 rounded-3xl border border-border/80 bg-card p-6 shadow-sm sm:p-8"
+                className="flex h-full flex-col gap-3 rounded-3xl border border-border/70 bg-card p-5 sm:p-7"
               >
-                <div className="flex size-14 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--ritanowa-gold)_20%,transparent)] text-[var(--ritanowa-terracotta)]">
+                <div className="flex size-14 items-center justify-center rounded-2xl bg-[#e7eee4] text-[#58755d]">
                   <Icon className="size-7" strokeWidth={1.75} aria-hidden />
                 </div>
                 <h3 className="text-xl font-bold leading-snug text-foreground sm:text-2xl">
@@ -152,7 +134,7 @@ export function PricingPageContent() {
                 href={siteConfig.lineUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-[4.5rem] items-center justify-center gap-3 rounded-3xl px-6 py-5 text-lg font-bold text-white shadow-lg transition-[filter,transform] hover:brightness-105 active:scale-[0.99] sm:text-xl"
+                className="group flex min-h-[4.5rem] items-center justify-center gap-3 rounded-full px-6 py-5 text-lg font-bold text-white shadow-sm transition-[filter,transform] hover:brightness-105 active:scale-[0.99] sm:text-xl"
                 style={{ backgroundColor: LINE_GREEN }}
               >
                 <span
@@ -190,13 +172,13 @@ export function PricingPageContent() {
           className="!px-0"
         />
         <ol className="mt-10 grid gap-6 md:grid-cols-3 md:gap-8">
-          {steps.map((s) => (
+          {steps.map((s, i) => (
             <li
               key={s.step}
-              className="relative rounded-3xl border border-border/80 bg-card p-6 shadow-sm sm:p-8"
+              className={cn("relative rounded-3xl border border-border/60 p-5 sm:p-7 dark:bg-card", ["bg-[#f4e6d8]", "bg-[#e5eddf]", "bg-[#e5edf2]"][i])}
             >
-              <span className="text-3xl font-bold tabular-nums text-[var(--ritanowa-gold)]/80">
-                {s.step}
+              <span className="text-sm font-semibold tracking-wider text-muted-foreground">
+                STEP {s.step}
               </span>
               <h3 className="mt-3 text-xl font-bold leading-snug">{s.title}</h3>
               <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
