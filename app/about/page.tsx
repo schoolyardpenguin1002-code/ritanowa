@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <SiteLayout>
-      <div className="relative mx-auto max-w-6xl">
-      <SubpageHeader
-        title="私たちについて"
-        description="お子さまとご家族に寄り添う、小児精神科の訪問看護を、地域の日常のなかで。"
-      />
-        <Image src="/ritanowa-smile-flower.svg" alt="" width={100} height={97} unoptimized className="pointer-events-none absolute right-3 top-4 h-auto w-12 sm:right-6 sm:w-16 lg:right-8 lg:top-1/2 lg:w-28 lg:-translate-y-1/2" />
+      <div className="grid items-center bg-[color-mix(in_srgb,var(--ritanowa-sand)_25%,var(--background))] grid-cols-[minmax(0,1fr)_auto] border-b border-border/60 [&>header]:border-b-0 [&>header]:bg-transparent">
+        <SubpageHeader
+          title="私たちについて"
+          description="お子さまとご家族に寄り添う、小児精神科の訪問看護を、地域の日常のなかで。"
+        />
+        <Image src="/ritanowa-smile-flower.svg" alt="" width={100} height={97} unoptimized className="pointer-events-none mr-4 h-auto w-12 sm:mr-8 sm:w-16 lg:mr-16 lg:w-28" />
       </div>
       <RevealSection className="mx-auto max-w-3xl space-y-12 px-4 py-12 text-lg leading-relaxed md:px-8 md:py-16">
         <section className="space-y-4 rounded-3xl border border-border/80 bg-card p-8 shadow-sm">
