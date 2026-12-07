@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, BookOpen } from "lucide-react";
 
 import { RevealSection } from "@/components/motion/RevealSection";
 import { SiteLayout } from "@/components/layout/SiteLayout";
@@ -24,8 +25,9 @@ export default function ForWhomPage() {
         description="不登校、発達の特性、お子さまの気持ちの不調、ご家族の負担——診断名の有無を問わず、暮らしのなかで感じているモヤモヤを整理するお手伝いができます。以下は例です。"
       />
 
-      <RevealSection className="mx-auto max-w-3xl space-y-14 px-4 py-12 md:px-8 md:py-16">
-        <section className="rounded-3xl border border-[var(--ritanowa-gold)]/40 bg-[color-mix(in_srgb,var(--ritanowa-sand)_30%,var(--card))] p-6 md:p-8">
+      <RevealSection className="mx-auto max-w-4xl space-y-12 px-4 py-12 md:px-8 md:py-16">
+        <section className="rounded-3xl border border-[var(--ritanowa-gold)]/40 bg-[color-mix(in_srgb,var(--ritanowa-sand)_30%,var(--card))] p-5 sm:p-6 md:p-8">
+          <div className="flex flex-col items-center gap-5 sm:flex-row">
           <p className="text-lg leading-relaxed text-muted-foreground">
             当ステーションは
             <strong className="font-semibold text-foreground">
@@ -33,24 +35,26 @@ export default function ForWhomPage() {
             </strong>
             を提供しています。お子さまの成長段階と、ご家族の状況をひとつの文脈として見ながら、主治医・地域の公的機関・行政・NPOと連携します。
           </p>
+          <Image src="/ritanowa-faces-upright.svg" alt="" width={1080} height={670} unoptimized className="h-auto w-28 shrink-0 sm:w-36" />
+          </div>
         </section>
 
-        <section className="space-y-6">
-          {pediatricScenarios.map((s) => (
+        <section className="grid gap-4 sm:grid-cols-2">
+          {pediatricScenarios.map((s, i) => (
             <article
               key={s.title}
-              className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm md:p-8"
+              className={cn("min-w-0 rounded-3xl border border-border/60 p-5 sm:p-6", ["bg-[#f5f1e7] dark:bg-card", "bg-[#edf2e9] dark:bg-card", "bg-card", "bg-card", "bg-[#f6ece8] dark:bg-card", "bg-[#edf2e9] dark:bg-card"][i])}
             >
-              <h2 className="text-xl font-bold leading-snug text-foreground md:text-2xl">
+              <h2 className="text-lg font-bold leading-snug text-foreground md:text-xl">
                 {s.title}
               </h2>
-              <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{s.body}</p>
+              <p className="mt-3 text-base leading-relaxed md:text-lg text-muted-foreground">{s.body}</p>
             </article>
           ))}
         </section>
 
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold tracking-tight md:text-3xl">テーマ別のコラム</h2>
+          <h2 className="text-2xl font-bold tracking-tight md:text-3xl flex items-center gap-3"><BookOpen aria-hidden className="size-7 shrink-0 text-[var(--ritanowa-gold)]" />テーマ別のコラム</h2>
           <p className="text-lg text-muted-foreground">
             くわしくはブログ記事もあわせてご覧ください。
           </p>
