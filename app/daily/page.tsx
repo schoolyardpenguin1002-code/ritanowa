@@ -3,7 +3,7 @@ import { Scissors, Trees, CookingPot, BookOpen, Dice5, Flower2 } from "lucide-re
 import Link from "next/link";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SubpageHeader } from "@/components/SubpageHeader";
-export const metadata: Metadata = { title: "りたのわの日常", description: "訪問看護での遊びや活動をご紹介します。" };
+export const metadata: Metadata = { alternates: { canonical: "/daily" }, title: "りたのわの日常", description: "訪問看護での遊びや活動をご紹介します。" };
 const activities = [
  { title: "折り紙・工作", icon: Scissors, color: "bg-[#f2e2df]", body: "好きなものを作ったり、色を選んだり。自分のペースで楽しむ時間です。" },
  { title: "お散歩・外遊び", icon: Trees, color: "bg-[#e3ebdb]", body: "身近な自然や季節を感じながら、無理のない範囲で体を動かします。" },
