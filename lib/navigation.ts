@@ -43,6 +43,7 @@ export const navGroups: readonly NavGroup[] = [
     { href: "/#specialty", label: siteConfig.specialtyCross },
     { href: "/#concern-gateway", label: "お悩みから探す" },
     { href: "/futoko", label: "不登校のご家庭へ" },
+    { href: "/partnership", label: "学校・関係機関の皆さまへ" },
     { href: "/age-support", label: "年齢別の支援内容" },
     { href: "/visit-nursing", label: "小児精神科訪問看護とは" },
     { href: "/adult", label: "大人・女性の精神科訪問看護" },
