@@ -9,7 +9,7 @@ export function SpecialtyPillars() {
   return (
     <RevealSection
       id="specialty"
-      className="border-b border-border/50 bg-background py-16 md:py-24 lg:py-28"
+      className="border-b border-border/50 bg-background py-12 md:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
         <div className="relative">
@@ -18,8 +18,8 @@ export function SpecialtyPillars() {
           title={`${siteConfig.specialtyCross}の訪問看護`}
           lead="りたのわは、お子さまのこころと暮らしに焦点を当てた小児精神科の訪問看護ステーションです。発達の特性、不登校、ご家族の負担など、ご家庭の文脈で伴走します。"
         />
-        <div className="pointer-events-none mt-2 flex justify-end md:absolute md:right-0 md:top-3 md:mt-0" aria-hidden>
-          <Image src="/ritanowa-kuwagata.svg" alt="" width={250} height={200} unoptimized className="h-auto w-20 rotate-[-40deg] md:w-28 lg:w-36" />
+        <div className="pointer-events-none mt-2 flex justify-end 2xl:absolute 2xl:right-0 2xl:top-0 2xl:mt-0" aria-hidden>
+          <Image src="/ritanowa-kuwagata.svg" alt="" width={250} height={200} unoptimized className="h-auto w-20 rotate-[-40deg] sm:w-24 2xl:w-32" />
         </div>
         </div>
 
@@ -52,7 +52,7 @@ export function SpecialtyPillars() {
                   >
                     <Icon className="size-6" strokeWidth={1.75} />
                   </div>
-                  <span className="text-sm font-bold uppercase tracking-widest text-[var(--ritanowa-gold)]">
+                  <span className="text-sm font-bold uppercase tracking-widest text-[var(--ritanowa-gold-text)]">
                     {pillar.label}
                   </span>
                 </div>
@@ -68,7 +68,7 @@ export function SpecialtyPillars() {
         </RevealRingList>
 
         <div className="mt-8 rounded-3xl border border-[var(--ritanowa-gold)]/35 bg-[color-mix(in_srgb,var(--ritanowa-sand)_40%,var(--card))] p-6 text-center shadow-sm sm:mt-10 sm:p-8 md:text-left">
-          <p className="text-sm font-bold tracking-wide text-[var(--ritanowa-gold)]">
+          <p className="text-sm font-bold tracking-wide text-[var(--ritanowa-gold-text)]">
             {siteConfig.specialtyCross}
           </p>
           <h3 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
