@@ -5,7 +5,7 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/community" },
   title: "協力サポーター",
   description: `${siteConfig.nameShort}の協力サポーターのご紹介。群馬・高崎周辺で地域を支え合う仲間たちです。`,
 };
