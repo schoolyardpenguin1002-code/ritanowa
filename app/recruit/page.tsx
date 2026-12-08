@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   CalendarHeart,
+  Stethoscope, Moon, Smartphone, BookOpen,
   Handshake,
   HeartHandshake,
   MapPin,
@@ -44,7 +45,7 @@ function CtaBlock({ className }: { className?: string }) {
           href="/contact?topic=recruit"
           className={cn(
             buttonVariants({ variant: "default" }),
-            "min-h-14 justify-center rounded-full px-8 py-6 text-lg"
+            "min-h-14 justify-center rounded-full px-4 py-4 text-base sm:px-8 sm:text-lg"
           )}
         >
           お問い合わせ（採用・見学）
@@ -55,7 +56,7 @@ function CtaBlock({ className }: { className?: string }) {
           rel="noopener noreferrer"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "min-h-14 justify-center rounded-full px-8 py-6 text-lg"
+            "min-h-14 justify-center rounded-full px-4 py-4 text-base sm:px-8 sm:text-lg"
           )}
         >
           公式LINEで気軽に質問
@@ -123,7 +124,7 @@ function OpeningsSection() {
   if (jobOpenings.length === 0) return null;
 
   return (
-    <RevealSection className="border-y-2 border-[var(--ritanowa-terracotta)]/40 bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_10%,var(--background))] py-14 md:py-20">
+    <RevealSection id="openings" className="scroll-mt-44 border-y border-[var(--ritanowa-terracotta)]/40 bg-[#e8efe4] dark:bg-background py-10 md:py-16">
       <div className="mx-auto max-w-4xl px-4 md:px-8">
         <p className="text-center text-lg font-semibold tracking-wide text-[var(--ritanowa-terracotta)] md:text-xl">
           いま募集しています
@@ -145,9 +146,9 @@ function OpeningsSection() {
           {jobOpenings.map((job) => (
             <div
               key={job.id}
-              className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-md"
+              className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-none"
             >
-              <div className="bg-gradient-to-r from-[var(--ritanowa-terracotta)] to-[color-mix(in_srgb,var(--ritanowa-gold)_55%,var(--ritanowa-terracotta))] px-7 py-6 md:px-10 md:py-7">
+              <div className="bg-[#647e60] px-7 py-6 md:px-10 md:py-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/85">
                   Open Positions
                 </p>
@@ -166,7 +167,7 @@ function OpeningsSection() {
                 </p>
               </div>
 
-              <div className="grid gap-3 px-7 pt-6 sm:grid-cols-3 md:px-10">
+              <div className="grid gap-3 px-4 pt-6 sm:px-7 sm:grid-cols-3 md:px-10">
                 <div className="rounded-2xl bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_8%,var(--background))] p-5 text-center">
                   <p className="text-xs font-semibold tracking-widest text-[var(--ritanowa-terracotta)]">
                     時給
@@ -203,7 +204,7 @@ function OpeningsSection() {
                 </div>
               </div>
 
-              <div className="space-y-5 px-7 py-7 md:px-10 md:py-8">
+              <div className="space-y-5 px-4 py-6 sm:px-7 md:px-10 md:py-8">
                 <p className="text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
                   {job.summary}
                 </p>
@@ -218,7 +219,7 @@ function OpeningsSection() {
           ))}
         </div>
 
-        <div className="mt-10 rounded-3xl border border-[var(--ritanowa-terracotta)]/40 bg-card p-7 shadow-sm md:p-8">
+        <div className="mt-10 rounded-3xl border border-[var(--ritanowa-terracotta)]/40 bg-card p-5 sm:p-7 md:p-8">
           <h3 className="text-lg font-bold md:text-xl">コマ制という働き方</h3>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground md:text-lg">
             りたのわの勤務は「コマ」で組みます。平日の夕コマは16時から21時までの5時間。土日祝は昼コマ（9〜15時）と夕コマ（15〜21時）です。週に何コマ入るかを契約で決めて、その分の収入をこちらが保障します。
@@ -246,7 +247,7 @@ function OpeningsSection() {
           </p>
         </div>
 
-        <div className="mt-6 rounded-3xl border border-[var(--ritanowa-gold)]/40 bg-card p-7 shadow-sm md:p-8">
+        <div className="mt-6 rounded-3xl border border-[var(--ritanowa-gold)]/40 bg-card p-5 sm:p-7 md:p-8">
           <h3 className="text-lg font-bold md:text-xl">共通の待遇</h3>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {jobCommonTerms.benefits.map((benefit) => (
@@ -277,7 +278,7 @@ function OpeningsSection() {
             href="/contact?topic=recruit"
             className={cn(
               buttonVariants({ variant: "default" }),
-              "min-h-14 justify-center rounded-full px-10 py-6 text-lg shadow-lg"
+              "min-h-14 justify-center rounded-full px-4 py-4 text-base sm:px-8 sm:text-lg shadow-none"
             )}
           >
             見学・面談を申し込む
@@ -288,7 +289,7 @@ function OpeningsSection() {
             rel="noopener noreferrer"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "min-h-14 justify-center rounded-full border-2 border-[var(--ritanowa-gold)]/60 bg-card/90 px-10 py-6 text-lg"
+              "min-h-14 justify-center rounded-full border-2 border-[var(--ritanowa-gold)]/60 bg-card/90 px-4 py-4 text-base sm:px-8 sm:text-lg"
             )}
           >
             公式LINEで気軽に質問
@@ -323,7 +324,7 @@ export default function RecruitPage() {
               href="/contact?topic=recruit"
               className={cn(
                 buttonVariants({ variant: "default" }),
-                "min-h-14 justify-center rounded-full px-10 py-6 text-lg shadow-lg"
+                "min-h-14 justify-center rounded-full px-4 py-4 text-base sm:px-8 sm:text-lg shadow-none"
               )}
             >
               カジュアル面談・見学を申し込む
@@ -334,7 +335,7 @@ export default function RecruitPage() {
               rel="noopener noreferrer"
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                "min-h-14 justify-center rounded-full border-2 border-[var(--ritanowa-gold)]/60 bg-card/90 px-10 py-6 text-lg"
+                "min-h-14 justify-center rounded-full border-2 border-[var(--ritanowa-gold)]/60 bg-card/90 px-4 py-4 text-base sm:px-8 sm:text-lg"
               )}
             >
               公式LINEで気軽に質問
@@ -349,7 +350,9 @@ export default function RecruitPage() {
         </div>
       </header>
 
+      <nav aria-label="採用ページ内メニュー" className="mx-auto flex max-w-5xl flex-wrap justify-center gap-2 px-4 py-5">{[{id:"openings",label:"募集要項"},{id:"benefits",label:"働く魅力"},{id:"day",label:"1日の流れ"},{id:"team",label:"スタッフ"},{id:"apply",label:"応募・見学"}].map(({id,label})=><a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-[#cbd6c3] bg-card px-4 text-sm font-semibold text-foreground hover:bg-secondary">{label}</a>)}</nav>
       <OpeningsSection />
+      <RevealSection id="benefits" className="scroll-mt-44 mx-auto max-w-5xl px-4 py-10 md:px-8 md:py-16"><h2 className="mb-6 text-center text-2xl font-bold">りたのわで働く魅力</h2><div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">{[{title:"柔軟な働き方",icon:CalendarHeart,color:"bg-[#e4ecdf]"},{title:"医師のバックアップ",icon:Stethoscope,color:"bg-[#f3e3df]"},{title:"オンコールなし",icon:Moon,color:"bg-[#e4eaf1]"},{title:"ICT・記録の効率化",icon:Smartphone,color:"bg-[#f4ead7]"},{title:"同行・教育体制",icon:BookOpen,color:"bg-[#ebe4f1]"},{title:"チームで支え合う",icon:Users,color:"bg-[#e5eddf]"}].map(({title,icon:Icon,color})=><div key={title} className={`flex flex-col items-center gap-3 rounded-3xl p-4 text-center text-[#52694f] sm:p-6 ${color}`}><Icon aria-hidden className="size-9" strokeWidth={1.5}/><h3 className="text-sm font-semibold sm:text-lg">{title}</h3></div>)}</div></RevealSection>
 
       <RevealSection className="mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
         <div className="overflow-hidden rounded-3xl border border-[var(--ritanowa-terracotta)]/30 bg-card shadow-sm">
@@ -361,7 +364,7 @@ export default function RecruitPage() {
               「仕事だから」で終わらせない場所を、つくりたい。
             </h2>
           </div>
-          <div className="space-y-5 px-8 py-8 text-pretty text-base leading-relaxed text-muted-foreground md:px-10 md:text-lg">
+          <div className="space-y-5 px-5 py-6 sm:px-8 text-pretty text-base leading-relaxed text-muted-foreground md:px-10 md:text-lg">
             <p>
               りたのわは、すこし変わった訪問看護ステーションです。訪問して看護を届けるだけでなく、地域に
               <strong className="font-semibold text-foreground">
@@ -395,7 +398,7 @@ export default function RecruitPage() {
       </RevealSection>
 
       <RevealSection className="mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
-        <div className="rounded-3xl border border-border/80 bg-card p-8 shadow-sm md:p-10">
+        <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-8 md:p-10">
           <div className="flex items-start gap-4">
             <Sparkles
               className="mt-1 size-8 shrink-0 text-[var(--ritanowa-gold)]"
@@ -418,7 +421,7 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-14 md:py-20">
+      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-10 md:py-16">
         <div className="mx-auto max-w-5xl px-4 md:px-8">
           <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
             働きやすさ・チームの雰囲気
@@ -466,7 +469,7 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="py-14 md:py-20">
+      <RevealSection className="py-10 md:py-16">
         <div className="mx-auto max-w-5xl px-4 md:px-8">
           <p className="text-center text-sm font-semibold uppercase tracking-[0.25em] text-[var(--ritanowa-gold)]">
             How We Grow
@@ -506,7 +509,7 @@ export default function RecruitPage() {
             ].map((item) => (
               <li
                 key={item.title}
-                className="rounded-3xl border border-border/80 bg-card p-7 shadow-sm"
+                className="rounded-3xl border border-border/80 bg-card p-5 sm:p-7"
               >
                 <h3 className="text-lg font-bold text-[var(--ritanowa-terracotta)]">
                   {item.title}
@@ -523,7 +526,7 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-14 md:py-20">
+      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-10 md:py-16">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <p className="text-center text-sm font-semibold uppercase tracking-[0.25em] text-[var(--ritanowa-gold)]">
             Money Talks
@@ -535,7 +538,7 @@ export default function RecruitPage() {
             「詳細は面談で」と隠すお金の話が、応募の一番のブレーキだと思っています。だから先に載せます。
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            <div className="rounded-3xl border border-border/80 bg-card p-7 shadow-sm">
+            <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-7">
               <h3 className="text-lg font-bold">コマではたらく（枠社員）</h3>
               <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                 平日の夕コマは時給1,600円から。週のコマ数が増えると1,700円、1,800円と上がります。土日祝のコマは1,800〜2,000円。
@@ -544,7 +547,7 @@ export default function RecruitPage() {
                 </strong>
               </p>
             </div>
-            <div className="rounded-3xl border border-border/80 bg-card p-7 shadow-sm">
+            <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-7">
               <h3 className="text-lg font-bold">1件ずつはたらく（出来高）</h3>
               <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                 訪問1件3,500円（30〜60分・移動と記録の時間を含む）。
@@ -554,7 +557,7 @@ export default function RecruitPage() {
                 （空振りをあなたの損にしない約束です）。
               </p>
             </div>
-            <div className="rounded-3xl border border-border/80 bg-card p-7 shadow-sm">
+            <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-7">
               <h3 className="text-lg font-bold">正社員（月給）</h3>
               <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                 看護師は月給28万円スタート、独り立ちで30万円。その先は32万〜45万円まで昇格の階段が公開されています（准看護師・作業療法士は26万円から）。
@@ -570,9 +573,9 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/50 py-14 md:py-20">
+      <RevealSection className="border-t border-border/50 py-10 md:py-16">
         <div className="mx-auto max-w-3xl px-4 md:px-8">
-          <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
+          <h2 id="day" className="scroll-mt-44 text-center text-2xl font-bold tracking-tight md:text-3xl">
             ある日の働き方（夕方の訪問枠の例）
           </h2>
           <div className="mt-10 space-y-0">
@@ -585,7 +588,7 @@ export default function RecruitPage() {
             ].map(([time, body]) => (
               <div
                 key={time}
-                className="flex gap-5 border-l-2 border-[var(--ritanowa-gold)]/50 pb-7 pl-6 last:pb-0"
+                className="flex gap-3 border-l-2 border-[var(--ritanowa-gold)]/50 pb-7 pl-3 sm:pl-6 last:pb-0"
               >
                 <span className="w-14 shrink-0 font-bold text-[var(--ritanowa-terracotta)]">
                   {time}
@@ -602,7 +605,7 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/50 py-14 md:py-20">
+      <RevealSection className="border-t border-border/50 py-10 md:py-16">
         <div className="mx-auto max-w-3xl px-4 md:px-8">
           <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
             正直に、大変なこともあります
@@ -631,7 +634,7 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/50 py-14 md:py-20">
+      <RevealSection className="border-t border-border/50 py-10 md:py-16">
         <div className="mx-auto max-w-3xl px-4 md:px-8">
           <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
             訪問看護がはじめての方・一度離れた方へ
@@ -664,7 +667,7 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-14 md:py-20">
+      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-10 md:py-16">
         <div className="mx-auto max-w-3xl px-4 md:px-8">
           <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
             応募から入職まで
@@ -681,7 +684,7 @@ export default function RecruitPage() {
             ].map(([step, title, body]) => (
               <li
                 key={step}
-                className="flex gap-5 border-l-2 border-[var(--ritanowa-terracotta)]/40 pb-8 pl-6 last:pb-0"
+                className="flex gap-3 border-l-2 border-[var(--ritanowa-terracotta)]/40 pb-8 pl-3 sm:pl-6 last:pb-0"
               >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--ritanowa-terracotta)] font-bold text-white">
                   {step}
@@ -732,7 +735,7 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_8%,var(--background))] py-14 md:py-20">
+      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_8%,var(--background))] py-10 md:py-16">
         <div className="mx-auto max-w-3xl px-4 md:px-8">
           <CtaBlock />
         </div>
@@ -784,7 +787,7 @@ export default function RecruitPage() {
         <div className="rounded-3xl border border-dashed border-border/90 bg-muted/30 p-8 md:p-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
             {director.imageSrc ? (
-              <div className="relative mx-auto aspect-[4/5] w-full shrink-0 overflow-hidden rounded-2xl border border-border/80 shadow-md md:mx-0 md:max-w-[260px]">
+              <div className="relative mx-auto aspect-[4/5] w-full shrink-0 overflow-hidden rounded-2xl border border-border/80 shadow-none md:mx-0 md:max-w-[260px]">
                 <Image
                   src={director.imageSrc}
                   alt={director.imageAlt}
@@ -827,9 +830,9 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-14 md:py-20">
+      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-10 md:py-16">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
-          <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
+          <h2 id="team" className="scroll-mt-44 text-center text-2xl font-bold tracking-tight md:text-3xl">
             一緒に働く仲間
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-pretty text-lg leading-relaxed text-muted-foreground">
@@ -852,9 +855,9 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="py-14 md:py-20">
+      <RevealSection className="py-10 md:py-16">
         <div className="mx-auto max-w-3xl px-4 md:px-8">
-          <div className="rounded-3xl border border-[var(--ritanowa-gold)]/40 bg-card p-8 shadow-sm md:p-10">
+          <div className="rounded-3xl border border-[var(--ritanowa-gold)]/40 bg-card p-5 sm:p-8 md:p-10">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[var(--ritanowa-gold)]">
               Referral
             </p>
@@ -875,7 +878,7 @@ export default function RecruitPage() {
         <div className="mx-auto max-w-3xl px-4 md:px-8">
           <div className="flex items-center justify-center gap-3 text-[var(--ritanowa-gold)]">
             <CalendarHeart className="size-8" strokeWidth={1.75} aria-hidden />
-            <h2 className="text-2xl font-bold md:text-3xl">ご応募・お問い合わせ</h2>
+            <h2 id="apply" className="scroll-mt-44 text-2xl font-bold md:text-3xl">ご応募・お問い合わせ</h2>
           </div>
           <p className="mx-auto mt-4 max-w-xl text-center text-pretty text-lg leading-relaxed text-muted-foreground">
             採用に関するご質問、カジュアル面談、事務所見学のご希望は、お電話またはフォームよりお気軽にどうぞ。
