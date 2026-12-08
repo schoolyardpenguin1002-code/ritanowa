@@ -10,7 +10,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/contact" },
   title: "お問い合わせ",
   description: `${siteConfig.name}へのご相談・お問い合わせ。LINEが便利です。フォーム・お電話も承ります。`,
 };
