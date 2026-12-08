@@ -9,7 +9,7 @@ import { buttonVariants } from "@/lib/button-variants";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/about" },
   title: "私たちについて",
   description: `${siteConfig.name}の理念、名称の由来、小児精神科訪問看護としての想い。高崎市を拠点に群馬県内で在宅療養を支えます。`,
 };
