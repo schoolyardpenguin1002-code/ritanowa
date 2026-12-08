@@ -3,9 +3,10 @@ import ReactMarkdown from "react-markdown";
 type MarkdownBodyProps = {
   content: string;
   className?: string;
+  headingAnchors?: boolean;
 };
 
-export function MarkdownBody({ content, className }: MarkdownBodyProps) {
+export function MarkdownBody({ content, className, headingAnchors = false }: MarkdownBodyProps) {
   return (
     <div
       className={[
@@ -20,7 +21,7 @@ export function MarkdownBody({ content, className }: MarkdownBodyProps) {
         className ?? "",
       ].join(" ")}
     >
-      <ReactMarkdown>{content}</ReactMarkdown>
+      <ReactMarkdown components={headingAnchors ? { h2: ({ node, children, ...props }) => <h2 {...props} id={`section-${node?.position?.start.line}`} className="scroll-mt-44">{children}</h2> } : undefined}>{content}</ReactMarkdown>
     </div>
   );
 }
