@@ -8,7 +8,7 @@ import { getAllBlogPosts } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/futoko" },
   title: "不登校のお子さまとご家族へ｜高崎市の訪問看護による支援",
   description:
     "学校に行けない朝を、家で支える。高崎市の訪問看護ステーションりたのわは、不登校のお子さまとご家族への支援に力を入れています。エネルギー回復の考え方、学校との連携、利用の流れをご案内します。",
