@@ -21,13 +21,13 @@ export default function StaffPage() {
         description="代表のメッセージと、訪問看護の現場を担う管理者／代表看護師です。"
       />
 
-      <RevealSection className="border-b border-border/60 bg-[color-mix(in_srgb,var(--ritanowa-sand)_25%,var(--background))] py-14 md:py-20">
+      <RevealSection className="border-b border-border/60 bg-[#f5f1e7] py-12 dark:bg-background md:py-16">
         <div className="mx-auto max-w-5xl px-4 md:px-8">
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">代表挨拶</h2>
-          <div className="mt-10 flex flex-col gap-10 md:flex-row md:items-start md:gap-12">
+          <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-start md:gap-12">
             <div className="mx-auto w-full max-w-sm shrink-0 md:mx-0">
               {director.imageSrc ? (
-                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border/80 shadow-md">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border/60">
                   <Image
                     src={director.imageSrc}
                     alt={director.imageAlt}
@@ -47,13 +47,13 @@ export default function StaffPage() {
                   </span>
                 </div>
               )}
-              <div className="mt-3">
+              <div className="mt-3 rounded-2xl bg-card/80 p-4">
                 <p className="font-semibold text-foreground">{director.name}</p>
                 <p className="text-sm text-muted-foreground">{director.title}</p>
               </div>
             </div>
             <div className="min-w-0 flex-1 space-y-4">
-              <div className="whitespace-pre-line text-lg leading-relaxed md:text-xl">
+              <div className="whitespace-pre-line text-base leading-[1.9] sm:text-lg">
                 {director.message}
               </div>
               {director.note ? (
@@ -64,7 +64,7 @@ export default function StaffPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="py-14 md:py-20">
+      <RevealSection className="bg-[#e8efe4]/50 py-12 dark:bg-background md:py-16">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
             管理者／代表看護師
@@ -78,7 +78,7 @@ export default function StaffPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/60 pb-14 pt-14 md:pb-20 md:pt-20">
+      <RevealSection className="border-t border-border/60 bg-[#fdfbf6] py-12 dark:bg-background md:py-16">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">看護師</h2>
           <p className="mt-2 text-lg text-muted-foreground">
