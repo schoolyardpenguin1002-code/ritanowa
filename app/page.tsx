@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
 import Link from "next/link";
-import { HeartHandshake, Flower2, ArrowRight } from "lucide-react";
+import { HeartHandshake, Flower2, ArrowRight, Blocks, Backpack, BookOpen, Sprout } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { ConcernGateway } from "@/components/sections/ConcernGateway";
 import { DirectorMessage } from "@/components/sections/DirectorMessage";
@@ -26,6 +26,12 @@ export default function Home() {
       <SoftWave />
       <ConcernGateway />
       <Services />
+      <section className="mx-auto w-full max-w-5xl px-4 py-10 md:px-8 md:py-14">
+        <h2 className="text-center text-2xl font-bold md:text-3xl">年齢別の支援内容</h2>
+        <p className="mt-3 text-center leading-relaxed text-muted-foreground">成長の段階に合わせて、一人ひとりに寄り添います。</p>
+        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">{[{id:"preschool",title:"未就学児",body:"生活習慣・発達・就学準備",icon:Blocks,color:"bg-[#f5e8e3]"},{id:"elementary",title:"小学生",body:"不登校・感情・お友達との関わり",icon:Backpack,color:"bg-[#e5eddf]"},{id:"junior",title:"中学生",body:"思春期・対人関係・生活リズム",icon:BookOpen,color:"bg-[#e5edf2]"},{id:"high",title:"高校生世代",body:"こころの安定・進路・自立",icon:Sprout,color:"bg-[#f4e6d8]"}].map(({id,title,body,icon:Icon,color})=><Link key={id} href={"/age-support#"+id} className={color+" flex flex-col items-center gap-3 rounded-3xl p-4 text-center text-[#52694f] sm:p-6"}><Icon aria-hidden className="size-10" strokeWidth={1.5}/><h3 className="font-bold">{title}</h3><p className="text-sm leading-relaxed">{body}</p></Link>)}</div>
+        <p className="mt-6 text-center"><Link href="/age-support" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-semibold">年齢別の支援を詳しく見る<ArrowRight aria-hidden className="size-4"/></Link></p>
+      </section>
       <SoftWave />
       <DirectorMessage />
       <RepresentativeNurseIntro />
