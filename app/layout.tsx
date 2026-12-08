@@ -69,10 +69,12 @@ export const metadata: Metadata = {
     locale: "ja_JP",
     siteName: siteConfig.name,
     title: defaultTitle,
-    description: siteConfig.concept,
+    description: defaultDescription,
+    images: ["/ritanowa-hero.png"],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/ritanowa-hero.png"],
     title: defaultTitle,
     description: defaultDescription,
   },
