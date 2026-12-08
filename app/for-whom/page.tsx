@@ -12,7 +12,7 @@ import { pediatricScenarios } from "@/lib/pediatric-scenarios";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/for-whom" },
   title: "お子さま・ご家族へ",
   description: `${siteConfig.name}が支援しやすいご状況の例。小児精神科訪問看護・不登校・発達の特性など、お子さまとご家族向け。高崎市・群馬。`,
 };
