@@ -14,11 +14,11 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-[color-mix(in_srgb,var(--background)_88%,transparent)] backdrop-blur-md">
-      <div className="flex w-full items-center justify-between gap-2 py-2.5 pl-1 pr-3 sm:gap-3 sm:py-3 sm:pl-2 sm:pr-4 md:pr-8">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-[#fdfbf6]/95 dark:bg-background backdrop-blur-md">
+      <div className="flex w-full items-center justify-between gap-2 py-2.5 pl-1 pr-3 sm:gap-3 sm:py-3 sm:pl-2 sm:pr-4 md:pr-8 xl:flex-wrap xl:justify-center xl:gap-y-2 xl:px-8">
         <Link
           href="/"
-          className="group flex min-w-0 max-w-[calc(100vw-5.5rem)] items-center gap-2 rounded-2xl py-1 pl-0 pr-1.5 text-left transition-colors hover:bg-secondary/50 sm:max-w-md sm:gap-3 sm:rounded-3xl sm:pr-2 md:max-w-xl md:gap-3.5"
+          className="group flex min-w-0 max-w-[calc(100vw-5.5rem)] items-center gap-2 rounded-2xl py-1 pl-0 pr-1.5 text-left transition-colors hover:bg-secondary/50 sm:max-w-md sm:gap-3 sm:rounded-3xl sm:pr-2 md:max-w-xl md:gap-3.5 xl:mx-auto xl:max-w-none xl:justify-center"
           aria-label={`${siteConfig.headerBrandTitle} トップへ`}
         >
           <Image
@@ -35,7 +35,7 @@ export function Header() {
           </span>
         </Link>
 
-        <MainNav variant="desktop" />
+        <div className="hidden w-full border-t border-[#e6e0d5] pt-2 xl:block"><MainNav variant="desktop" /></div>
 
         <button
           type="button"
