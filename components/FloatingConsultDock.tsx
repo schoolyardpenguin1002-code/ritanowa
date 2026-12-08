@@ -29,8 +29,8 @@ export function FloatingConsultDock() {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            "pointer-events-auto flex min-h-[3rem] items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-white shadow-lg ring-2 ring-white/40 transition-[transform,filter] hover:brightness-105 active:scale-95 sm:min-h-[3.25rem] sm:px-5 sm:text-base",
-            "animate-[pyokon-pop_0.55s_cubic-bezier(0.34,1.4,0.64,1)_0.05s_both,pyokon-float_3s_ease-in-out_1s_infinite]"
+            "pointer-events-auto flex min-h-[3rem] items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-white shadow-md ring-1 ring-white/40 transition-[transform,filter] hover:brightness-105 active:scale-95 sm:min-h-[3.25rem] sm:px-5 sm:text-base",
+            "animate-[pyokon-pop_0.55s_cubic-bezier(0.34,1.4,0.64,1)_0.05s_both]"
           )}
           style={{ backgroundColor: LINE_GREEN }}
         >
