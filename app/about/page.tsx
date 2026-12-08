@@ -24,8 +24,8 @@ export default function AboutPage() {
         />
         <Image src="/ritanowa-smile-flower.svg" alt="" width={100} height={97} unoptimized className="pointer-events-none mr-4 h-auto w-12 brightness-125 saturate-125 sm:mr-8 sm:w-16 lg:mr-16 lg:w-28" />
       </div>
-      <RevealSection className="mx-auto max-w-3xl space-y-12 px-4 py-12 text-lg leading-relaxed md:px-8 md:py-16">
-        <section className="space-y-4 rounded-3xl border border-border/80 bg-card p-8 shadow-sm">
+      <RevealSection className="mx-auto max-w-4xl space-y-8 px-4 py-12 text-lg leading-[1.9] md:px-8 md:py-16">
+        <section className="space-y-4 rounded-3xl border border-border/80 bg-card p-5 sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight">りたのわとは</h2>
           <p className="text-muted-foreground">
             {siteConfig.name}は、群馬県高崎市を拠点に、{" "}
@@ -41,7 +41,7 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section className="space-y-4 rounded-3xl border border-border/80 bg-card p-8 shadow-sm">
+        <section className="space-y-4 rounded-3xl border border-border/60 bg-[#f5ecd9] p-5 dark:bg-card sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight">名称の由来</h2>
           <p className="text-muted-foreground">
             <strong className="font-semibold text-foreground">「利他」</strong>
@@ -54,7 +54,7 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section className="space-y-4 rounded-3xl border border-border/80 bg-card p-8 shadow-sm">
+        <section className="space-y-4 rounded-3xl border border-border/60 bg-[#e8efe4] p-5 dark:bg-card sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight">主な対応エリア</h2>
           <p className="text-muted-foreground">
             {siteConfig.serviceAreaMunicipalities.join("、")}
