@@ -79,7 +79,7 @@ const adultServiceItems = [
   },
 ] as const;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/adult" },
   title: "大人・女性の精神科訪問看護",
   description: `${siteConfig.nameShort}は大人の方の精神科訪問看護も行っています。お母さん・女性のこころのご相談に特に力を入れています。うつ・不安・更年期・介護疲れ・退院後の在宅療養の支援。${siteConfig.primaryServiceAreaLabel}。`,
 };
