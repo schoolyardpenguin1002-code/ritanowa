@@ -7,7 +7,7 @@ import { buttonVariants } from "@/lib/button-variants";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/hikikomori" },
   title: "ひきこもりのご本人とご家族へ｜高崎市・前橋市の訪問看護による支援",
   description:
     "外に出られなくても、支援は家に来られます。高崎市・前橋市の訪問看護ステーションりたのわは、ひきこもりのご本人とご家族への訪問支援を行っています。本人がまだ会いたがらない段階からのご相談も受けています。",
