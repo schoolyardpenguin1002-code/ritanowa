@@ -49,13 +49,13 @@ function DesktopDropdown({
         aria-labelledby={`nav-trigger-${groupId}`}
         className="pointer-events-none invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-hover/nav:pointer-events-auto group-hover/nav:visible group-hover/nav:opacity-100 group-focus-within/nav:pointer-events-auto group-focus-within/nav:visible group-focus-within/nav:opacity-100"
       >
-        <ul className="min-w-[220px] rounded-2xl border border-[#e6e0d5] bg-card p-2 shadow-sm">
+        <ul className="min-w-[220px] max-w-[min(320px,90vw)] rounded-2xl border border-[#e6e0d5] bg-card p-2 shadow-sm">
           {items.map((item) => (
             <li key={item.href} role="none">
               <Link
                 role="menuitem"
                 href={item.href}
-                className="block whitespace-nowrap rounded-xl px-3 py-2 text-sm text-foreground/95 transition-colors hover:bg-secondary xl:text-base"
+                className="block whitespace-normal rounded-xl px-3 py-2 text-sm text-foreground/95 transition-colors hover:bg-secondary xl:text-base"
               >
                 {item.label}
               </Link>
@@ -144,7 +144,7 @@ export function MainNav({
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="block rounded-2xl px-3 py-2.5 text-lg text-foreground/95 hover:bg-secondary"
+                      className="block rounded-xl px-3 py-2.5 text-base text-foreground/95 hover:bg-secondary"
                       onClick={onNavigate}
                     >
                       {item.label}
@@ -163,7 +163,7 @@ export function MainNav({
         onClick={onNavigate}
       >
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--ritanowa-gold)]">
-          採用情報
+          スタッフ募集
         </span>
         <span className="mt-1 block text-xl font-bold text-foreground">
           {recruitNavLink.label}
@@ -192,7 +192,7 @@ export function MainNav({
       <div className="rounded-3xl px-4 py-2 text-sm text-muted-foreground">
         <Link
           href={`tel:${siteConfig.phoneLandline}`}
-          className="font-medium text-[var(--ritanowa-terracotta)] underline"
+          className="font-medium text-[var(--ritanowa-terracotta-text)] underline"
           onClick={onNavigate}
         >
           固定 {siteConfig.phoneLandlineDisplay}
