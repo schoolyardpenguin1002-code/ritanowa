@@ -18,18 +18,18 @@ export function ServiceCard({
   return (
     <article
       className={cn(
-        "flex h-full min-w-0 flex-col gap-3 rounded-3xl border border-border/80 bg-card p-5 shadow-sm transition-shadow hover:shadow-md sm:gap-4 sm:p-8",
+        "flex h-full min-w-0 flex-col gap-3 rounded-3xl border border-border/80 bg-card p-5 sm:gap-4 sm:p-6",
         className
       )}
     >
       <div
-        className="flex size-14 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_12%,transparent)] text-[var(--ritanowa-terracotta)]"
+        className="flex size-14 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_12%,transparent)] text-[var(--ritanowa-terracotta-text)]"
         aria-hidden
       >
         <Icon className="size-7" strokeWidth={1.75} />
       </div>
       <h3 className="text-lg font-semibold leading-snug sm:text-xl">{title}</h3>
-      <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
+      <p className="text-base leading-[1.8] text-muted-foreground">{description}</p>
     </article>
   );
 }
