@@ -9,7 +9,7 @@ export function ConcernGateway() {
   return (
     <RevealSection
       id="concern-gateway"
-      className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_92%,var(--ritanowa-sand))] py-16 md:py-24 lg:py-32"
+      className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_92%,var(--ritanowa-sand))] py-12 md:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
         <div className="relative">
@@ -19,7 +19,7 @@ export function ConcernGateway() {
               <Image src="/ritanowa-faces-upright.svg" alt="" width={1080} height={670} unoptimized className="pointer-events-none absolute right-full top-[calc(50%_-_52px)] mr-4 hidden h-auto w-40 -translate-y-1/2 rotate-[-5deg] lg:block lg:w-52 xl:w-64" />
               <h2 className="text-balance text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl md:text-4xl">こんなことで困っていませんか</h2>
             </div>
-            <p className="mt-3 text-pretty text-base leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg md:text-xl">不登校、発達の特性、お子さまの気持ちの不調、ご家族の負担——診断名の有無にかかわらず、一人で抱え込まず、まずは読み物やFAQで整理してみてください。医療的判断は主治医にお任せし、私たちは訪問看護の立場からご家庭に寄り添います。</p>
+            <p className="mt-3 text-pretty text-base leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg md:text-xl">不登校や発達の特性、こころの不調など、お子さまのこと、ご家族のこと。一人で抱え込まず、まずはお気軽にご相談ください。</p>
             <Image src="/ritanowa-faces-upright.svg" alt="" width={1080} height={670} unoptimized className="pointer-events-none mt-2 h-auto w-24 lg:hidden" />
           </div>
         </div>
@@ -29,7 +29,7 @@ export function ConcernGateway() {
             <li key={c.href} className="min-w-0">
               <Link
                 href={c.href}
-                className="group flex h-full min-h-[100px] flex-col justify-between rounded-3xl border border-border/80 bg-card p-4 shadow-sm transition-all hover:border-[var(--ritanowa-gold)]/50 hover:shadow-md sm:min-h-[120px] sm:p-5"
+                className="group flex h-full min-h-[100px] flex-col justify-between rounded-3xl border border-border/80 bg-card p-4 transition-colors hover:border-[var(--ritanowa-gold)]/50 sm:min-h-[120px] sm:p-5"
               >
                 <span className="text-base font-semibold leading-snug text-foreground sm:text-lg">
                   {c.title}
