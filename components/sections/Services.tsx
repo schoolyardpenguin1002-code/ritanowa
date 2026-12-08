@@ -52,13 +52,13 @@ export function Services() {
     <RevealSection id="services" className="py-12 md:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
         <div className="relative">
-          <Image src="/ritanowa-jellyfish-bubbles.svg" alt="" width={1080} height={720} unoptimized className="pointer-events-none absolute -right-2 -top-32 hidden h-auto w-[calc((100%_-_44rem)/2)] xl:block 2xl:right-[-104px] 2xl:w-80" />
+          <Image src="/ritanowa-jellyfish-bubbles.svg" alt="" width={1080} height={720} unoptimized className="pointer-events-none absolute right-0 -top-24 hidden h-auto w-40 2xl:block" />
         <SectionTitle
           eyebrow="Services"
           title="小児精神科訪問看護でできること"
           lead="医師の指示とケアプランに基づき、お子さまの在宅療養とご家族の暮らしを支えます。"
         />
-          <Image src="/ritanowa-jellyfish-bubbles.svg" alt="" width={1080} height={720} unoptimized className="pointer-events-none ml-auto mt-1 h-auto w-44 xl:hidden" />
+          <Image src="/ritanowa-jellyfish-bubbles.svg" alt="" width={1080} height={720} unoptimized className="pointer-events-none ml-auto mt-2 h-auto w-28 sm:w-32 2xl:hidden" />
         </div>
 
         <RevealRingList className="mt-8 grid gap-4 md:gap-6 sm:grid-cols-2 xl:grid-cols-3">
