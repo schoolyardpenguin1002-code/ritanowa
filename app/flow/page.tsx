@@ -34,7 +34,7 @@ const steps = [
   },
 ] as const;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/flow" },
   title: "ご利用の流れ",
   description: `訪問看護の利用までの流れの概要です。${siteConfig.nameShort}`,
 };
