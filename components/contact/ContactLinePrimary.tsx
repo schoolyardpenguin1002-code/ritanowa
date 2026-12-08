@@ -11,8 +11,8 @@ const lineReady =
 export function ContactLinePrimary() {
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border-2 border-[var(--ritanowa-gold)]/45 bg-[color-mix(in_srgb,var(--ritanowa-sand)_30%,var(--card))] p-6 shadow-sm sm:p-8">
-        <p className="text-sm font-semibold tracking-wide text-[var(--ritanowa-gold)]">
+      <div className="rounded-3xl border border-[#cbd6c3] bg-[#e8efe4] p-5 dark:bg-card sm:p-8">
+        <p className="text-sm font-semibold tracking-wide text-[#52694f] dark:text-foreground">
           いちばんおすすめ
         </p>
         <p className="mt-3 text-pretty text-lg leading-relaxed text-foreground sm:text-xl">
@@ -25,7 +25,7 @@ export function ContactLinePrimary() {
             href={siteConfig.lineUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-6 flex min-h-[4.25rem] w-full items-center justify-center gap-3 rounded-3xl px-6 py-5 text-lg font-bold text-white shadow-lg transition-[filter,transform] hover:brightness-105 active:scale-[0.99] sm:text-xl"
+            className="group mt-6 flex min-h-[4.25rem] w-full items-center justify-center gap-3 rounded-full px-4 py-4 text-lg font-bold text-white shadow-none transition-[filter,transform] hover:brightness-105 active:scale-[0.99] sm:text-xl"
             style={{ backgroundColor: LINE_GREEN }}
           >
             <span
@@ -47,7 +47,7 @@ export function ContactLinePrimary() {
         )}
       </div>
 
-      <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm sm:p-8">
+      <div className="rounded-3xl border border-border/60 bg-card p-5 sm:p-8">
         <p className="flex items-center gap-2 text-base font-semibold text-foreground sm:text-lg">
           <Phone className="size-5 shrink-0 text-[var(--ritanowa-terracotta)]" aria-hidden />
           お急ぎの方はお電話ください
