@@ -7,7 +7,7 @@ import { buttonVariants } from "@/lib/button-variants";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/women" },
   title: "お母さんと女性のこころ｜高崎市・前橋市の訪問看護",
   description:
     "産後のつらさ、子育て中の限界、更年期の落ち込み。高崎市・前橋市の訪問看護ステーションりたのわは、お母さんと女性のこころを家で支えます。産婦人科での診療経験を持つ医師と連携しています。",
