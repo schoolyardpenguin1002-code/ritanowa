@@ -8,7 +8,7 @@ import { RepresentativeNurseCard } from "@/components/staff/RepresentativeNurseC
 import { director, nurses, representativeNurse } from "@/lib/staff-data";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/staff" },
   title: "スタッフ紹介",
   description: `${siteConfig.name}の代表挨拶と管理者／代表看護師をご紹介します。`,
 };
