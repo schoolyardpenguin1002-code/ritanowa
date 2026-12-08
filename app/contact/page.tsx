@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Mail } from "lucide-react";
 
 import { ContactGoogleForm } from "@/components/contact/ContactGoogleForm";
 import { ContactLinePrimary } from "@/components/contact/ContactLinePrimary";
@@ -21,13 +22,13 @@ export default function ContactPage() {
         title="お問い合わせ"
         description="LINEからのお問い合わせが便利です。なんでもお気軽にどうぞ。くわしい内容は下記フォーム、お急ぎの場合はお電話ください。"
       />
-      <RevealSection className="page-container-narrow py-12 md:py-16">
+      <RevealSection className="mx-auto max-w-4xl px-4 py-10 md:px-8 md:py-14">
         <ContactLinePrimary />
 
         <ContactGoogleForm />
 
-        <div className="mt-10 rounded-3xl border border-border/80 bg-card p-6 shadow-sm sm:p-8">
-          <p className="font-semibold text-foreground">メール</p>
+        <div className="mt-6 rounded-3xl border border-border/60 bg-card p-5 sm:p-8">
+          <p className="flex items-center gap-2 font-semibold text-foreground"><Mail aria-hidden className="size-5 text-[#58755d]" />メール</p>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={`mailto:${siteConfig.email}`}
@@ -39,7 +40,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="mt-8 rounded-3xl border border-border/80 bg-card p-6 shadow-sm">
+        <div className="mt-6 rounded-3xl border border-border/60 bg-card p-6">
           <SocialLinks showCaption instanceId="contact" />
         </div>
       </RevealSection>
