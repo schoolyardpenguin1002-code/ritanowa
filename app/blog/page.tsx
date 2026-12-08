@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Search, ArrowRight } from "lucide-react";
 
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SubpageHeader } from "@/components/SubpageHeader";
@@ -12,33 +13,34 @@ export const metadata: Metadata = {
 };
 
 type Props = {
-  searchParams: Promise<{ category?: string; sort?: string }>;
+  searchParams: Promise<{ category?: string; sort?: string; q?: string }>;
 };
 
 /** カテゴリごとに固定した淡い背景色 */
 const CATEGORY_TINTS: Record<string, string> = {
-  "発達特性": "#DDECF8",
-  "ご家族向け": "#F7DFE7",
-  "不登校・学校生活": "#DFEDE0",
-  "家庭での関わり方": "#FFF0C9",
-  "訪問看護・連携": "#EAE1F5",
+  "発達特性": "#e5edf2",
+  "ご家族向け": "#f3e4e1",
+  "不登校・学校生活": "#e5eddf",
+  "家庭での関わり方": "#f4e6d8",
+  "訪問看護・連携": "#eee9f3",
   "制度・相談先": "#EFE5D8",
 };
 
 export default async function BlogPage({ searchParams }: Props) {
-  const { category, sort } = await searchParams;
+  const { category, sort, q } = await searchParams;
+  const query = typeof q === "string" ? q.trim() : "";
   const all = getAllBlogPosts();
   const categories = getBlogCategories();
-  const filtered = category
-    ? all.filter((p) => p.frontmatter.category === category)
-    : all;
+  const matching = all.filter((p) => !query || query.toLocaleLowerCase().split(/\s+/).every((word) => `${p.frontmatter.title} ${p.frontmatter.excerpt} ${p.frontmatter.category} ${p.content}`.toLocaleLowerCase().includes(word)));
+  const filtered = category ? matching.filter((p) => p.frontmatter.category === category) : matching;
   const posts =
     sort === "asc" ? [...filtered].reverse() : filtered;
   const countOf = (c?: string) =>
-    c ? all.filter((p) => p.frontmatter.category === c).length : all.length;
+    c ? matching.filter((p) => p.frontmatter.category === c).length : matching.length;
   const buildHref = (c?: string, s?: string) => {
     const params = new URLSearchParams();
     if (c) params.set("category", c);
+    if (query) params.set("q", query);
     if (s === "asc") params.set("sort", "asc");
     const q = params.toString();
     return q ? `/blog?${q}` : "/blog";
@@ -51,12 +53,20 @@ export default async function BlogPage({ searchParams }: Props) {
         description="小児精神科訪問看護や、お子さま・ご家族向けの読み物を掲載しています。"
       />
       <section className="mx-auto max-w-5xl px-4 py-10 md:px-8 md:py-14">
+        <form action="/blog" method="get" className="mb-6 flex flex-wrap items-center gap-2 rounded-3xl border border-border/60 bg-card p-3">
+          <Search aria-hidden className="ml-2 size-5 shrink-0 text-[#58755d]" />
+          <input name="q" aria-label="コラムを検索" defaultValue={query} placeholder="気になるキーワードから探す" className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base outline-offset-2" />
+          {category && <input type="hidden" name="category" value={category} />}
+          {sort === "asc" && <input type="hidden" name="sort" value="asc" />}
+          <button type="submit" className="rounded-full bg-[#e3eadb] px-5 py-3 font-semibold text-[#52694f]">検索</button>
+          {query && <Link href="/blog" className="px-2 text-sm underline">検索を解除</Link>}
+        </form>
         <div className="mb-6 flex flex-wrap gap-2">
           <Link
             href={buildHref(undefined, sort)}
-            className={`rounded-full px-4 py-2 text-lg font-medium ${
+            className={`rounded-full px-4 py-2 text-sm font-medium sm:text-base ${
               !category
-                ? "bg-primary text-primary-foreground"
+                ? "bg-[#e3eadb] text-[#52694f]"
                 : "border border-border bg-card hover:bg-secondary"
             }`}
           >
@@ -66,9 +76,9 @@ export default async function BlogPage({ searchParams }: Props) {
             <Link
               key={c}
               href={buildHref(c, sort)}
-              className={`rounded-full px-4 py-2 text-lg font-medium ${
+              className={`rounded-full px-4 py-2 text-sm font-medium sm:text-base ${
                 category === c
-                  ? "bg-primary text-primary-foreground"
+                  ? "bg-[#e3eadb] text-[#52694f]"
                   : "border border-border bg-card hover:bg-secondary"
               }`}
             >
@@ -110,7 +120,7 @@ export default async function BlogPage({ searchParams }: Props) {
               <li key={item.slug} className="h-full">
                 <Link
                   href={`/blog/${item.slug}`}
-                  className="flex h-full flex-col overflow-hidden rounded-3xl border border-border/80 bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+                  className="flex h-full flex-col overflow-hidden rounded-3xl border border-border/80 bg-card transition-colors hover:border-[#91a69b]"
                 >
                   <div
                     className="flex min-h-36 items-center p-5"
@@ -128,7 +138,7 @@ export default async function BlogPage({ searchParams }: Props) {
                       {item.frontmatter.excerpt}
                     </p>
                     <span className="mt-auto pt-2 text-sm font-medium text-[var(--ritanowa-terracotta)]">
-                      記事を読む →
+                      <span className="inline-flex items-center gap-2">記事を読む<ArrowRight aria-hidden className="size-4" /></span>
                     </span>
                   </div>
                 </Link>
