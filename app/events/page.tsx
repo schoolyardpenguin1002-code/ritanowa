@@ -20,10 +20,10 @@ export default function EventsPage() {
         description="母子・家族向けの地域イベントを、共有カレンダーでお届けします。協力サポーターの皆さまが更新しています。"
       />
 
-      <RevealSection id="events" className="scroll-mt-24 py-12 md:py-16">
+      <RevealSection id="events" className="scroll-mt-44 py-10 md:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
           <CommunityCalendarEmbed defaultMode="AGENDA" />
-          <aside className="mt-8 rounded-2xl border border-border/70 bg-[color-mix(in_srgb,var(--ritanowa-sand)_22%,var(--card))] p-5 text-sm leading-relaxed text-muted-foreground sm:p-6 sm:text-base">
+          <aside className="mt-6 rounded-3xl border border-border/60 bg-[#f5ecd9] p-4 dark:bg-card text-sm leading-relaxed text-muted-foreground sm:p-6 sm:text-base">
             <p className="font-semibold text-foreground">ご利用上の注意</p>
             <ul className="mt-2 list-inside list-disc space-y-1">
               <li>イベントの主催・運営は各団体・個人に帰属します。</li>
@@ -44,7 +44,7 @@ export default function EventsPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/60 bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_6%,var(--background))] py-12 md:py-16">
+      <RevealSection className="border-t border-border/60 bg-[#e8efe4] dark:bg-background py-12 md:py-16">
         <div className="mx-auto max-w-3xl px-4 text-center md:px-8">
           <p className="text-lg font-semibold text-foreground">
             カレンダーへのイベント登録のご希望
@@ -54,7 +54,7 @@ export default function EventsPage() {
           </p>
           <Link
             href="/contact"
-            className="mt-6 inline-flex min-h-[3rem] items-center justify-center rounded-full bg-[var(--ritanowa-terracotta)] px-8 py-3 text-base font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 sm:text-lg"
+            className="mt-6 inline-flex min-h-[3rem] items-center justify-center rounded-full bg-[#52694f] px-8 py-3 text-base font-semibold text-white transition-opacity hover:opacity-90 sm:text-lg"
           >
             お問い合わせ
           </Link>
