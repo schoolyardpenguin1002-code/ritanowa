@@ -49,7 +49,7 @@ function DesktopDropdown({
         aria-labelledby={`nav-trigger-${groupId}`}
         className="pointer-events-none invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-hover/nav:pointer-events-auto group-hover/nav:visible group-hover/nav:opacity-100 group-focus-within/nav:pointer-events-auto group-focus-within/nav:visible group-focus-within/nav:opacity-100"
       >
-        <ul className="min-w-[220px] rounded-2xl border border-border/80 bg-card p-2 shadow-lg">
+        <ul className="min-w-[220px] rounded-2xl border border-[#e6e0d5] bg-card p-2 shadow-sm">
           {items.map((item) => (
             <li key={item.href} role="none">
               <Link
@@ -79,7 +79,7 @@ export function MainNav({
   if (variant === "desktop") {
     return (
       <nav
-        className="hidden max-w-[70%] flex-1 flex-wrap items-center justify-end gap-x-0.5 gap-y-1 lg:flex xl:max-w-none xl:gap-x-1"
+        className="hidden w-full flex-wrap items-center justify-center gap-x-3 gap-y-2 xl:flex"
         aria-label="メインナビゲーション"
       >
         {headerNavGroups.map((g) => (
@@ -94,7 +94,7 @@ export function MainNav({
           href={contactNavLink.href}
           className={cn(
             buttonVariants({ variant: "default" }),
-            "ml-1.5 inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-base font-bold shadow-md ring-2 ring-[color-mix(in_srgb,var(--ritanowa-gold)_45%,transparent)] transition-[filter,box-shadow] hover:brightness-[1.04] hover:shadow-lg xl:gap-2 xl:px-6 xl:py-3 xl:text-lg"
+            "ml-1.5 inline-flex shrink-0 items-center gap-2 rounded-full bg-[#e3eadb] px-5 py-2.5 text-base font-semibold text-[#52694f] shadow-none hover:bg-[#d5e2ce]"
           )}
         >
           <Mail className="size-4 shrink-0 xl:size-5" aria-hidden />
@@ -103,7 +103,7 @@ export function MainNav({
         <Link
           href={recruitNavLink.href}
           className={cn(
-            "relative ml-2 shrink-0 overflow-hidden rounded-full border-2 border-[var(--ritanowa-gold)] bg-gradient-to-br from-[color-mix(in_srgb,var(--ritanowa-gold)_28%,#fffefb)] via-[color-mix(in_srgb,var(--ritanowa-sand)_55%,#fff)] to-[color-mix(in_srgb,var(--ritanowa-terracotta)_14%,var(--background))] px-4 py-2.5 text-base font-bold tracking-tight text-[var(--ritanowa-ink)] shadow-md ring-2 ring-[var(--ritanowa-gold)]/25 transition-[filter,box-shadow] hover:brightness-[1.03] hover:shadow-lg xl:px-5 xl:text-lg"
+            "ml-2 shrink-0 rounded-full border border-[#ded5c5] px-4 py-2.5 text-base font-medium text-foreground hover:bg-secondary"
           )}
         >
           <span className="relative z-10">{recruitNavLink.label}</span>
@@ -114,20 +114,20 @@ export function MainNav({
 
   return (
     <nav
-      className="flex flex-col gap-3 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden"
+      className="flex flex-col gap-3 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] xl:hidden"
       aria-label="メインナビゲーション"
     >
       <Link
         href={contactNavLink.href}
         onClick={onNavigate}
-        className="group relative overflow-hidden rounded-3xl border-2 border-[color-mix(in_srgb,var(--ritanowa-gold)_55%,var(--ritanowa-terracotta))] bg-gradient-to-br from-[var(--ritanowa-terracotta)] via-[color-mix(in_srgb,var(--ritanowa-terracotta)_92%,#c45a3a)] to-[color-mix(in_srgb,var(--ritanowa-terracotta)_78%,#8b3d2a)] px-5 py-5 text-left text-primary-foreground shadow-lg ring-2 ring-[color-mix(in_srgb,var(--ritanowa-gold)_35%,transparent)] transition hover:brightness-[1.05] hover:shadow-xl"
+        className="rounded-2xl border border-[#d5e2ce] bg-[#e3eadb] px-5 py-4 text-left text-[#52694f] hover:bg-[#d5e2ce]"
       >
-        <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/90">
+        <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#52694f]">
           <Mail className="size-4" aria-hidden />
           Contact
         </span>
         <span className="mt-1 block text-xl font-bold">{contactNavLink.label}</span>
-        <span className="mt-2 block text-base leading-snug text-white/90">
+        <span className="mt-2 block text-base leading-snug text-[#52694f]">
           LINE・フォームから、お気軽にご相談ください
         </span>
       </Link>
@@ -159,7 +159,7 @@ export function MainNav({
 
       <Link
         href={recruitNavLink.href}
-        className="group relative overflow-hidden rounded-3xl border-2 border-[var(--ritanowa-gold)] bg-gradient-to-br from-[color-mix(in_srgb,var(--ritanowa-gold)_22%,#fffefb)] via-[color-mix(in_srgb,var(--ritanowa-sand)_50%,#fff)] to-[color-mix(in_srgb,var(--ritanowa-terracotta)_12%,var(--background))] px-5 py-5 text-left shadow-lg ring-2 ring-[var(--ritanowa-gold)]/20 transition hover:shadow-xl"
+        className="rounded-2xl border border-[#ded5c5] bg-card px-5 py-4 text-left hover:bg-secondary"
         onClick={onNavigate}
       >
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--ritanowa-gold)]">
