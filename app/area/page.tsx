@@ -9,8 +9,8 @@ import { buttonVariants } from "@/lib/button-variants";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "対応地域・アクセス",
+export const metadata: Metadata = { alternates: { canonical: "/area" },
+  title: "高崎市・前橋市の訪問看護対応地域・アクセス",
   description: `${siteConfig.name}の訪問エリア（高崎・前橋・安中・富岡・藤岡・甘楽郡ほか）とアクセスについて。`,
 };
 
