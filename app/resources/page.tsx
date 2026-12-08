@@ -9,7 +9,7 @@ import { buttonVariants } from "@/lib/button-variants";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/resources" },
   title: "お役立ち情報（群馬・高崎の相談窓口と制度）",
   description:
     "群馬県・高崎市で、お子さまの発達・不登校・こころの不調に悩むご家族のための相談窓口と制度のまとめ。自立支援医療・精神科訪問看護の使い方も解説します。",
