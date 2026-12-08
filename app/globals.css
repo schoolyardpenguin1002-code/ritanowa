@@ -66,6 +66,8 @@
   /** テキスト用ブルー（クリーム地で読める深めの青。視認性用） */
   --ritanowa-blue: #21637e;
   --ritanowa-ink: #2a221c;
+  --ritanowa-gold-text: #80652e;
+  --ritanowa-terracotta-text: #a34d3c;
 
   --background: #faf8f3;
   --foreground: var(--ritanowa-ink);
@@ -271,7 +273,7 @@
   .blog-article li { padding-left: 0.3rem; margin-bottom: 0.55rem; }
   .blog-article a { font-weight: 700; text-underline-offset: 4px; }
   @media (max-width: 640px) {
-    .blog-article { line-height: 1.95; }
+    .blog-article { line-height: 1.95; overflow-wrap: anywhere; }
     .blog-article h2 { margin-top: 2.5rem; padding-left: 0.75rem; }
     .blog-article blockquote { padding: 1rem; }
   }
