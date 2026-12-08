@@ -40,8 +40,8 @@ const serviceItems = [
   "主治医・地域の公的機関・行政・NPO・学校等との情報共有と連携",
 ] as const;
 
-export const metadata: Metadata = {
-  title: "小児精神科訪問看護とは",
+export const metadata: Metadata = { alternates: { canonical: "/visit-nursing" },
+  title: "高崎市・前橋市の小児精神科訪問看護とは",
   description: `${siteConfig.nameShort}が提供する小児精神科訪問看護の概要。不登校・発達の特性・在宅療養の支援。高崎市・群馬県内。`,
 };
 
