@@ -20,9 +20,9 @@ export function Footer() {
   return (
     <section
       id="contact"
-      className="border-t border-border/70 bg-[color-mix(in_srgb,var(--ritanowa-sand)_35%,var(--background))] py-16 md:py-24"
+      className="border-t border-border/70 bg-[#e9ede3] py-10 dark:bg-background md:py-14"
     >
-      <div aria-hidden="true" className="pointer-events-none mx-auto mb-8 max-w-6xl px-4">
+      <div aria-hidden="true" className="pointer-events-none mx-auto mb-5 max-w-6xl px-4">
         <svg viewBox="0 0 720 100" className="h-24 w-full sm:h-32" preserveAspectRatio="xMidYMid meet" fill="none" strokeLinecap="round" strokeLinejoin="round">
           <path d="M0 89 Q90 78 180 89 T360 89 T540 89 T720 89 V100 H0Z" fill="#dce5d1"/>
           {[{x:45,y:40,c:"#e58a9e",s:1},{x:120,y:59,c:"#efbc45",s:.72},{x:200,y:46,c:"#ae8bc5",s:.9},{x:520,y:55,c:"#e3b879",s:.8},{x:600,y:36,c:"#e58a9e",s:1.1},{x:675,y:57,c:"#efbc45",s:.75}].map(({x,y,c,s}) => (
@@ -44,7 +44,7 @@ export function Footer() {
             群馬県高崎市浜尻町を拠点に、小児精神科の訪問看護サービスを提供しています。
           </p>
 
-          <div className="rounded-2xl border-2 border-[color-mix(in_srgb,#06C755_45%,var(--border))] bg-[color-mix(in_srgb,#06C755_8%,var(--card))] p-4 shadow-sm sm:p-5">
+          <div className="rounded-3xl border border-[#cbd6c3] bg-card p-5 sm:p-6">
             <p className="text-xs font-semibold uppercase tracking-wide text-[#06C755]">
               お問い合わせはまずこちら
             </p>
@@ -56,7 +56,7 @@ export function Footer() {
                 href={siteConfig.lineUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-4 flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-base font-bold text-white shadow-md transition-[filter,transform] hover:brightness-105 active:scale-[0.99] sm:text-lg"
+                className="group mt-4 flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-base font-bold text-white shadow-none transition-[filter,transform] hover:brightness-105 active:scale-[0.99] sm:text-lg"
                 style={{ backgroundColor: LINE_GREEN }}
               >
                 <span
@@ -175,14 +175,14 @@ export function Footer() {
 
           <nav
             aria-label="サイト内リンク（カテゴリ別）"
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+            className="grid grid-cols-1 gap-5 rounded-3xl border border-[#cbd6c3] bg-card/70 p-5 sm:grid-cols-2"
           >
             {navGroups.map((g) => (
               <div key={g.id} className="space-y-2">
-                <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground">
+                <p className="text-sm font-bold tracking-wide text-[#52694f] dark:text-foreground">
                   {g.label}
                 </p>
-                <ul className="flex flex-col gap-1.5">
+                <ul className="flex flex-col gap-2">
                   {g.items.map((l) => (
                     <li key={l.href}>
                       <Link
@@ -200,7 +200,7 @@ export function Footer() {
 
           <Link
             href={recruitNavLink.href}
-            className="flex items-center justify-between gap-3 rounded-2xl border-2 border-[var(--ritanowa-gold)]/65 bg-gradient-to-r from-[color-mix(in_srgb,var(--ritanowa-gold)_14%,var(--card))] to-[color-mix(in_srgb,var(--ritanowa-sand)_30%,var(--card))] px-4 py-3 text-base font-bold text-foreground shadow-sm transition hover:shadow-md"
+            className="flex items-center justify-between gap-3 rounded-full border border-[#cbd6c3] bg-card px-5 py-3 text-base font-semibold text-foreground transition hover:bg-secondary"
           >
             <span>{recruitNavLink.label}</span>
             <span className="text-xl text-[var(--ritanowa-gold)]" aria-hidden>
@@ -232,7 +232,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="min-w-0 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm md:sticky md:top-24">
+        <div className="min-w-0 overflow-hidden rounded-3xl border border-[#cbd6c3] bg-card md:sticky md:top-44">
           <div className="aspect-[4/3] w-full md:aspect-[4/5] lg:min-h-0">
             <iframe
               title="Googleマップ — 群馬県高崎市浜尻町209-5 付近"
@@ -246,7 +246,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-3 max-w-6xl border-t border-border/60 px-4 pt-6 text-center text-sm text-muted-foreground md:mt-3 md:px-8 md:pt-8 md:text-base">
+      <div className="mx-auto mt-8 max-w-6xl border-t border-border/60 px-4 pt-6 text-center text-sm text-muted-foreground md:mt-10 md:px-8 md:pt-8 md:text-base">
         <p>
           © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
         </p>
