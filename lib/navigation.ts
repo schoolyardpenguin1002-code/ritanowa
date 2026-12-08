@@ -35,6 +35,8 @@ export const navGroups: readonly NavGroup[] = [
     { href: "/philosophy", label: "経営理念" },
     { href: "/#director-message", label: "代表挨拶" },
     { href: "/staff", label: "スタッフ" },
+    { href: "/daily", label: "りたのわの日常" },
+    { href: "/family-voices", label: "ご家族の声" },
     { href: "/company", label: "運営会社" },
   ] },
   { id: "pediatric", label: "訪問看護について", items: [
