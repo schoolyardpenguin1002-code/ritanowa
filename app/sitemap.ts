@@ -33,6 +33,7 @@ const staticPaths = [
   "/clinic",
   "/group-home",
   "/company",
+  "/daily",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -48,7 +49,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const main = staticPaths.map((path) => ({
     url: `${base}${path}`,
-    lastModified: new Date(),
   }));
 
   return [...main, ...news, ...blog];
