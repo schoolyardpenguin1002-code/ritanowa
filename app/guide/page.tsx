@@ -7,7 +7,7 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/guide" },
   title: "ご相談のヒント",
   description: `小児精神科訪問看護を検討する前の不安や、お子さま・ご家族の悩みについて。${siteConfig.nameShort}（高崎市）。`,
 };
