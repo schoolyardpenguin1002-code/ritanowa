@@ -40,11 +40,11 @@ export function CommunityCalendarEmbed({
 
   return (
     <div className="space-y-4">
-      <div className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-[#cbd6c3] bg-card">
         <iframe
           title="地域イベントカレンダー（母子・家族向け）"
           src={embedSrc}
-          className="h-[min(720px,75vh)] w-full border-0 bg-white"
+          className="h-[540px] w-full sm:h-[min(720px,75vh)] border-0 bg-white"
           loading="lazy"
         />
       </div>
@@ -54,7 +54,7 @@ export function CommunityCalendarEmbed({
           href={openUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-semibold text-[var(--ritanowa-terracotta)] underline-offset-4 hover:underline"
+          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#e8efe4] px-4 py-2 font-semibold text-[#52694f] hover:underline"
         >
           Googleカレンダーで開く
           <ExternalLink className="size-4" aria-hidden />
