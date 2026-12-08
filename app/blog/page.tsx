@@ -7,7 +7,7 @@ import { SubpageHeader } from "@/components/SubpageHeader";
 import { getAllBlogPosts, getBlogCategories } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/blog" },
   title: "ブログ・コラム",
   description: `小児精神科訪問看護・お子さまとご家族向けのコラム。${siteConfig.nameShort}（高崎市）。`,
 };
