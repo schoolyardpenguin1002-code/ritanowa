@@ -6,7 +6,7 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/privacy" },
   title: "プライバシーポリシー",
   description: `${siteConfig.name}の個人情報の取り扱いについて。`,
   robots: { index: true, follow: true },
