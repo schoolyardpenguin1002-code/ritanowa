@@ -3,13 +3,25 @@ import { ArrowRight } from "lucide-react";
 
 import { EmailCopyButton } from "@/components/EmailCopyButton";
 import { SocialLinks } from "@/components/SocialLinks";
-import { navGroups, recruitNavLink } from "@/lib/navigation";
+import { recruitNavLink } from "@/lib/navigation";
 import { siteConfig } from "@/lib/site-config";
 
 const LINE_GREEN = "#06C755";
 
 const lineReady =
   siteConfig.lineUrl.trim().length > 0 && /^https?:\/\//i.test(siteConfig.lineUrl);
+
+const footerLinks = [
+  { href: "/about", label: "りたのわについて" },
+  { href: "/visit-nursing", label: "訪問看護について" },
+  { href: "/flow", label: "利用の流れ" },
+  { href: "/pricing", label: "ご利用料金" },
+  { href: "/area", label: "対応地域" },
+  { href: "/faq", label: "よくある質問" },
+  { href: "/partnership", label: "学校・関係機関の皆さまへ" },
+  { href: "/blog", label: "コラム" },
+  { href: "/company", label: "運営会社" },
+] as const;
 
 const legalLinks = [
   { href: "/privacy", label: "プライバシーポリシー" },
@@ -20,7 +32,7 @@ export function Footer() {
   return (
     <section
       id="contact"
-      className="border-t border-border/70 bg-[#e9ede3] py-10 dark:bg-background md:py-14"
+      className="border-t border-border/70 bg-[#e9ede3] pt-10 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] dark:bg-background md:pt-14"
     >
       <div aria-hidden="true" className="pointer-events-none mx-auto mb-5 max-w-6xl px-4">
         <svg viewBox="0 0 720 100" className="h-24 w-full sm:h-32" preserveAspectRatio="xMidYMid meet" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -45,11 +57,11 @@ export function Footer() {
           </p>
 
           <div className="rounded-3xl border border-[#cbd6c3] bg-card p-5 sm:p-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#06C755]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#28734b]">
               お問い合わせはまずこちら
             </p>
             <p className="mt-2 text-pretty text-base font-medium leading-relaxed text-foreground md:text-lg">
-              まず公式LINEからお問い合わせをください。公式LINEが最も繋がりやすいです。
+              公式LINEからのご相談が最もスムーズです。
             </p>
             {lineReady ? (
               <Link
@@ -78,7 +90,7 @@ export function Footer() {
               お急ぎの方は下記お電話、くわしい内容は
               <Link
                 href="/contact"
-                className="font-medium text-[var(--ritanowa-terracotta)] underline-offset-4 hover:underline"
+                className="font-medium text-[var(--ritanowa-terracotta-text)] underline-offset-4 hover:underline"
               >
                 お問い合わせページ
               </Link>
@@ -130,7 +142,7 @@ export function Footer() {
               <dd className="mt-1 space-y-2">
                 <a
                   href={`tel:${siteConfig.phone}`}
-                  className="-mx-2 block min-h-[44px] rounded-xl px-2 py-2 text-base font-medium text-[var(--ritanowa-terracotta)] underline-offset-4 transition-colors hover:bg-secondary/80 hover:underline"
+                  className="-mx-2 block min-h-[44px] rounded-xl px-2 py-2 text-base font-medium text-[var(--ritanowa-terracotta-text)] underline-offset-4 transition-colors hover:bg-secondary/80 hover:underline"
                 >
                   <span className="block text-xs text-muted-foreground">優先（携帯）</span>
                   {siteConfig.phoneDisplay}
@@ -138,7 +150,7 @@ export function Footer() {
                 <div>
                   <a
                     href={`tel:${siteConfig.phoneLandline}`}
-                    className="-mx-2 block min-h-[44px] rounded-xl px-2 py-2 text-base font-medium text-[var(--ritanowa-terracotta)] underline-offset-4 transition-colors hover:bg-secondary/80 hover:underline"
+                    className="-mx-2 block min-h-[44px] rounded-xl px-2 py-2 text-base font-medium text-[var(--ritanowa-terracotta-text)] underline-offset-4 transition-colors hover:bg-secondary/80 hover:underline"
                   >
                     <span className="block text-xs text-muted-foreground">固定</span>
                     {siteConfig.phoneLandlineDisplay}
@@ -156,7 +168,7 @@ export function Footer() {
               <dd className="mt-1 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="min-h-[44px] break-all py-1 text-sm font-medium text-[var(--ritanowa-terracotta)] underline-offset-4 hover:underline md:text-base"
+                  className="min-h-[44px] break-all py-1 text-sm font-medium text-[var(--ritanowa-terracotta-text)] underline-offset-4 hover:underline md:text-base"
                 >
                   {siteConfig.email}
                 </a>
@@ -173,29 +185,9 @@ export function Footer() {
             </div>
           </dl>
 
-          <nav
-            aria-label="サイト内リンク（カテゴリ別）"
-            className="grid grid-cols-1 gap-5 rounded-3xl border border-[#cbd6c3] bg-card/70 p-5 sm:grid-cols-2"
-          >
-            {navGroups.map((g) => (
-              <div key={g.id} className="space-y-2">
-                <p className="text-sm font-bold tracking-wide text-[#52694f] dark:text-foreground">
-                  {g.label}
-                </p>
-                <ul className="flex flex-col gap-2">
-                  {g.items.map((l) => (
-                    <li key={l.href}>
-                      <Link
-                        href={l.href}
-                        className="text-sm font-medium text-foreground/90 underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                      >
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <nav aria-label="主なページ" className="rounded-3xl border border-[#cbd6c3] bg-card/70 p-5">
+            <h3 className="mb-3 text-sm font-bold text-[#52694f] dark:text-foreground">主なページ</h3>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-3">{footerLinks.map(l => <li key={l.href} className="min-w-0"><Link href={l.href} className="block text-sm font-medium leading-relaxed text-foreground/90 underline-offset-4 hover:underline">{l.label}</Link></li>)}</ul>
           </nav>
 
           <Link
@@ -225,7 +217,7 @@ export function Footer() {
               href={siteConfig.mapSearchUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[var(--ritanowa-terracotta)] underline-offset-4 hover:underline"
+              className="font-medium text-[var(--ritanowa-terracotta-text)] underline-offset-4 hover:underline"
             >
               Googleマップで所在地を開く
             </a>
