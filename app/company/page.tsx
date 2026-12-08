@@ -62,10 +62,10 @@ export default function CompanyPage() {
         </div>
       </div>
 
-      <RevealSection className="mx-auto max-w-4xl space-y-16 px-4 py-14 text-lg leading-relaxed md:px-8 md:py-20">
+      <RevealSection className="mx-auto w-full max-w-5xl space-y-12 px-4 py-10 text-base leading-relaxed md:space-y-16 md:px-8 md:py-16 md:text-lg">
         {/* 社是・理念ブロック */}
-        <section className="space-y-8 text-center">
-          <div className="space-y-3">
+        <section className="grid gap-4 text-center md:grid-cols-2">
+          <div className="space-y-3 rounded-3xl bg-[#e5eddf] p-6 text-[#35443a] sm:p-8">
             <p className="text-sm font-semibold tracking-widest text-[var(--ritanowa-gold)]">
               社是
             </p>
@@ -73,7 +73,7 @@ export default function CompanyPage() {
               利他主義
             </p>
           </div>
-          <div className="space-y-3">
+          <div className="space-y-3 rounded-3xl bg-[#f4e6d8] p-6 text-[#514737] sm:p-8">
             <p className="text-sm font-semibold tracking-widest text-[var(--ritanowa-gold)]">
               理念
             </p>
@@ -83,7 +83,7 @@ export default function CompanyPage() {
               ウェルビーイングで世界を満たす。
             </p>
           </div>
-          <div className="mx-auto max-w-2xl space-y-3 rounded-3xl border border-border/80 bg-card p-8 shadow-sm">
+          <div className="space-y-3 rounded-3xl border border-border/60 bg-card p-6 md:col-span-2 sm:p-8">
             <p className="text-sm font-semibold tracking-widest text-[var(--ritanowa-gold)]">
               自社におけるウェルビーイングの定義
             </p>
@@ -94,7 +94,7 @@ export default function CompanyPage() {
         </section>
 
         {/* 代表の物語 */}
-        <section className="space-y-4">
+        <section className="space-y-4 rounded-3xl border border-border/60 bg-card p-5 sm:p-8">
           <h2 className="text-2xl font-bold">なぜ医師が、訪問看護から始めたのか</h2>
           <p className="text-muted-foreground">
             外来の数分間では、届かないものがあります。診察と診察のあいだ——1年のうち353日は、ご本人とご家族だけの時間です。
@@ -113,11 +113,11 @@ export default function CompanyPage() {
         {/* ロードマップ */}
         <section className="space-y-6">
           <h2 className="text-2xl font-bold">私たちがつくるもの</h2>
-          <div className="space-y-4">
+          <div className="relative space-y-5 border-l-2 border-[#b8c9ad] pl-5 sm:pl-8">
             {ROADMAP.map((r) => (
               <div
                 key={r.title}
-                className="flex flex-col gap-1 rounded-3xl border border-border/80 bg-card p-6 shadow-sm sm:flex-row sm:items-baseline sm:gap-6"
+                className="relative flex flex-col gap-2 rounded-3xl border border-border/60 bg-card p-5 sm:flex-row sm:items-baseline sm:gap-6 before:absolute before:-left-[29px] before:top-7 before:size-3 before:rounded-full before:bg-[#829677] sm:before:-left-[41px]"
               >
                 <span className="shrink-0 text-sm font-bold tracking-wide text-[var(--ritanowa-terracotta)] sm:w-40">
                   {r.period}
@@ -132,7 +132,7 @@ export default function CompanyPage() {
         </section>
 
         {/* ビジョン採用 */}
-        <section className="space-y-6 rounded-3xl bg-[color-mix(in_srgb,var(--ritanowa-sage-light)_55%,var(--background))] p-8 md:p-12">
+        <section className="space-y-6 rounded-3xl bg-[color-mix(in_srgb,var(--ritanowa-sage-light)_55%,var(--background))] p-5 sm:p-8 md:p-12">
           <p className="text-sm font-semibold tracking-widest text-[var(--ritanowa-sage-deep)]">
             RECRUIT
           </p>
@@ -174,7 +174,7 @@ export default function CompanyPage() {
               href="/recruit"
               className={cn(
                 buttonVariants({ variant: "default" }),
-                "inline-flex rounded-3xl px-6 py-6"
+                "inline-flex h-auto min-h-12 whitespace-normal rounded-full px-6 py-3 text-center"
               )}
             >
               採用情報を見る
@@ -183,7 +183,7 @@ export default function CompanyPage() {
               href="/contact"
               className={cn(
                 buttonVariants({ variant: "secondary" }),
-                "inline-flex rounded-3xl px-6 py-6"
+                "inline-flex h-auto min-h-12 whitespace-normal rounded-full px-6 py-3 text-center"
               )}
             >
               カジュアル面談・見学の相談
@@ -192,9 +192,9 @@ export default function CompanyPage() {
         </section>
 
         {/* 会社概要 */}
-        <section className="space-y-3 border-t border-border/60 pt-8 text-base">
+        <section className="space-y-5 rounded-3xl border border-border/60 bg-card p-5 text-base sm:p-8">
           <h2 className="text-xl font-bold">会社概要</h2>
-          <dl className="grid gap-x-8 gap-y-2 sm:grid-cols-[10rem_1fr]">
+          <dl className="grid gap-x-8 gap-y-3 break-words sm:grid-cols-[10rem_minmax(0,1fr)]">
             <dt className="font-semibold text-muted-foreground">社名</dt>
             <dd>株式会社かのう商会</dd>
             <dt className="font-semibold text-muted-foreground">代表</dt>
