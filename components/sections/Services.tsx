@@ -49,7 +49,7 @@ const services = [
 
 export function Services() {
   return (
-    <RevealSection id="services" className="py-16 md:py-24 lg:py-32">
+    <RevealSection id="services" className="py-12 md:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
         <div className="relative">
           <Image src="/ritanowa-jellyfish-bubbles.svg" alt="" width={1080} height={720} unoptimized className="pointer-events-none absolute -right-2 -top-32 hidden h-auto w-[calc((100%_-_44rem)/2)] xl:block 2xl:right-[-104px] 2xl:w-80" />
@@ -61,7 +61,7 @@ export function Services() {
           <Image src="/ritanowa-jellyfish-bubbles.svg" alt="" width={1080} height={720} unoptimized className="pointer-events-none ml-auto mt-1 h-auto w-44 xl:hidden" />
         </div>
 
-        <RevealRingList className="mt-16 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
+        <RevealRingList className="mt-8 grid gap-4 md:gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {services.map((s) => (
             <ServiceCard
               key={s.title}
@@ -72,7 +72,7 @@ export function Services() {
           ))}
         </RevealRingList>
 
-        <p className="mt-12 text-center text-lg">
+        <p className="mt-8 text-center text-lg">
           <Link
             href="/visit-nursing"
             className="font-semibold text-[var(--ritanowa-blue)] underline-offset-4 hover:underline"
