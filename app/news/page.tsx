@@ -8,7 +8,7 @@ import { SubpageHeader } from "@/components/SubpageHeader";
 import { getAllNews } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/news" },
   title: "お知らせ",
   description: `${siteConfig.name}からのお知らせ・更新情報です。`,
 };
