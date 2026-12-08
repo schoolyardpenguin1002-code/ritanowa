@@ -124,11 +124,11 @@ export function MainNav({
       >
         <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#52694f]">
           <Mail className="size-4" aria-hidden />
-          Contact
+          ご相談
         </span>
         <span className="mt-1 block text-xl font-bold">{contactNavLink.label}</span>
         <span className="mt-2 block text-base leading-snug text-[#52694f]">
-          LINE・フォームから、お気軽にご相談ください
+          LINE・フォームでご相談
         </span>
       </Link>
 
@@ -163,13 +163,13 @@ export function MainNav({
         onClick={onNavigate}
       >
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--ritanowa-gold)]">
-          Recruit LP
+          採用情報
         </span>
         <span className="mt-1 block text-xl font-bold text-foreground">
           {recruitNavLink.label}
         </span>
         <span className="mt-2 block text-base leading-snug text-muted-foreground">
-          ビジョン・職場環境・働き方を掲載しています（求職者向け）
+          働き方・職場環境について
         </span>
       </Link>
 
@@ -178,7 +178,7 @@ export function MainNav({
         className="rounded-3xl px-4 py-3 text-lg font-medium hover:bg-secondary"
         onClick={onNavigate}
       >
-        地図・会社情報（フッター）
+        地図・会社情報
       </Link>
       <a
         href={siteConfig.lineUrl}
