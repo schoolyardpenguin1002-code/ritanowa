@@ -30,48 +30,40 @@ export const recruitNavLink = {
 
 /** ヘッダー・フッター共通の階層ナビ */
 export const navGroups: readonly NavGroup[] = [
-  {
-    id: "ritanowa",
-    label: "りたのわ",
-    items: [
-      { href: "/about", label: "私たちについて" },
-      { href: "/philosophy", label: "経営理念" },
-      { href: "/#director-message", label: "代表挨拶" },
-      { href: "/staff", label: "スタッフ" },
-      { href: "/company", label: "運営会社" },
-      { href: "/news", label: "お知らせ" },
-      { href: "/blog", label: "ブログ" },
-      { href: "/events", label: "イベント情報" },
-      { href: "/community", label: "協力パートナー" },
-      { href: "/group-home", label: "グループホーム（開設予定）" },
-      { href: "/clinic", label: "連携クリニック" },
-    ],
-  },
-  {
-    id: "pediatric",
-    label: "訪問看護",
-    items: [
-      { href: "/#specialty", label: siteConfig.specialtyCross },
-      { href: "/#concern-gateway", label: "お悩みから探す" },
-      { href: "/futoko", label: "不登校のご家庭へ" },
-      { href: "/visit-nursing", label: "小児精神科訪問看護とは" },
-      { href: "/adult", label: "大人・女性の精神科訪問看護" },
-      { href: "/for-whom", label: "お子さま・ご家族へ" },
-      { href: "/guide", label: "ご相談のヒント" },
-      { href: "/flow", label: "利用の流れ" },
-      { href: "/pricing", label: "料金" },
-      { href: "/area", label: "地域" },
-      { href: "/faq", label: "よくある質問" },
-      { href: "/resources", label: "お役立ち情報（群馬の相談窓口・制度）" },
-    ],
-  },
-  {
-    id: "support",
-    label: "お問い合わせ",
-    items: [
-      { href: "/contact", label: "お問い合わせ" },
-    ],
-  },
+  { id: "ritanowa", label: "私たちについて", items: [
+    { href: "/about", label: "私たちについて" },
+    { href: "/philosophy", label: "経営理念" },
+    { href: "/#director-message", label: "代表挨拶" },
+    { href: "/staff", label: "スタッフ" },
+    { href: "/company", label: "運営会社" },
+  ] },
+  { id: "pediatric", label: "訪問看護について", items: [
+    { href: "/#specialty", label: siteConfig.specialtyCross },
+    { href: "/#concern-gateway", label: "お悩みから探す" },
+    { href: "/futoko", label: "不登校のご家庭へ" },
+    { href: "/visit-nursing", label: "小児精神科訪問看護とは" },
+    { href: "/adult", label: "大人・女性の精神科訪問看護" },
+    { href: "/for-whom", label: "お子さま・ご家族へ" },
+  ] },
+  { id: "usage", label: "ご利用案内", items: [
+    { href: "/flow", label: "利用の流れ" },
+    { href: "/pricing", label: "料金" },
+    { href: "/area", label: "地域" },
+    { href: "/faq", label: "よくある質問" },
+  ] },
+  { id: "information", label: "お役立ち情報", items: [
+    { href: "/guide", label: "ご相談のヒント" },
+    { href: "/resources", label: "お役立ち情報（群馬の相談窓口・制度）" },
+    { href: "/blog", label: "ブログ" },
+    { href: "/news", label: "お知らせ" },
+    { href: "/events", label: "イベント情報" },
+    { href: "/community", label: "協力パートナー" },
+    { href: "/group-home", label: "グループホーム（開設予定）" },
+    { href: "/clinic", label: "連携クリニック" },
+  ] },
+  { id: "support", label: "お問い合わせ", items: [
+    { href: "/contact", label: "お問い合わせ" },
+  ] },
 ] as const;
 
 /** ヘッダー用（お問い合わせは contactNavLink で別表示） */
