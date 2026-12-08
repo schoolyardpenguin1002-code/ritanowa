@@ -7,7 +7,7 @@ import { SubpageHeader } from "@/components/SubpageHeader";
 import { RevealSection } from "@/components/motion/RevealSection";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/events" },
   title: "イベント情報",
   description: `群馬・高崎周辺の母子・家族向け地域イベントの一覧。${siteConfig.nameShort}と協力サポーターの皆さまがお届けします。`,
 };
