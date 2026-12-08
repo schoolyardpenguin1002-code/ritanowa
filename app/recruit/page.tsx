@@ -21,7 +21,7 @@ import { director, nurses, representativeNurse } from "@/lib/staff-data";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/recruit" },
   title: "採用情報",
   description: `${siteConfig.nameShort}の採用情報。高崎市で小児精神科訪問看護に携わる仲間を募集しています。カジュアル面談・事務所見学も承ります。`,
 };
