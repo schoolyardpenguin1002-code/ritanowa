@@ -24,7 +24,7 @@ export function SectionTitle({
       )}
     >
       {eyebrow ? (
-        <p className="text-sm font-semibold tracking-wide text-[var(--ritanowa-gold)] sm:text-base md:text-lg">
+        <p className="text-sm font-semibold tracking-wide text-[var(--ritanowa-gold-text)] sm:text-base">
           {eyebrow}
         </p>
       ) : null}
@@ -32,7 +32,7 @@ export function SectionTitle({
         {title}
       </h2>
       {lead ? (
-        <p className="text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
+        <p className="text-pretty text-base leading-[1.8] text-muted-foreground sm:text-lg">
           {lead}
         </p>
       ) : null}
