@@ -20,7 +20,7 @@ const ROADMAP = [
     body: "小児×精神に特化した訪問看護。夕方〜夜・週末も、ご家庭のリズムに合わせて伺います。",
   },
   {
-    period: "2026年11月（予定）",
+    period: "2026年12月（予定）",
     title: "グループホーム",
     body: "病院でも施設でもない、もうひとつの実家。地域で自分らしく暮らす住まいをつくります。",
   },
@@ -201,7 +201,7 @@ export default function CompanyPage() {
             <dd>狩野 遊太（医師）</dd>
             <dt className="font-semibold text-muted-foreground">事業内容</dt>
             <dd>
-              訪問看護ステーションりたのわの運営／グループホーム（2026年11月開設予定）／医療・福祉に関わる事業
+              訪問看護ステーションりたのわの運営／グループホーム（2026年12月開設予定）／医療・福祉に関わる事業
             </dd>
             <dt className="font-semibold text-muted-foreground">所在地</dt>
             <dd>群馬県高崎市浜尻町209-5</dd>
