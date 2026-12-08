@@ -9,7 +9,7 @@ import { buttonVariants } from "@/lib/button-variants";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/group-home" },
   title: "グループホーム（2026年11月開設予定）",
   description:
     "訪問看護ステーションりたのわが高崎市に開設予定のグループホーム。病院でも施設でもない、もうひとつの実家。開設前の見学・入居のご相談を受け付けています。",
