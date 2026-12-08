@@ -12,7 +12,7 @@ const heroImage =
 export function CommunityPageContent() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border/60">
+      <section className="relative isolate overflow-hidden border-b border-border/60">
         <div className="absolute inset-0 -z-10">
           <Image
             src={heroImage}
@@ -48,7 +48,7 @@ export function CommunityPageContent() {
       </section>
 
       <RevealSection className="py-14 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-14 px-4 text-lg leading-relaxed md:px-8">
+        <div className="mx-auto max-w-3xl space-y-10 px-4 text-base leading-[1.9] sm:text-lg md:px-8">
           <section className="space-y-4">
             <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
               手をつなぐと、幸せは増えて、大変さは減る
@@ -64,7 +64,7 @@ export function CommunityPageContent() {
             </p>
           </section>
 
-          <section className="space-y-4 rounded-3xl bg-[color-mix(in_srgb,var(--ritanowa-sand)_40%,var(--background))] p-7 md:p-9">
+          <section className="space-y-4 rounded-3xl bg-[color-mix(in_srgb,var(--ritanowa-sand)_40%,var(--background))] p-5 md:p-9">
             <h2 className="text-2xl font-bold tracking-tight">
               私たちがつくりたいもの
             </h2>
@@ -84,7 +84,7 @@ export function CommunityPageContent() {
               契約書も、費用も、ノルマもありません。条件はひとつだけ——「地域の子どもと家族のために」という方向が同じであること。そのうえで、こんな交換ができます。
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm">
+              <div className="rounded-3xl border border-border/60 bg-[#f3e4e1] p-5 dark:bg-card sm:p-6">
                 <h3 className="text-lg font-bold text-[var(--ritanowa-terracotta)]">
                   りたのわから、あなたへ
                 </h3>
@@ -125,7 +125,7 @@ export function CommunityPageContent() {
 
       <SupporterDirectory />
 
-      <RevealSection className="border-t border-border/60 bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_6%,var(--background))] py-12 md:py-16">
+      <RevealSection className="border-t border-border/60 bg-[#e8efe4] dark:bg-background py-12 md:py-16">
         <div className="mx-auto max-w-3xl px-4 text-center md:px-8">
           <p className="text-lg font-semibold text-foreground">
             サポーター掲載のご希望
@@ -135,7 +135,7 @@ export function CommunityPageContent() {
           </p>
           <Link
             href="/contact"
-            className="mt-6 inline-flex min-h-[3rem] items-center justify-center rounded-full bg-[var(--ritanowa-terracotta)] px-8 py-3 text-base font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 sm:text-lg"
+            className="mt-6 inline-flex min-h-[3rem] items-center justify-center rounded-full bg-[#52694f] px-8 py-3 text-base font-semibold text-white transition-opacity hover:opacity-90 sm:text-lg"
           >
             お問い合わせ
           </Link>
