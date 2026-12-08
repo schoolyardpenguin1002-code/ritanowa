@@ -6,7 +6,7 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/important-disclosure" },
   title: "重要事項説明書",
   description: `${siteConfig.name}の重要事項説明書。現在準備中です。`,
   robots: { index: true, follow: true },
