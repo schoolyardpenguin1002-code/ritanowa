@@ -7,7 +7,7 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { buttonVariants } from "@/lib/button-variants";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/company" },
   title: "運営会社",
   description:
     "株式会社かのう商会の社是・理念・ビジョン。社是「利他主義」、ビジョン「大きな家族」——人生を心から楽しめる土台を創造し、ウェルビーイングで世界を満たす。",
