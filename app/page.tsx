@@ -22,6 +22,12 @@ export default function Home() {
     <SiteLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c") }} />
       <Hero />
+      <section aria-label="新規ご利用のご相談" className="mx-auto w-full max-w-5xl px-4 py-5 md:px-8">
+        <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div className="min-w-0"><h2 className="flex items-center gap-2 text-base font-bold"><span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-[#829677]"/>新規ご利用のご相談受付中</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">訪問可能な曜日・時間帯については、お住まいの地域やご希望に合わせてご相談させていただきます。</p></div>
+          <Link href="/contact" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#e5eddf] px-5 py-2 text-sm font-semibold text-[#52694f]">お気軽にご相談ください<ArrowRight aria-hidden className="size-4"/></Link>
+        </div>
+      </section>
       <SpecialtyPillars />
       <SoftWave />
       <ConcernGateway />
