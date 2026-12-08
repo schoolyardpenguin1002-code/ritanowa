@@ -8,7 +8,7 @@ import { buttonVariants } from "@/lib/button-variants";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/clinic" },
   title: "連携クリニック（オンライン精神科診療）",
   description:
     "りたのわの連携クリニック（ロコクリニック）のご案内。訪問看護指示書のご相談、発達・不登校のオンライン診察に対応します。",
