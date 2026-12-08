@@ -35,6 +35,7 @@ const staticPaths = [
   "/company",
   "/daily",
   "/age-support",
+  "/partnership",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
