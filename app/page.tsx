@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { siteConfig } from "@/lib/site-config";
 import Link from "next/link";
 import { HeartHandshake, Flower2, ArrowRight } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
@@ -9,6 +11,8 @@ import { Recruit } from "@/components/sections/Recruit";
 import { Services } from "@/components/sections/Services";
 import { SpecialtyPillars } from "@/components/sections/SpecialtyPillars";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+const businessSchema = { "@context": "https://schema.org", "@type": "MedicalBusiness", "@id": "https://ritanowa.jp/#organization", name: siteConfig.name, url: "https://ritanowa.jp/", image: "https://ritanowa.jp/ritanowa-hero.png", telephone: siteConfig.phoneDisplay, address: { "@type": "PostalAddress", streetAddress: "浜尻町209-5", addressLocality: "高崎市", addressRegion: "群馬県", addressCountry: "JP" }, areaServed: siteConfig.serviceAreaMunicipalities.map(name => ({ "@type": "AdministrativeArea", name })), sameAs: [siteConfig.instagramUrl], description: siteConfig.concept };
 function SoftWave() {
   return <div aria-hidden="true" className="pointer-events-none mx-auto h-5 w-full max-w-6xl px-4 text-[#d7c9a6] sm:h-7"><svg viewBox="0 0 1200 28" preserveAspectRatio="none" className="size-full"><path d="M0 14 Q75 2 150 14 T300 14 T450 14 T600 14 T750 14 T900 14 T1050 14 T1200 14" fill="none" stroke="currentColor" strokeWidth="2" opacity=".65"/></svg></div>;
 }
@@ -16,6 +20,7 @@ function SoftWave() {
 export default function Home() {
   return (
     <SiteLayout>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c") }} />
       <Hero />
       <SpecialtyPillars />
       <SoftWave />
