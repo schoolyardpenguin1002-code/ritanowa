@@ -163,7 +163,7 @@ const valueCards = [
 
 export function PhilosophyContent() {
   return (
-    <div className="bg-[color-mix(in_srgb,var(--ritanowa-sage-light)_55%,var(--background))]">
+    <div className="bg-[#fdfbf6] dark:bg-background">
       <VisionHero />
       <header className="relative overflow-hidden border-b border-[color-mix(in_srgb,var(--ritanowa-sage)_18%,transparent)] px-4 py-12 sm:px-5 sm:py-16 md:px-8 md:py-20">
         <div
@@ -206,8 +206,8 @@ export function PhilosophyContent() {
         </div>
       </header>
 
-      <RevealSection className="mx-auto max-w-4xl px-4 py-16 sm:px-5 md:px-8 md:py-24">
-        <div className="rounded-[2rem] border border-[color-mix(in_srgb,var(--ritanowa-sage)_12%,transparent)] bg-card/90 p-8 shadow-sm backdrop-blur-sm sm:p-12 md:p-16">
+      <RevealSection className="mx-auto max-w-4xl px-4 py-12 sm:px-5 md:px-8 md:py-20">
+        <div className="rounded-[2rem] border border-[color-mix(in_srgb,var(--ritanowa-sage)_12%,transparent)] bg-[#e8efe4] p-6 dark:bg-card sm:p-10 md:p-14">
           <p className="text-center font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[var(--ritanowa-sage)]">
             Mission
           </p>
@@ -220,7 +220,7 @@ export function PhilosophyContent() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-[color-mix(in_srgb,var(--ritanowa-sage)_10%,transparent)] bg-[color-mix(in_srgb,var(--card)_92%,var(--ritanowa-sage-light))] px-4 py-16 sm:px-5 md:px-8 md:py-24">
+      <RevealSection className="border-t border-[color-mix(in_srgb,var(--ritanowa-sage)_10%,transparent)] bg-[color-mix(in_srgb,var(--card)_92%,var(--ritanowa-sage-light))] px-4 py-12 sm:px-5 md:px-8 md:py-20">
         <div className="mx-auto max-w-4xl">
           <p className="text-center font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[var(--ritanowa-sage)]">
             Vision
@@ -262,7 +262,7 @@ export function PhilosophyContent() {
         </div>
       </RevealSection>
 
-      <RevealSection className="mx-auto max-w-6xl px-4 py-16 sm:px-5 md:px-8 md:py-24">
+      <RevealSection className="mx-auto max-w-6xl px-4 py-12 sm:px-5 md:px-8 md:py-20">
         <p className="text-center font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[var(--ritanowa-sage)]">
           Value
         </p>
@@ -274,10 +274,10 @@ export function PhilosophyContent() {
         </p>
 
         <ul className="mt-14 grid gap-6 md:grid-cols-3 md:gap-8">
-          {valueCards.map(({ title, body, icon: Icon }) => (
+          {valueCards.map(({ title, body, icon: Icon }, i) => (
             <li
               key={title}
-              className="flex flex-col rounded-3xl border border-[color-mix(in_srgb,var(--ritanowa-sage)_14%,transparent)] bg-card p-7 shadow-sm transition-shadow hover:shadow-md sm:p-8"
+              className={cn("flex flex-col rounded-3xl border border-border/60 p-6 dark:bg-card sm:p-8", ["bg-[#f3e4e1]", "bg-[#f4e6d8]", "bg-[#e5eddf]"][i])}
             >
               <div className="flex size-12 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--ritanowa-sage-light)_80%,var(--card))] text-[var(--ritanowa-sage)]">
                 <Icon className="size-6" strokeWidth={1.75} aria-hidden />
@@ -303,7 +303,7 @@ export function PhilosophyContent() {
               href="/contact"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "min-h-12 rounded-full border-2 border-[var(--ritanowa-accent-red)] bg-transparent px-8 font-semibold text-[var(--ritanowa-accent-red)] shadow-none transition-colors hover:bg-[var(--ritanowa-accent-red)] hover:text-white"
+                "min-h-12 rounded-full border border-[#cbd6c3] bg-[#e3eadb] px-8 font-semibold text-[#52694f] shadow-none transition-colors hover:bg-[#d5e2ce]"
               )}
             >
               お問い合わせ
