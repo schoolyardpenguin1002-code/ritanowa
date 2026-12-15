@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   CalendarHeart,
   Stethoscope, Moon, Smartphone, BookOpen,
-  Handshake,
-  HeartHandshake,
-  MapPin,
-  MessageCircle,
-  Sparkles,
   Users,
 } from "lucide-react";
 
@@ -17,7 +11,7 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { RepresentativeNurseCard } from "@/components/staff/RepresentativeNurseCard";
 import { buttonVariants } from "@/lib/button-variants";
 import { jobCommonTerms, jobOpenings } from "@/lib/job-openings";
-import { director, nurses, representativeNurse } from "@/lib/staff-data";
+import { nurses, representativeNurse } from "@/lib/staff-data";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -38,7 +32,7 @@ function CtaBlock({ className }: { className?: string }) {
         まずはカジュアル面談・事務所見学から
       </p>
       <p className="mx-auto mt-3 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-        応募を急がせることはありません。働き方の希望や不安を、無理のないペースでお聞かせください。
+        見学だけ、お話を聞くだけでも大歓迎です。お気軽にご連絡ください。
       </p>
       <div className="mt-8 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:flex-wrap">
         <Link
@@ -93,7 +87,7 @@ function JobPostingJsonLd() {
     title: job.title,
     description: `${job.summary}\n\n【応募資格】${job.qualification}\n【勤務時間】${job.hours}\n【勤務日数】${job.days}\n【待遇】${jobCommonTerms.benefits.join(
       "／"
-    )}\n${jobCommonTerms.wageNote}`,
+    )}`,
     datePosted: jobCommonTerms.datePosted,
     validThrough: jobCommonTerms.validThrough,
     employmentType: jobCommonTerms.employmentType,
@@ -130,17 +124,44 @@ function OpeningsSection() {
           いま募集しています
         </p>
         <h2 className="mt-3 text-balance text-center text-2xl font-bold tracking-tight md:text-4xl">
-          夕方〜夜の時間帯に
+          看護師・准看護師・作業療法士を
           <br className="md:hidden" />
-          動ける方を探しています
+          募集しています
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-pretty text-center text-lg leading-relaxed text-muted-foreground">
-          学校やお仕事が終わってからでないと会えないご家庭があります。
+          働き方は2つ。
           <strong className="font-semibold text-foreground">
-            夕方から夜は、その時間にしか届けられないケアがある時間帯
+            1件ずつはたらくスポットと、月給の常勤
           </strong>
-          です。日中は別のお仕事をされている方、お子さんのことが一段落してから働きたい方、ブランクのある方も歓迎します。
+          です。日中だけ、夕方だけ、週1件だけ——働ける時間に合わせて組みます。別のお仕事と掛け持ちの方、ブランクのある方も歓迎します。
         </p>
+
+        {/* 簡素版まとめ（詳細版と見比べ用・2026-12-15） */}
+        <div className="mt-10 rounded-3xl border border-border/80 bg-card p-5 sm:p-7 md:p-8">
+          <h3 className="text-center text-lg font-bold md:text-xl">りたのわの働き方</h3>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div>
+              <p className="font-bold text-[var(--ritanowa-terracotta)]">A. スポット（1件ずつ）</p>
+              <ul className="mt-3 space-y-2 text-base leading-relaxed text-muted-foreground">
+                <li>・1件4,000円〜（移動・記録の時間込み）</li>
+                <li>・週1件からOK。曜日・時間帯はご希望で</li>
+                <li>・直行直帰／Wワーク可</li>
+              </ul>
+            </div>
+            <div>
+              <p className="font-bold text-[var(--ritanowa-sage-deep)]">B. 常勤（月給）</p>
+              <ul className="mt-3 space-y-2 text-base leading-relaxed text-muted-foreground">
+                <li>・月給30万円〜（看護師）</li>
+                <li>・年間休日115日</li>
+                <li>・オンコールなし・夜勤なし</li>
+                <li>・働き方の調整可（条件は一例です）</li>
+              </ul>
+            </div>
+          </div>
+          <p className="mt-6 border-t border-border/60 pt-4 text-center text-sm leading-relaxed text-muted-foreground">
+            共通：オンコール・夜勤なし／直行直帰OK／最初はしばらく同行訪問
+          </p>
+        </div>
 
         <div className="mt-12 space-y-6">
           {jobOpenings.map((job) => (
@@ -163,43 +184,43 @@ function OpeningsSection() {
                   ))}
                 </div>
                 <p className="mt-3 text-sm font-semibold text-white md:text-base">
-                  {jobCommonTerms.employmentTypeLabel}／週2コマから
+                  {jobCommonTerms.employmentTypeLabel}／週1件から
                 </p>
               </div>
 
               <div className="grid gap-3 px-4 pt-6 sm:px-7 sm:grid-cols-3 md:px-10">
                 <div className="rounded-2xl bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_8%,var(--background))] p-5 text-center">
                   <p className="text-xs font-semibold tracking-widest text-[var(--ritanowa-terracotta)]">
-                    時給
+                    スポット（1件ずつ）
                   </p>
                   <p className="mt-1 text-2xl font-bold text-foreground">
-                    {job.hourlyWage.toLocaleString("ja-JP")}
+                    1件 4,000
                     <span className="text-base font-semibold">円〜</span>
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    移動・記録の時間を含みます
                   </p>
                 </div>
                 <div className="rounded-2xl bg-[color-mix(in_srgb,var(--ritanowa-sage)_10%,var(--background))] p-5 text-center">
                   <p className="text-xs font-semibold tracking-widest text-[var(--ritanowa-sage-deep)]">
-                    平日の夕コマ
+                    常勤（月給）
                   </p>
                   <p className="mt-1 text-2xl font-bold text-foreground">
-                    16:00
-                    <span className="text-base font-semibold">〜</span>
-                    21:00
+                    30<span className="text-base font-semibold">万円〜</span>
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    ここが主戦場です
+                    昇給の階段を公開しています
                   </p>
                 </div>
                 <div className="rounded-2xl bg-[color-mix(in_srgb,var(--ritanowa-gold)_14%,var(--background))] p-5 text-center">
                   <p className="text-xs font-semibold tracking-widest text-[color-mix(in_srgb,var(--ritanowa-gold)_70%,var(--foreground))]">
-                    土日祝のコマ
+                    オンコール
                   </p>
-                  <p className="mt-1 text-xl font-bold leading-snug text-foreground">
-                    昼 9:00〜15:00
-                    <span className="mt-0.5 block">夕 15:00〜21:00</span>
+                  <p className="mt-1 text-2xl font-bold text-foreground">
+                    なし
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    土日祝は手当が付きます
+                    夜勤もありません
                   </p>
                 </div>
               </div>
@@ -220,30 +241,43 @@ function OpeningsSection() {
         </div>
 
         <div className="mt-10 rounded-3xl border border-[var(--ritanowa-terracotta)]/40 bg-card p-5 sm:p-7 md:p-8">
-          <h3 className="text-lg font-bold md:text-xl">コマ制という働き方</h3>
+          <h3 className="text-lg font-bold md:text-xl">スポットという働き方</h3>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground md:text-lg">
-            りたのわの勤務は「コマ」で組みます。平日の夕コマは16時から21時までの5時間。土日祝は昼コマ（9〜15時）と夕コマ（15〜21時）です。週に何コマ入るかを契約で決めて、その分の収入をこちらが保障します。
+            訪問1件ごとにはたらく形です。1件は30〜60分で、移動と記録の時間を含めて1件4,000円からです。
           </p>
           <ul className="mt-5 space-y-3 text-base leading-relaxed text-muted-foreground">
             <li>
-              <span className="font-semibold text-foreground">週2コマから始められます。</span>
-              日中は別のお仕事、夜だけりたのわ。そんな働き方の方がたくさんいます。
+              <span className="font-semibold text-foreground">週1件から始められます。</span>
+              日中は別のお仕事、すきまの時間だけりたのわ。そんな働き方ができます。曜日・時間帯はご希望に合わせて組みます。
             </li>
             <li>
-              <span className="font-semibold text-foreground">コマの前後は多少ずらせます。</span>
-              「16時は保育園のお迎えで無理、16時半からなら」といった調整はご相談ください。基本の形はありますが、そこから少し動かすことはできます。
-            </li>
-            <li>
-              <span className="font-semibold text-foreground">入るコマが増えるほど時給も上がります。</span>
-              週4コマの方は週2コマの方より高い時給になる仕組みです。土日祝のコマには別途手当が付きます。
-            </li>
-            <li>
-              <span className="font-semibold text-foreground">シフトの谷でも収入は減りません。</span>
-              契約したコマ数と週給は会社が守ります。訪問が入らなかった時間の保障も制度にしています。
+              <span className="font-semibold text-foreground">常勤への入口にもなります。</span>
+              まずスポットで現場を見てから、常勤に切り替えた方もいます。どの段階でも相談できます。
             </li>
           </ul>
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            日中だけの勤務は、いまは募集の中心ではありません。夕方から夜の時間帯に動ける方を探しています。
+          <div className="mt-6 rounded-2xl border border-border/70 bg-background/60 p-5 sm:p-6">
+            <p className="text-sm font-bold text-foreground">スポットの始まり方（マッチング式）</p>
+            <ol className="mt-3 space-y-2 text-base leading-relaxed text-muted-foreground">
+              <li>
+                <span className="mr-2 font-bold text-[var(--ritanowa-terracotta)]">1.</span>
+                働ける曜日・時間帯を、先に教えてください
+              </li>
+              <li>
+                <span className="mr-2 font-bold text-[var(--ritanowa-terracotta)]">2.</span>
+                その時間に合う訪問が出たら、その都度こちらからご相談します
+              </li>
+              <li>
+                <span className="mr-2 font-bold text-[var(--ritanowa-terracotta)]">3.</span>
+                お互いの合意がとれたら訪問確定。最初は必ず2名で同行するので、はじめてでも安心です
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div className="mt-6 rounded-3xl border border-[var(--ritanowa-terracotta)]/40 bg-card p-5 sm:p-7 md:p-8">
+          <h3 className="text-lg font-bold md:text-xl">常勤という働き方</h3>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground md:text-lg">
+            フルタイムの常勤は、看護師で月給30万円から。年間休日は115日です。勤務の時間帯や日数は、ご事情に合わせて調整できます。ここに書いた条件はあくまで一例ですので、まずはご希望を聞かせてください。
           </p>
         </div>
 
@@ -262,9 +296,6 @@ function OpeningsSection() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            {jobCommonTerms.wageNote}
-          </p>
         </div>
 
         <p className="mx-auto mt-10 max-w-2xl text-pretty text-center text-lg leading-relaxed text-muted-foreground">
@@ -302,7 +333,7 @@ function OpeningsSection() {
 
 export default function RecruitPage() {
   return (
-    <SiteLayout>
+    <SiteLayout header="slim">
       <JobPostingJsonLd />
       <header className="relative overflow-x-clip overflow-y-visible border-b border-[var(--ritanowa-gold)]/35 bg-gradient-to-b from-[color-mix(in_srgb,var(--ritanowa-gold)_22%,var(--background))] via-[color-mix(in_srgb,var(--ritanowa-sand)_45%,var(--background))] to-[color-mix(in_srgb,var(--ritanowa-terracotta)_8%,var(--background))] px-4 pb-16 pt-10 sm:px-5 md:px-8 md:pb-24 md:pt-14">
         <div className="pointer-events-none absolute -right-20 top-10 size-80 rounded-full bg-[color-mix(in_srgb,var(--ritanowa-gold)_25%,transparent)] blur-3xl" />
@@ -350,7 +381,61 @@ export default function RecruitPage() {
         </div>
       </header>
 
-      <nav aria-label="採用ページ内メニュー" className="mx-auto flex max-w-5xl flex-wrap justify-center gap-2 px-4 py-5">{[{id:"openings",label:"募集要項"},{id:"benefits",label:"働く魅力"},{id:"day",label:"1日の流れ"},{id:"team",label:"スタッフ"},{id:"apply",label:"応募・見学"}].map(({id,label})=><a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-[#cbd6c3] bg-card px-4 text-sm font-semibold text-foreground hover:bg-secondary">{label}</a>)}</nav>
+      <nav aria-label="採用ページ内メニュー" className="mx-auto flex max-w-5xl flex-wrap justify-center gap-2 px-4 py-5">{[{id:"wanted",label:"求める人物像"},{id:"openings",label:"募集要項"},{id:"benefits",label:"働く魅力"},{id:"day",label:"1日の流れ"},{id:"team",label:"スタッフ"},{id:"apply",label:"応募・見学"}].map(({id,label})=><a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-[#cbd6c3] bg-card px-4 text-sm font-semibold text-foreground hover:bg-secondary">{label}</a>)}</nav>
+      <RevealSection id="wanted" className="scroll-mt-44 mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
+        <p className="text-center text-sm font-semibold uppercase tracking-[0.25em] text-[var(--ritanowa-gold)]">
+          Who We Want
+        </p>
+        <h2 className="mt-3 text-center text-2xl font-bold tracking-tight md:text-3xl">
+          求める人物像
+        </h2>
+        <div className="mt-8 space-y-5 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
+          <p>
+            りたのわを一緒につくってくれる方を探しています。ただ、正直に書くと、誰でもいいわけではありません。考え方が違いすぎると、お互いに不幸になるからです。訪問看護はひとりで動く時間が多い仕事。だからこそ、チームの空気を何より大切にしています。経験よりも、あなたの人柄と想いを大切にしたいです。
+          </p>
+        </div>
+        <div className="mt-8 rounded-3xl border border-[var(--ritanowa-terracotta)]/30 bg-card p-6 shadow-sm sm:p-8">
+          <p className="text-sm font-semibold tracking-wide text-[var(--ritanowa-terracotta)]">
+            なぜ、この仕事をしているのか——代表の原点
+          </p>
+          <div className="mt-4 space-y-4 text-pretty text-base leading-relaxed text-muted-foreground">
+            <p>
+              もともと代表の狩野は、産婦人科医でした。忘れられない妊婦さんがいます。上に4人のお子さんがいて、次の妊娠は双子。本来なら「おめでとうございます」のはずが、その方の一言目は「双子なら、おろします」でした。
+            </p>
+            <p>
+              実家は遠く、頼れる人がいない。その人に足りなかったのは医療ではなく、支えてくれる誰かでした。人が家族から、地域から切り離されて、命まで軽くなっていく。その憤りが、りたのわの始まりです。
+            </p>
+            <p>
+              どんな状況でも、本当の家族のようなつながりがひとつあれば、人は希望を持って生きられる。子どもが好きで、誰の人生も楽しくあってほしい。だから私たちは、看護を届けるだけの仕事ではなく、つながりをつくる仕事をしています。
+            </p>
+          </div>
+        </div>
+        <ul className="mt-8 space-y-3">
+          {[
+            "前向きな人。スマイル、ハッスル、チャレンジを一緒に面白がれる方",
+            "嘘をつかない人。悪口や陰口で場の空気を重くしない方",
+            "与える側に回れる人。もらうことばかり考える人（テイカー）には、居心地が悪い職場だと思います",
+            "指示を待つより、自分で考えて動くのが好きな方",
+            "「訪問看護師」の枠に収まりたくない人。私たちは自分たちの仕事を、地域の子どもたちの未来を創る「未来創造業」だと考えています",
+          ].map((item) => (
+            <li
+              key={item}
+              className="flex gap-3 rounded-2xl border border-border/70 bg-card p-5 text-base leading-relaxed text-muted-foreground shadow-sm"
+            >
+              <span aria-hidden className="text-[var(--ritanowa-terracotta)]">
+                ●
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 space-y-4 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            ※Wワークを歓迎しているのは、いろんな体験がとても大事だと思っているからです。別の職場での経験も、子育ても、趣味も、訪問看護の現場では全部活きます。
+          </p>
+        </div>
+      </RevealSection>
+
       <OpeningsSection />
       <RevealSection id="benefits" className="scroll-mt-44 mx-auto max-w-5xl px-4 py-10 md:px-8 md:py-16"><h2 className="mb-6 text-center text-2xl font-bold">りたのわで働く魅力</h2><div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">{[{title:"柔軟な働き方",icon:CalendarHeart,color:"bg-[#e4ecdf]"},{title:"医師のバックアップ",icon:Stethoscope,color:"bg-[#f3e3df]"},{title:"オンコールなし",icon:Moon,color:"bg-[#e4eaf1]"},{title:"ICT・記録の効率化",icon:Smartphone,color:"bg-[#f4ead7]"},{title:"同行・教育体制",icon:BookOpen,color:"bg-[#ebe4f1]"},{title:"チームで支え合う",icon:Users,color:"bg-[#e5eddf]"}].map(({title,icon:Icon,color})=><div key={title} className={`flex flex-col items-center gap-3 rounded-3xl p-4 text-center text-[#52694f] sm:p-6 ${color}`}><Icon aria-hidden className="size-9" strokeWidth={1.5}/><h3 className="text-sm font-semibold sm:text-lg">{title}</h3></div>)}</div></RevealSection>
 
@@ -398,76 +483,51 @@ export default function RecruitPage() {
       </RevealSection>
 
       <RevealSection className="mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
-        <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-8 md:p-10">
-          <div className="flex items-start gap-4">
-            <Sparkles
-              className="mt-1 size-8 shrink-0 text-[var(--ritanowa-gold)]"
-              strokeWidth={1.75}
-              aria-hidden
-            />
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-                ビジョン
-              </h2>
-              <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-                「りたのわ」は、利用者様とご家族様、主治医・地域の公的機関・行政・NPOがつながる<strong className="font-semibold text-foreground">“輪”</strong>
-                を大切にする小児精神科の訪問看護ステーションです。看護の本質である対話と観察に集中できるよう、ICTで記録の負担を減らし、現場の看護師が心に余白を持てる運営を目指しています。
+        <div className="overflow-hidden rounded-3xl border border-[var(--ritanowa-gold)]/40 bg-card shadow-sm">
+          <div className="bg-[color-mix(in_srgb,var(--ritanowa-gold)_14%,var(--background))] px-8 pb-6 pt-8 md:px-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[color-mix(in_srgb,var(--ritanowa-gold)_70%,var(--foreground))]">
+              Mission
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
+              私たちは「未来創造業」です
+            </h2>
+          </div>
+          <div className="space-y-5 px-8 py-8 text-pretty text-base leading-relaxed text-muted-foreground md:px-10 md:text-lg">
+            <p>
+              職種でいえば、訪問看護師です。でも、自分たちの仕事をそう狭くは考えていません。学校や社会から離れて、家の中にいる子どもたちのところへ会いに行き、その子の未来の選択肢を一緒に増やしていく——
+              <strong className="font-semibold text-foreground">
+                地域の子どもたちの未来を創る仕事、「未来創造業」
+              </strong>
+              だと考えています。
+            </p>
+            <div className="rounded-2xl border border-[var(--ritanowa-terracotta)]/30 bg-[color-mix(in_srgb,var(--ritanowa-sand)_40%,var(--background))] px-6 py-7 text-center">
+              <p className="text-xs font-semibold tracking-[0.25em] text-[var(--ritanowa-terracotta)]">
+                ステーション理念
               </p>
-              <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-                高崎市を拠点に、地域の方々の暮らしに長く寄り添えるケアを積み重ねていきたい——そのために、互いを尊重し、学び合える職場でありたいと考えています。
+              <p className="mt-3 text-pretty text-lg font-bold leading-relaxed text-foreground md:text-xl">
+                子供とその家族を幸せに導き、
+                <br className="hidden sm:block" />
+                それにより私たちも幸せになる
               </p>
             </div>
+            <p>
+              順番が大事だと思っています。先に、子どもとご家族を幸せに導く。その結果として、私たち自身も幸せになる。幸せにする側が擦り減っていくやり方では、この仕事は続きません。だからオンコールをなくし、給与を公開し、お互い様を約束にする——理念を気合いではなく、仕組みに落とし込んでいます。
+            </p>
+            <p className="text-sm">
+              会社としての社是・理念は
+              <Link
+                href="/philosophy"
+                className="font-medium text-[var(--ritanowa-terracotta)] underline-offset-4 hover:underline"
+              >
+                経営理念のページ
+              </Link>
+              にまとめています。
+            </p>
           </div>
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-10 md:py-16">
-        <div className="mx-auto max-w-5xl px-4 md:px-8">
-          <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
-            働きやすさ・チームの雰囲気
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-pretty text-lg leading-relaxed text-muted-foreground">
-            無理な長時間労働や非効率な紙の記録に追われすぎないよう、業務の仕組みづくりに継続的に取り組んでいます。直行直帰の運用を基本とし、チーム内で相談しやすい関係性を大切にしています。
-          </p>
-          <ul className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                title: "ICT・記録の効率化",
-                body: "記録や事務にかかる時間を減らし、対話や観察に時間を戻す——そのためのツール導入と運用を進めています。",
-                icon: MessageCircle,
-              },
-              {
-                title: "小児精神科領域と医師のバックアップ",
-                body: "小児・精神領域の医療的視点を背景に、現場の判断を支える体制を整えています。",
-                icon: HeartHandshake,
-              },
-              {
-                title: "連携を重視する文化",
-                body: "主治医・地域の公的機関・行政・NPO・ご家族様との線をつなぎ、利用者様を中心にしたケアを一緒に考えるチームを目指しています。",
-                icon: Handshake,
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <li
-                  key={item.title}
-                  className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm"
-                >
-                  <Icon
-                    className="size-9 text-[var(--ritanowa-terracotta)]"
-                    strokeWidth={1.75}
-                    aria-hidden
-                  />
-                  <h3 className="mt-4 text-lg font-bold">{item.title}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-                    {item.body}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </RevealSection>
+
 
       <RevealSection className="py-10 md:py-16">
         <div className="mx-auto max-w-5xl px-4 md:px-8">
@@ -483,8 +543,8 @@ export default function RecruitPage() {
           <ul className="mt-12 grid gap-6 md:grid-cols-2">
             {[
               {
-                title: "毎月チャンスがある昇格ランク",
-                body: "C から始まり、CC、CCC…と文字が増えていく昇格制度をつくりました。判定は毎月。基準は全員に公開されたチェックリストだけで決まるので、上司の気分で左右されません。ランクは偉さの序列ではなく、仕事を分かりやすくする道具。誰もが同じ発言権を持つチームです。",
+                title: "昇格・昇給の基準が、はっきり見える",
+                body: "C から始まり、CC、CCC…と文字が増えていく昇格制度をつくりました。判定は3ヶ月ごと。基準は全員に公開されたチェックリストだけで決まるので、上司の気分で左右されません。ランクは偉さの序列ではなく、仕事を分かりやすくする道具。誰もが同じ発言権を持つチームです。",
               },
               {
                 title: "成長図鑑（300項目の行動リスト）",
@@ -537,30 +597,20 @@ export default function RecruitPage() {
           <p className="mx-auto mt-4 max-w-2xl text-center text-pretty text-lg leading-relaxed text-muted-foreground">
             「詳細は面談で」と隠すお金の話が、応募の一番のブレーキだと思っています。だから先に載せます。
           </p>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-7">
-              <h3 className="text-lg font-bold">コマではたらく（枠社員）</h3>
+              <h3 className="text-lg font-bold">スポット（1件ずつ）</h3>
               <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                平日の夕コマは時給1,600円から。週のコマ数が増えると1,700円、1,800円と上がります。土日祝のコマは1,800〜2,000円。
+                訪問1件4,000円〜（30〜60分・移動と記録の時間を含む）。
                 <strong className="font-semibold text-foreground">
-                  契約したコマ数と週給は、訪問が少ない週でも会社が保障します。
+                  週1件から、ご希望の曜日・時間帯で。
                 </strong>
               </p>
             </div>
             <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-7">
-              <h3 className="text-lg font-bold">1件ずつはたらく（出来高）</h3>
+              <h3 className="text-lg font-bold">常勤（月給）</h3>
               <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                訪問1件3,500円（30〜60分・移動と記録の時間を含む）。
-                <strong className="font-semibold text-foreground">
-                  利用者様都合のキャンセルでも、1件につき1,750円をお支払いします
-                </strong>
-                （空振りをあなたの損にしない約束です）。
-              </p>
-            </div>
-            <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-7">
-              <h3 className="text-lg font-bold">正社員（月給）</h3>
-              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                看護師は月給28万円スタート、独り立ちで30万円。その先は32万〜45万円まで昇格の階段が公開されています（准看護師・作業療法士は26万円から）。
+                看護師は月給30万円から。フルタイム常勤の年間休日は115日。その先は45万円まで昇格の階段が公開されています。週4日勤務のご希望など、働き方はあわせます。
                 <strong className="font-semibold text-foreground">
                   オンコール・夜間待機はありません。
                 </strong>
@@ -568,39 +618,112 @@ export default function RecruitPage() {
             </div>
           </div>
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-            昇格の基準はチェックリストとして全員に公開。社会保険は法定どおり完備。22時以降の勤務は原則ありません（発生時は深夜割増を支給）。
+            昇格の基準はチェックリストとして全員に公開。社会保険は法定どおり完備です。
           </p>
         </div>
       </RevealSection>
 
       <RevealSection className="border-t border-border/50 py-10 md:py-16">
-        <div className="mx-auto max-w-3xl px-4 md:px-8">
+        <div className="mx-auto max-w-5xl px-4 md:px-8">
           <h2 id="day" className="scroll-mt-44 text-center text-2xl font-bold tracking-tight md:text-3xl">
-            ある日の働き方（夕方の訪問枠の例）
+            職員の1日
           </h2>
-          <div className="mt-10 space-y-0">
+          <p className="mx-auto mt-4 max-w-2xl text-center text-pretty text-lg leading-relaxed text-muted-foreground">
+            常勤の2人の1日と、スポットの働き方の例を2つ。自分ならどれが近いか、想像しながら読んでください。
+          </p>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             {[
-              ["15:45", "自宅から直行。移動中に今日の利用者様の情報をアプリで確認"],
-              ["16:00", "1件目の訪問。学校から帰ってきたお子さまと、今日の話から"],
-              ["17:30", "2件目へ。移動の車内で、1件目の記録を音声入力"],
-              ["19:00", "3件目の訪問。お仕事から帰られたご家族とゆっくり話せる時間帯"],
-              ["20:30", "訪問終了。記録はAIの下書きを確認して完了、そのまま直帰"],
-            ].map(([time, body]) => (
+              {
+                name: "みくりんの1日",
+                tag: "管理者・常勤",
+                note: "管理者としてステーション全体も見る日の例です。",
+                href: "/recruit/interview/mikurin",
+                rows: [
+                  ["9:00", "事務所で朝の確認。今日の訪問と気になる利用者様を共有"],
+                  ["9:30", "午前の訪問2件。あいだの移動で記録を音声入力"],
+                  ["13:00", "お昼。午後イチで学校・相談支援事業所と連絡調整"],
+                  ["15:00", "夕方の訪問1件と、新しいご相談の調整"],
+                  ["17:30", "AIの記録下書きを確認して退勤"],
+                ],
+              },
+              {
+                name: "ましちゃんの1日",
+                tag: "看護師・常勤",
+                note: "家庭と両立しながら働く日の例です。",
+                href: "/recruit/interview/mashichan",
+                rows: [
+                  ["9:15", "自宅から1件目へ直行"],
+                  ["11:00", "2件目。移動の車内で記録を音声入力"],
+                  ["13:00", "お昼休み"],
+                  ["14:00", "3件目・4件目の訪問"],
+                  ["16:30", "記録を確認してそのまま直帰。夕方は家族の時間"],
+                ],
+              },
+              {
+                name: "スポット・がっつり型",
+                tag: "1日4〜5件",
+                note: "1件4,000円なので、1日4件で16,000円。週5日なら月32万円のペースです。",
+                rows: [
+                  ["10:00", "1件目。日中の訪問からスタート"],
+                  ["11:30", "2件目"],
+                  ["14:00", "3件目。合間の移動で記録は済んでいく"],
+                  ["16:00", "4件目を終えて直帰"],
+                ],
+              },
+              {
+                name: "スポット・副業型",
+                tag: "週1件から",
+                note: "ふだんは病院やクリニックで勤務。すきまの時間だけ、りたのわで訪問する形です。",
+                rows: [
+                  ["土曜", "午前に2件だけ。これで8,000円"],
+                  ["平日", "本業が休みの日に1〜2件入れる方も"],
+                  ["", "訪問看護を試してみたい方の入口としても使えます。合うと感じたら、件数を増やすのも常勤に切り替えるのも自由です"],
+                ],
+              },
+            ].map((d) => (
               <div
-                key={time}
-                className="flex gap-3 border-l-2 border-[var(--ritanowa-gold)]/50 pb-7 pl-3 sm:pl-6 last:pb-0"
+                key={d.name}
+                className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm sm:p-7"
               >
-                <span className="w-14 shrink-0 font-bold text-[var(--ritanowa-terracotta)]">
-                  {time}
-                </span>
-                <p className="text-base leading-relaxed text-muted-foreground">
-                  {body}
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-lg font-bold">{d.name}</h3>
+                  <span className="rounded-full bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_12%,var(--background))] px-3 py-1 text-xs font-semibold text-[var(--ritanowa-terracotta)]">
+                    {d.tag}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {d.note}
                 </p>
+                <div className="mt-5 space-y-0">
+                  {d.rows.map(([time, body], i) => (
+                    <div
+                      key={`${d.name}-${i}`}
+                      className="flex gap-3 border-l-2 border-[var(--ritanowa-gold)]/50 pb-5 pl-3 last:pb-0"
+                    >
+                      <span className="w-12 shrink-0 text-sm font-bold text-[var(--ritanowa-terracotta)]">
+                        {time}
+                      </span>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                {"href" in d && d.href ? (
+                  <p className="mt-5 text-right">
+                    <Link
+                      href={d.href}
+                      className="font-semibold text-[var(--ritanowa-terracotta)] underline-offset-4 hover:underline"
+                    >
+                      詳しく見る →
+                    </Link>
+                  </p>
+                ) : null}
               </div>
             ))}
           </div>
           <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground">
-            ※一例です。担当件数や時間帯は、契約した勤務枠とご希望に合わせて組みます。
+            ※いずれも一例です。件数や時間帯は、ご希望に合わせて組みます。
           </p>
         </div>
       </RevealSection>
@@ -701,39 +824,6 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="mx-auto max-w-3xl px-4 py-14 md:px-8 md:py-20">
-        <div className="flex items-start gap-4">
-          <MapPin
-            className="mt-1 size-8 shrink-0 text-[var(--ritanowa-terracotta)]"
-            strokeWidth={1.75}
-            aria-hidden
-          />
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-              地域と長く、向き合うキャリア
-            </h2>
-            <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-              訪問看護は、ご利用者様との関係が長く続く仕事です。私たちは、短期的な数字よりも、信頼関係と継続的なケアを重視しています。高崎市周辺の暮らしに根ざし、地域医療・介護の仲間と協働しながら、プロとして成長し続けられる環境を整えていきたいと考えています。
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-12 flex items-start gap-4">
-          <Users
-            className="mt-1 size-8 shrink-0 text-[var(--ritanowa-terracotta)]"
-            strokeWidth={1.75}
-            aria-hidden
-          />
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-              あなたに合わせた働き方を一緒に考える
-            </h2>
-            <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-              ライフステージや家庭の事情は人それぞれです。訪問看護には制度上の枠組みもありますが、その中で無理のないシフトや役割を、まずはご希望を伺いながら整理していきます。「話してみないと分からない」ことも多いので、カジュアル面談で疑問をぶつけていただいて大丈夫です。
-            </p>
-          </div>
-        </div>
-      </RevealSection>
 
       <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--ritanowa-terracotta)_8%,var(--background))] py-10 md:py-16">
         <div className="mx-auto max-w-3xl px-4 md:px-8">
@@ -756,7 +846,7 @@ export default function RecruitPage() {
                   職種
                 </th>
                 <td className="min-w-0 break-words px-3 py-3 text-muted-foreground sm:px-5 sm:py-4">
-                  訪問看護師（正社員・パートはご相談）
+                  看護師・准看護師・作業療法士（常勤・スポット）
                 </td>
               </tr>
               <tr>
@@ -775,7 +865,7 @@ export default function RecruitPage() {
                   応募資格
                 </th>
                 <td className="min-w-0 break-words px-3 py-3 text-muted-foreground sm:px-5 sm:py-4">
-                  看護師免許をお持ちの方。訪問看護の経験は不問です。精神科領域にご関心のある方を歓迎します。
+                  看護師・准看護師・作業療法士いずれかの免許をお持ちの方。訪問看護の経験は不問です。子どもが好きな方、人の役に立つのが好きな方、人とのコミュニケーションが好きな方、同じビジョンを持てる方を歓迎します。
                 </td>
               </tr>
             </tbody>
@@ -783,52 +873,6 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="mx-auto max-w-3xl px-4 pb-14 md:px-8 md:pb-20">
-        <div className="rounded-3xl border border-dashed border-border/90 bg-muted/30 p-8 md:p-10">
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
-            {director.imageSrc ? (
-              <div className="relative mx-auto aspect-[4/5] w-full shrink-0 overflow-hidden rounded-2xl border border-border/80 shadow-none md:mx-0 md:max-w-[260px]">
-                <Image
-                  src={director.imageSrc}
-                  alt={director.imageAlt}
-                  fill
-                  className="object-cover object-top"
-                  sizes="260px"
-                />
-              </div>
-            ) : (
-              <div
-                className="flex min-h-[220px] w-full shrink-0 items-center justify-center rounded-2xl border-2 border-dashed border-[var(--ritanowa-gold)]/40 bg-[color-mix(in_srgb,var(--ritanowa-sand)_40%,var(--background))] md:max-w-[260px]"
-                aria-label={director.imageAlt}
-              >
-                <p className="px-4 text-center text-base text-muted-foreground">
-                  医師・代表の写真
-                  <span className="mt-2 block text-sm">（準備中・未掲載）</span>
-                </p>
-              </div>
-            )}
-            <div>
-              <h2 className="text-xl font-bold md:text-2xl">代表メッセージ</h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {director.name}　{director.title}
-              </p>
-              <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-                代表は医師として、現場の看護師と二人三脚で、ご本人とご家族のペースを大切にするケアを目指しています。
-              </p>
-              <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-                ご本人のメッセージ全文は
-                <Link
-                  href="/staff"
-                  className="font-medium text-[var(--ritanowa-terracotta)] underline-offset-4 hover:underline"
-                >
-                  スタッフ紹介
-                </Link>
-                ページもご覧ください。
-              </p>
-            </div>
-          </div>
-        </div>
-      </RevealSection>
 
       <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-10 md:py-16">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
@@ -855,24 +899,6 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="py-10 md:py-16">
-        <div className="mx-auto max-w-3xl px-4 md:px-8">
-          <div className="rounded-3xl border border-[var(--ritanowa-gold)]/40 bg-card p-5 sm:p-8 md:p-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[var(--ritanowa-gold)]">
-              Referral
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
-              ご紹介、大歓迎です
-            </h2>
-            <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-              いい仲間は、いい仲間を知っている——私たちはそう考えています。りたのわに合いそうな看護師・作業療法士のお知り合いがいたら、ぜひ引き合わせてください。ご紹介から入職につながった場合は、紹介してくださった方にも、入職された方にも、感謝の気持ちとしてそれぞれ3万円をお渡ししています（支給条件の詳細は面談でご説明します）。
-            </p>
-            <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground">
-              「まず話だけ聞いてみたい」という段階のご友人の同席も歓迎です。
-            </p>
-          </div>
-        </div>
-      </RevealSection>
 
       <RevealSection className="border-t border-border/60 bg-[color-mix(in_srgb,var(--ritanowa-sand)_30%,var(--background))] py-16 md:py-24">
         <div className="mx-auto max-w-3xl px-4 md:px-8">
