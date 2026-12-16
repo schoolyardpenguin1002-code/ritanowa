@@ -953,3 +953,35 @@ main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイ
 .dark main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) {
   background: var(--background);
 }
+
+
+/* Manager portrait doodle belongs beside the role/name, not below the card. */
+#representative-nurse img[src="/ritanowa-manager-face.svg"] {
+  display: none;
+}
+#representative-nurse article > div > div:last-child > p:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 48px;
+}
+#representative-nurse article > div > div:last-child > p:first-child::after {
+  content: "";
+  display: block;
+  width: 97px;
+  height: 58px;
+  flex-shrink: 0;
+  background: url("/ritanowa-manager-face.svg") center / contain no-repeat;
+}
+@media (max-width: 639px) {
+  #representative-nurse article > div > div:last-child > p:first-child {
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+  }
+  #representative-nurse article > div > div:last-child > p:first-child::after {
+    width: 70px;
+    height: 42px;
+  }
+}
