@@ -143,7 +143,7 @@ function OpeningsSection() {
             <div>
               <p className="font-bold text-[var(--ritanowa-terracotta)]">A. スポット（1件ずつ）</p>
               <ul className="mt-3 space-y-2 text-base leading-relaxed text-muted-foreground">
-                <li>・1件4,000円〜（移動・記録の時間込み）</li>
+                <li>・1件4,000円〜</li>
                 <li>・週1件からOK。曜日・時間帯はご希望で</li>
                 <li>・直行直帰／Wワーク可</li>
               </ul>
@@ -240,7 +240,7 @@ function OpeningsSection() {
         <div className="mt-10 rounded-3xl border border-[var(--ritanowa-terracotta)]/40 bg-card p-5 sm:p-7 md:p-8">
           <h3 className="text-lg font-bold md:text-xl">スポットという働き方</h3>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground md:text-lg">
-            訪問1件ごとにはたらく形です。1件は30〜60分で、移動と記録の時間を含めて1件4,000円からです。
+            訪問1件ごとにはたらく形です。1件は30〜60分で、1件4,000円からです。
           </p>
           <ul className="mt-5 space-y-3 text-base leading-relaxed text-muted-foreground">
             <li>
