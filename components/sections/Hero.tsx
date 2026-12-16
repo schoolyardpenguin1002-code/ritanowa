@@ -28,7 +28,8 @@ export function Hero() {
           </div>
           <h1 className="text-balance text-[1.65rem] font-bold leading-[1.2] tracking-tight text-foreground min-[400px]:text-[1.85rem] sm:text-4xl md:text-4xl lg:text-5xl">
             <span className="block">お子さまとご家族の</span>
-            <span className="block">「利他の輪」を、日常の隣に。</span>
+            <span className="block">「利他の輪」を、</span>
+            <span className="block">日常の隣に。</span>
           </h1>
           <p className="text-base font-semibold tracking-wide text-[var(--ritanowa-blue)] sm:text-lg md:text-xl">
             {siteConfig.concept}
