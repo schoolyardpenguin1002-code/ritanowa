@@ -985,3 +985,26 @@ main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイ
     height: 42px;
   }
 }
+
+
+/* The common illustrated title already contains its own artwork. */
+main > div:has(> header > .page-container.grid) {
+  display: block;
+  background: transparent;
+  border-bottom: 0;
+}
+main > div:has(> header > .page-container.grid) > img[src="/ritanowa-smile-flower.svg"] {
+  display: none;
+}
+/* Keep article/content backgrounds calm so each page's title color stands out. */
+main:has(header > .page-container.grid) {
+  background-color: #fffdf8;
+  background-image: none;
+}
+main:has(header > .page-container.grid) > section:first-of-type {
+  background-color: transparent;
+  background-image: none;
+}
+.dark main:has(header > .page-container.grid) {
+  background-color: var(--background);
+}
