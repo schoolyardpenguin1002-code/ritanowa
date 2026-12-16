@@ -993,9 +993,6 @@ main > div:has(> header > .page-container.grid) {
   background: transparent;
   border-bottom: 0;
 }
-main > div:has(> header > .page-container.grid) > img[src="/ritanowa-smile-flower.svg"] {
-  display: none;
-}
 /* Keep article/content backgrounds calm so each page's title color stands out. */
 main:has(header > .page-container.grid) {
   background-color: #fffdf8;
@@ -1699,10 +1696,7 @@ main > :is(#specialty, #concern-gateway, #services, #director-message, #represen
 main > :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit)::after {
   display: none;
 }
-#specialty div:has(> img[src="/ritanowa-kuwagata.svg"]),
-#concern-gateway img[src="/ritanowa-faces-upright.svg"],
-#services img[src="/ritanowa-jellyfish-bubbles.svg"],
-#director-message img[src="/ritanowa-yellow-drawing.svg"],
+/* The original handwritten art is user-selected and must stay visible. */
 #recruit > div.pointer-events-none.absolute {
   display: none;
 }
@@ -2115,3 +2109,84 @@ main:has(> section nav[aria-label="主要ガイド"]) > #recruit {
 .dark main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]) {
   background: var(--background);
 }
+
+/* Preserve the original Ritanowa handwritten artwork, separate from the new
+   cut-paper backdrops. The manager portrait stays next to the role/name. */
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:nth-child(2) > div:last-child > img[src="/ritanowa-handwriting.svg"] {
+  display: block;
+  width: 205px;
+  height: auto;
+  max-width: 70%;
+  opacity: 1;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child::before {
+  display: block;
+  width: 78px;
+  height: 78px;
+  top: -31px;
+  left: -12px;
+  background: var(--ritanowa-doodle-sun) center / contain no-repeat;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child::after {
+  display: block;
+  width: 62px;
+  height: 77px;
+  right: -13px;
+  bottom: -24px;
+  background: var(--ritanowa-doodle-girl) center / contain no-repeat;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:nth-child(2) > div:last-child::before {
+  display: block;
+  width: 45px;
+  height: 57px;
+  background: var(--ritanowa-doodle-boy) center / contain no-repeat;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) {
+  background-image: url("/ritanowa-smile-flower.svg"), var(--a-section-accent);
+  background-size: 76px 76px, clamp(174px, 26vw, 340px) auto;
+  background-position: right 4% top 12px, var(--a-section-position);
+  background-repeat: no-repeat;
+}
+main:has(> nav[aria-label="採用ページ内メニュー"]) > header {
+  background-image: url("/ritanowa-faces-upright.svg"), var(--wave-a-top);
+  background-size: 108px 78px, 100% auto;
+  background-position: right 3% top 15px, center top;
+}
+main > div:has(> header > div > h1.font-serif) > header {
+  background-image: url("/ritanowa-smile-flower.svg"), var(--wave-a-top);
+  background-size: 76px 76px, 100% auto;
+  background-position: right 4% top 16px, center top;
+}
+@media (max-width: 767px) {
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child::before {
+    width: 54px;
+    height: 54px;
+    top: -19px;
+    left: -6px;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child::after {
+    width: 47px;
+    height: 57px;
+    right: -7px;
+    bottom: -15px;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:nth-child(2) > div:last-child > img[src="/ritanowa-handwriting.svg"] {
+    width: 150px;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:nth-child(2) > div:last-child::before {
+    width: 36px;
+    height: 45px;
+  }
+  main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) {
+    background-size: 45px 45px, 135px auto;
+    background-position: right 3% top 4px, var(--a-section-position);
+  }
+  main:has(> nav[aria-label="採用ページ内メニュー"]) > header,
+  main > div:has(> header > div > h1.font-serif) > header {
+    background-size: 52px 42px, 100% auto;
+    background-position: right 2% top 7px, center top;
+  }
+}
+.dark main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]),
+.dark main:has(> nav[aria-label="採用ページ内メニュー"]) > header,
+.dark main > div:has(> header > div > h1.font-serif) > header { background: var(--background); }
