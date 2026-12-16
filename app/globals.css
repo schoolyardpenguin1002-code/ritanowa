@@ -614,3 +614,232 @@ main nav[aria-label="主要ガイド"] a:nth-child(4) { background-color: #e5f4f
   color: var(--foreground);
 }
 .dark #services article p, .dark #specialty article p { color: var(--foreground); }
+
+
+/* Ritanowa picture-book direction: preserve all photographs and copy. */
+body > header {
+  background-color: #fffdf7;
+  border-bottom: 3px solid #f1d881;
+}
+body > header nav[aria-label="メインナビゲーション"] > div > button {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding: 8px 12px;
+}
+body > header nav[aria-label="メインナビゲーション"] > div > button::before {
+  content: "";
+  width: 11px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-right: 5px;
+  border-radius: 45% 55% 42% 58%;
+  background: #e7b23c;
+  transform: rotate(-18deg);
+}
+body > header nav[aria-label="メインナビゲーション"] > div:nth-child(2) > button::before { background: #e38390; }
+body > header nav[aria-label="メインナビゲーション"] > div:nth-child(3) > button::before { background: #75b9d4; }
+body > header nav[aria-label="メインナビゲーション"] > div:nth-child(4) > button::before { background: #91b77c; }
+body > header nav[aria-label="メインナビゲーション"] > a[href="/contact"],
+main > section.relative.isolate.overflow-hidden a[href="/contact"],
+main > section[aria-label="新規ご利用のご相談"] a[href="/contact"] {
+  color: #fff;
+  background: #bd4362;
+  border: 1px solid #a33a55;
+  border-radius: 24px 31px 26px 30px;
+  box-shadow: 0 4px 0 #9e3750;
+  font-weight: 700;
+}
+body > header nav[aria-label="メインナビゲーション"] > a[href="/contact"] span { color: #fff; }
+body > header nav[aria-label="メインナビゲーション"] > a[href="/contact"]:hover,
+main > section a[href="/contact"]:hover { filter: brightness(.95); }
+body > header nav[aria-label="メインナビゲーション"] > a[href="/recruit"] {
+  background: #fff2cf;
+  border-color: #e7cd7a;
+  color: #72521c;
+}
+main > section[aria-label="新規ご利用のご相談"] > div {
+  background: #fff0d3;
+  border: 1px solid #e4c367;
+  border-radius: 25px 38px 26px 34px;
+  box-shadow: 0 4px 0 #e7c97550;
+}
+
+/* Rounded illustrated section borders and colorful, readable headings. */
+main > #specialty { background-color: #f1f8e9; }
+main > #concern-gateway { background-color: #e1f3fb; }
+main > #services { background-color: #fff0c9; }
+main > #director-message { background-color: #ebf5e5; }
+main > #representative-nurse { background-color: #fce9e8; }
+main > #recruit { background-color: #eee8fa; }
+main > #specialty, main > #concern-gateway, main > #services,
+main > #director-message, main > #representative-nurse, main > #recruit {
+  margin-block: 10px;
+  border: 0;
+  border-radius: 52px 85px 62px 38px;
+}
+#specialty h2, #concern-gateway h2, #services h2, #director-message h2,
+#representative-nurse h2, #recruit h2 {
+  color: #2f3c34;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+#specialty h2::after, #concern-gateway h2::after, #services h2::after,
+#director-message h2::after, #representative-nurse h2::after, #recruit h2::after {
+  width: 106px;
+  height: 10px;
+  margin-top: 15px;
+  background: repeating-linear-gradient(-12deg, #ffffff55 0 2px, transparent 2px 5px), #e5b640;
+}
+#concern-gateway h2::after { background-color: #75b9d4; }
+#director-message h2::after { background-color: #86b472; }
+#representative-nurse h2::after { background-color: #e38390; }
+#recruit h2::after { background-color: #a28ac5; }
+main > div.pointer-events-none.mx-auto > svg {
+  color: #dcaf4a;
+  opacity: .95;
+}
+main > div.pointer-events-none.mx-auto > svg path { stroke-width: 4; stroke-linecap: round; }
+
+/* Every choice has a clear colored cue, without changing its link. */
+#concern-gateway li > a {
+  position: relative;
+  border-radius: 21px 36px 21px 29px;
+  border-left-width: 5px;
+  min-height: 130px;
+}
+#concern-gateway li:nth-child(3n+1) > a { background: #fff9e8; }
+#concern-gateway li:nth-child(3n+2) > a { background: #fff1ee; }
+#concern-gateway li:nth-child(3n) > a { background: #eff8e8; }
+#concern-gateway li:nth-child(2n) > a { border-radius: 34px 22px 29px 20px; }
+#concern-gateway li > a:hover, main nav[aria-label="主要ガイド"] a:hover {
+  box-shadow: 4px 5px 0 #b5aa8055;
+  border-color: #b89741;
+}
+#services article, #specialty article {
+  background-color: #fffefa;
+  border-radius: 26px 42px 27px 35px;
+}
+#services .grid > div:nth-child(even) article { border-radius: 40px 24px 35px 24px; }
+#services .grid > div:nth-child(1) article { border-top: 5px solid #e8b549; }
+#services .grid > div:nth-child(2) article { border-top: 5px solid #75b9d4; }
+#services .grid > div:nth-child(3) article { border-top: 5px solid #e38390; }
+#services .grid > div:nth-child(4) article { border-top: 5px solid #91b77c; }
+#services .grid > div:nth-child(5) article { border-top: 5px solid #dd9f74; }
+#services .grid > div:nth-child(6) article { border-top: 5px solid #a28ac5; }
+#services .grid article > div:first-child {
+  border-radius: 43% 57% 49% 51%;
+  width: 68px;
+  height: 68px;
+  box-shadow: inset 0 0 0 3px #ffffff7a;
+}
+#services .grid article > div:first-child svg { width: 33px; height: 33px; }
+#services .grid > div:nth-child(4) article > div:first-child { background: #e3f2d7; color: #4c7543; }
+#services .grid > div:nth-child(5) article > div:first-child { background: #fbe3d5; color: #a35b42; }
+#services .grid > div:nth-child(6) article > div:first-child { background: #efe3fa; color: #725591; }
+
+/* Additional storybook accents using Ritanowa's existing handmade art. */
+main > section:has(a[href="/age-support#preschool"]),
+main > section:has(a[href="/daily"]) {
+  width: calc(100% - 24px);
+  margin-block: 15px;
+  background-color: #fffdf7;
+  border: 2px dashed #e5ca81;
+  border-radius: 36px 54px 32px 42px;
+  background-image: url("/ritanowa-smile-flower.svg");
+  background-repeat: no-repeat;
+  background-size: 80px 80px;
+  background-position: right 20px top 20px;
+}
+main > section:has(a[href="/daily"]) {
+  background-image: url("/ritanowa-yellow-drawing.svg");
+  background-color: #fff4ec;
+}
+main > section:has(a[href="/age-support#preschool"]) a,
+main > section:has(a[href="/daily"]) a {
+  color: #34483b;
+  border: 1px solid #d8ccb1;
+  border-radius: 22px 41px 25px 31px;
+  box-shadow: 2px 4px 0 #d6c69f60;
+}
+main > section:has(a[href="/age-support#preschool"]) a:nth-child(1) { background: #f9d9d8; }
+main > section:has(a[href="/age-support#preschool"]) a:nth-child(2) { background: #e0f1ca; }
+main > section:has(a[href="/age-support#preschool"]) a:nth-child(3) { background: #d9eef8; }
+main > section:has(a[href="/age-support#preschool"]) a:nth-child(4) { background: #fff1c1; }
+main > section:has(a[href="/age-support#preschool"]) a svg { color: #45686c; }
+#representative-nurse article {
+  border-radius: 35px 55px 30px 48px;
+  border: 2px solid #e8b5b7;
+  box-shadow: 4px 5px 0 #edc6c8;
+}
+#representative-nurse article > div > div:first-child {
+  border-radius: 25px 45px 28px 35px;
+  border: 4px solid #f4d5ab;
+}
+#representative-nurse article p:last-of-type {
+  background: #fff3d4;
+  border-radius: 24px 35px 25px 40px;
+}
+#director-message > div > div:last-child > div:last-child {
+  background: #fffdf7;
+  padding: 25px;
+  border: 1px solid #d4dfc1;
+  border-radius: 24px 42px 32px 33px;
+}
+
+/* The flow page already has real step numbers/icons: make those easy to scan. */
+main > section > ol > li > div:first-child {
+  border-radius: 24px 40px 28px 34px;
+  box-shadow: 3px 4px 0 #d4c5a350;
+}
+main > section > ol > li:nth-child(1) > div:first-child { background: #fff0c3; }
+main > section > ol > li:nth-child(2) > div:first-child { background: #e0f0d4; }
+main > section > ol > li:nth-child(3) > div:first-child { background: #dceff8; }
+main > section > ol > li:nth-child(4) > div:first-child { background: #f9e1e6; }
+main > section > ol > li > div:first-child > span:first-child {
+  border-radius: 44% 56% 47% 53%;
+  color: #45656c;
+  border: 2px solid #ffffff;
+}
+
+/* The footer's own hand-drawn garden becomes a soft rainbow-colored ending. */
+body > #contact {
+  background-color: #edf6e1;
+  background-image: radial-gradient(ellipse 100% 100% at left top, #ffdf9c 0 96%, transparent 98%),
+    radial-gradient(ellipse 100% 100% at right top, #cbeaf9 0 96%, transparent 98%);
+  background-size: 230px 140px, 200px 130px;
+  background-repeat: no-repeat;
+  background-position: left top, right top;
+  border-radius: 56px 70px 0 0;
+  border-top: 0;
+}
+body > #contact > div > svg { filter: saturate(1.25); }
+body > #contact nav[aria-label="主なページ"] { border-radius: 25px 42px 29px 35px; background-color: #fffdf7; }
+@media (max-width: 767px) {
+  main > #specialty, main > #concern-gateway, main > #services,
+  main > #director-message, main > #representative-nurse, main > #recruit {
+    border-radius: 28px 42px 30px 24px;
+    margin-block: 5px;
+  }
+  #concern-gateway li > a { min-height: 104px; }
+  main > section:has(a[href="/age-support#preschool"]),
+  main > section:has(a[href="/daily"]) {
+    background-image: none;
+    border-radius: 26px 33px 25px 34px;
+  }
+  #director-message > div > div:last-child > div:last-child { padding: 18px; }
+  body > #contact { background-size: 90px 80px, 96px 75px; border-radius: 30px 40px 0 0; }
+}
+.dark body > header, .dark body > #contact,
+.dark main > section, .dark main > section[aria-label="新規ご利用のご相談"] > div,
+.dark #director-message > div > div:last-child > div:last-child,
+.dark #representative-nurse article, .dark #representative-nurse article p:last-of-type,
+.dark main > section > ol > li > div:first-child,
+.dark body > #contact nav[aria-label="主なページ"] {
+  background-color: var(--background);
+  background-image: none;
+}
+.dark #specialty h2, .dark #concern-gateway h2, .dark #services h2,
+.dark #director-message h2, .dark #representative-nurse h2, .dark #recruit h2 { color: var(--foreground); }
+.dark #concern-gateway li > a, .dark #services article, .dark #specialty article,
+.dark main > section:has(a[href="/age-support#preschool"]) a,
+.dark main > section:has(a[href="/daily"]) a { background: var(--card); color: var(--foreground); }
