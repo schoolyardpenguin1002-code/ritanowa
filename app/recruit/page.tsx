@@ -197,9 +197,6 @@ function OpeningsSection() {
                     1件 4,000
                     <span className="text-base font-semibold">円〜</span>
                   </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    移動・記録の時間を含みます
-                  </p>
                 </div>
                 <div className="rounded-2xl bg-[color-mix(in_srgb,var(--ritanowa-sage)_10%,var(--background))] p-5 text-center">
                   <p className="text-xs font-semibold tracking-widest text-[var(--ritanowa-sage-deep)]">
