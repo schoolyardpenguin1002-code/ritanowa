@@ -277,7 +277,7 @@ function OpeningsSection() {
         <div className="mt-6 rounded-3xl border border-[var(--ritanowa-terracotta)]/40 bg-card p-5 sm:p-7 md:p-8">
           <h3 className="text-lg font-bold md:text-xl">常勤という働き方</h3>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground md:text-lg">
-            フルタイムの常勤は、看護師で月給30万円から。年間休日は115日です。勤務の時間帯や日数は、ご事情に合わせて調整できます。ここに書いた条件はあくまで一例ですので、まずはご希望を聞かせてください。
+            フルタイムの常勤は、看護師で月給30万円から。その先は45万円まで、昇格の階段を公開しています。年間休日は115日。週4日勤務のご希望など、勤務の時間帯や日数はご事情に合わせて調整できます。ここに書いた条件はあくまで一例ですので、まずはご希望を聞かせてください。
           </p>
         </div>
 
@@ -392,46 +392,6 @@ export default function RecruitPage() {
         <div className="mt-8 space-y-5 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
           <p>
             りたのわを一緒につくってくれる方を探しています。ただ、正直に書くと、誰でもいいわけではありません。考え方が違いすぎると、お互いに不幸になるからです。訪問看護はひとりで動く時間が多い仕事。だからこそ、チームの空気を何より大切にしています。経験よりも、あなたの人柄と想いを大切にしたいです。
-          </p>
-        </div>
-        <div className="mt-8 rounded-3xl border border-[var(--ritanowa-terracotta)]/30 bg-card p-6 shadow-sm sm:p-8">
-          <p className="text-sm font-semibold tracking-wide text-[var(--ritanowa-terracotta)]">
-            なぜ、この仕事をしているのか——代表の原点
-          </p>
-          <div className="mt-4 space-y-4 text-pretty text-base leading-relaxed text-muted-foreground">
-            <p>
-              もともと代表の狩野は、産婦人科医でした。忘れられない妊婦さんがいます。上に4人のお子さんがいて、次の妊娠は双子。本来なら「おめでとうございます」のはずが、その方の一言目は「双子なら、おろします」でした。
-            </p>
-            <p>
-              実家は遠く、頼れる人がいない。その人に足りなかったのは医療ではなく、支えてくれる誰かでした。人が家族から、地域から切り離されて、命まで軽くなっていく。その憤りが、りたのわの始まりです。
-            </p>
-            <p>
-              どんな状況でも、本当の家族のようなつながりがひとつあれば、人は希望を持って生きられる。子どもが好きで、誰の人生も楽しくあってほしい。だから私たちは、看護を届けるだけの仕事ではなく、つながりをつくる仕事をしています。
-            </p>
-          </div>
-        </div>
-        <ul className="mt-8 space-y-3">
-          {[
-            "前向きな人。スマイル、ハッスル、チャレンジを一緒に面白がれる方",
-            "嘘をつかない人。悪口や陰口で場の空気を重くしない方",
-            "与える側に回れる人。もらうことばかり考える人（テイカー）には、居心地が悪い職場だと思います",
-            "指示を待つより、自分で考えて動くのが好きな方",
-            "「訪問看護師」の枠に収まりたくない人。私たちは自分たちの仕事を、地域の子どもたちの未来を創る「未来創造業」だと考えています",
-          ].map((item) => (
-            <li
-              key={item}
-              className="flex gap-3 rounded-2xl border border-border/70 bg-card p-5 text-base leading-relaxed text-muted-foreground shadow-sm"
-            >
-              <span aria-hidden className="text-[var(--ritanowa-terracotta)]">
-                ●
-              </span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-8 space-y-4 text-sm leading-relaxed text-muted-foreground">
-          <p>
-            ※Wワークを歓迎しているのは、いろんな体験がとても大事だと思っているからです。別の職場での経験も、子育ても、趣味も、訪問看護の現場では全部活きます。
           </p>
         </div>
       </RevealSection>
@@ -586,42 +546,6 @@ export default function RecruitPage() {
         </div>
       </RevealSection>
 
-      <RevealSection className="border-t border-border/50 bg-[color-mix(in_srgb,var(--background)_94%,var(--ritanowa-sand))] py-10 md:py-16">
-        <div className="mx-auto max-w-4xl px-4 md:px-8">
-          <p className="text-center text-sm font-semibold uppercase tracking-[0.25em] text-[var(--ritanowa-gold)]">
-            Money Talks
-          </p>
-          <h2 className="mt-3 text-center text-2xl font-bold tracking-tight md:text-3xl">
-            お金の話を、先にぜんぶ
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-pretty text-lg leading-relaxed text-muted-foreground">
-            「詳細は面談で」と隠すお金の話が、応募の一番のブレーキだと思っています。だから先に載せます。
-          </p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-7">
-              <h3 className="text-lg font-bold">スポット（1件ずつ）</h3>
-              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                訪問1件4,000円〜（30〜60分・移動と記録の時間を含む）。
-                <strong className="font-semibold text-foreground">
-                  週1件から、ご希望の曜日・時間帯で。
-                </strong>
-              </p>
-            </div>
-            <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-7">
-              <h3 className="text-lg font-bold">常勤（月給）</h3>
-              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                看護師は月給30万円から。フルタイム常勤の年間休日は115日。その先は45万円まで昇格の階段が公開されています。週4日勤務のご希望など、働き方はあわせます。
-                <strong className="font-semibold text-foreground">
-                  オンコール・夜間待機はありません。
-                </strong>
-              </p>
-            </div>
-          </div>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-            昇格の基準はチェックリストとして全員に公開。社会保険は法定どおり完備です。
-          </p>
-        </div>
-      </RevealSection>
 
       <RevealSection className="border-t border-border/50 py-10 md:py-16">
         <div className="mx-auto max-w-5xl px-4 md:px-8">
@@ -770,7 +694,7 @@ export default function RecruitPage() {
               ["「夜のオンコールが不安」", "りたのわに、オンコールはありません。夜中に携帯が鳴る生活は、ここにはありません。"],
               ["「ひとりで訪問する責任が重い」", "代表が医師です。判断に迷ったら、その場で医師に連絡し、対応の指示を仰ぐことができます。最初のひと月は必ず同行から始めます。"],
               ["「記録と書類を、家に持ち帰りたくない」", "ICTを重視しています。書類のための残業や持ち帰りをなくす仕組みづくりを続けています。"],
-              ["「教育がないまま現場に出されるのが怖い」", "うちでは、ありえません。成長図鑑という300項目のリストで、できることが増えるのが目に見えます。いきなりひとりでは行かせません。"],
+              ["「教育がないまま現場に出されるのが怖い」", "研修・教育の仕組みをしっかり整えています。成長図鑑という300項目のリストで、できることが増えるのが目に見えます。安心してひとりで行けると思えるまでは、同行訪問で一緒に回ります。"],
               ["「子どもの熱で休みにくいのでは」", "うちは休みやすい職場です。お互い様を約束にしています。それでも正直、小さな所帯なので調整をお願いする日はあります。それにあわせて働きやすさを大きくあげる働き方も用意しました。"],
             ].map(([q, a]) => (
               <li
