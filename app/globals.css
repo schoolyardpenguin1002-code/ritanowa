@@ -1008,3 +1008,219 @@ main:has(header > .page-container.grid) > section:first-of-type {
 .dark main:has(header > .page-container.grid) {
   background-color: var(--background);
 }
+
+
+/* Bespoke pages: use the same scrapbook palette without changing their stories. */
+main:has(> nav[aria-label="採用ページ内メニュー"]),
+main:has(> header > div > svg),
+main:has(> div > img[alt="肩を組み合う仲間たち"]),
+main:has(> div > header > div > h1.font-serif) {
+  background-color: #fffdf8;
+  background-image: none;
+}
+
+/* Recruitment: lavender, coral and warm yellows; keep the application routes. */
+main:has(> nav[aria-label="採用ページ内メニュー"]) > header {
+  background-color: #f0e8fa;
+  background-image: url("/ritanowa-faces-upright.svg"),
+    radial-gradient(ellipse 100% 100% at left top, #c7afe4 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #f5cc74 0 97%, transparent 99%);
+  background-size: 125px 84px, 195px 145px, 220px 140px;
+  background-position: right 3% top 35px, left top, right bottom;
+  background-repeat: no-repeat;
+  border-radius: 0 0 50px 34px;
+  border-bottom: 0;
+}
+main:has(> nav[aria-label="採用ページ内メニュー"]) > header > div:first-child,
+main:has(> nav[aria-label="採用ページ内メニュー"]) > header > div:nth-child(2) {
+  display: none;
+}
+main:has(> nav[aria-label="採用ページ内メニュー"]) > header h1::after {
+  margin-inline: auto;
+  background-color: #b094d1;
+}
+main:has(> nav[aria-label="採用ページ内メニュー"]) a[href="/contact?topic=recruit"] {
+  background-color: #b94c68;
+  color: #fff;
+  border-radius: 25px 35px 24px 30px;
+  box-shadow: 0 3px 0 #9c3b54;
+}
+main > nav[aria-label="採用ページ内メニュー"] {
+  gap: 10px;
+}
+main > nav[aria-label="採用ページ内メニュー"] > a {
+  border: 1px solid #d9c3d6;
+  border-radius: 20px 31px 20px 26px;
+  background-color: #f7edf9;
+  box-shadow: 1px 3px 0 #dacde980;
+}
+main > nav[aria-label="採用ページ内メニュー"] > a:nth-child(3n+2) { background-color: #fff0d0; }
+main > nav[aria-label="採用ページ内メニュー"] > a:nth-child(3n) { background-color: #e4f1dc; }
+main:has(> nav[aria-label="採用ページ内メニュー"]) > #wanted {
+  width: calc(100% - 24px);
+  margin-block: 12px;
+  background-color: #fff6e3;
+  border: 1px dashed #ddc58e;
+  border-radius: 35px 52px 29px 43px;
+}
+main:has(> nav[aria-label="採用ページ内メニュー"]) > #openings {
+  background-color: #e6f2dd;
+  background-image: radial-gradient(ellipse 100% 100% at right top, #b8d69f 0 97%, transparent 99%);
+  background-size: 150px 120px;
+  background-position: right top;
+  background-repeat: no-repeat;
+  border-radius: 38px 55px 32px 46px;
+  border: 0;
+}
+main:has(> nav[aria-label="採用ページ内メニュー"]) > #openings .rounded-3xl {
+  border-radius: 23px 35px 25px 29px;
+}
+main:has(> nav[aria-label="採用ページ内メニュー"]) > #benefits .grid > div {
+  border: 1px solid #d8cfbe;
+  border-radius: 23px 39px 24px 32px;
+  box-shadow: 3px 4px 0 #d9cbb054;
+}
+main:has(> nav[aria-label="採用ページ内メニュー"]) > #benefits .grid > div > svg {
+  padding: 8px;
+  width: 60px;
+  height: 60px;
+  background-color: #ffffffb5;
+  border-radius: 45% 55% 47% 53%;
+}
+
+/* The home-shaped illustration on the school-refusal page is already handmade. */
+main:has(> header > div > svg) > header {
+  background-color: #ebf6df;
+  background-image: radial-gradient(ellipse 100% 100% at left top, #bad99c 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #b8deef 0 97%, transparent 99%);
+  background-size: 185px 140px, 220px 150px;
+  background-position: left top, right bottom;
+  background-repeat: no-repeat;
+  border-radius: 0 0 44px 32px;
+  border: 0;
+}
+main:has(> header > div > svg) > header h1::after {
+  margin-inline: auto;
+  background-color: #89b274;
+}
+main:has(> header > div > svg) > header > div > svg {
+  border-radius: 42% 58% 46% 54%;
+  background-color: #fffdf7;
+  padding: 12px;
+  border: 3px solid #fff;
+  box-shadow: 5px 6px 0 #b6d293;
+}
+main:has(> header > div > svg) > section:first-of-type {
+  background: transparent;
+}
+main:has(> header > div > svg) > section > section > div.space-y-4 > div {
+  border-radius: 24px 38px 25px 33px;
+  box-shadow: 2px 3px 0 #d3cdb650;
+  border-left: 5px solid #bad99c;
+}
+main:has(> header > div > svg) > section > section > div.space-y-4 > div:nth-child(2) { border-left-color: #e4c15e; }
+main:has(> header > div > svg) > section > section > div.space-y-4 > div:nth-child(3) { border-left-color: #e5a6b7; }
+main:has(> header > div > svg) > section > section > div.space-y-4 > div:nth-child(4) { border-left-color: #9bcfe3; }
+
+/* Philosophy keeps its photograph slideshow and has a soft, colorful storybook frame. */
+main > div:has(> header > div > h1.font-serif) {
+  background-color: #fffdf8;
+}
+main > div:has(> header > div > h1.font-serif) > div:first-child {
+  width: auto;
+  margin: 15px 16px 22px;
+  border: 5px solid #fffdf7;
+  border-radius: 28px 55px 33px 44px;
+  box-shadow: 5px 6px 0 #eeb8ba, -4px -4px 0 #b9d8a7;
+}
+main > div:has(> header > div > h1.font-serif) > header {
+  background-color: #fef0db;
+  background-image: url("/ritanowa-smile-flower.svg"),
+    radial-gradient(ellipse 100% 100% at left top, #f3c970 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #bcd9a7 0 97%, transparent 99%);
+  background-size: 95px 95px, 175px 140px, 190px 130px;
+  background-position: right 5% top 35px, left top, right bottom;
+  background-repeat: no-repeat;
+  border-radius: 34px 50px 38px 26px;
+  border: 0;
+}
+main > div:has(> header > div > h1.font-serif) > header h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+main > div:has(> header > div > h1.font-serif) > section:first-of-type > div {
+  background: #e5f2d8;
+  border-radius: 30px 48px 34px 43px;
+  box-shadow: 4px 5px 0 #b9d4a340;
+}
+main > div:has(> header > div > h1.font-serif) > section:nth-of-type(2) {
+  background-color: #e5f2fa;
+  border-radius: 32px 55px 30px 42px;
+  border: 0;
+}
+main > div:has(> header > div > h1.font-serif) > section > ul > li {
+  border-radius: 27px 40px 25px 33px;
+  box-shadow: 3px 4px 0 #d6c6aa60;
+}
+main > div:has(> header > div > h1.font-serif) > section > ul > li:nth-child(1) { background: #f9dce3; }
+main > div:has(> header > div > h1.font-serif) > section > ul > li:nth-child(2) { background: #fff0c8; }
+main > div:has(> header > div > h1.font-serif) > section > ul > li:nth-child(3) { background: #e2f1d8; }
+
+/* Company page: retain the banner picture, warm framing, and legible corporate details. */
+main:has(> div > img[alt="肩を組み合う仲間たち"]) > div:first-child {
+  margin: 15px 16px 22px;
+  border: 5px solid #fffdf7;
+  border-radius: 28px 55px 33px 44px;
+  box-shadow: 5px 6px 0 #edc574, -4px -4px 0 #a9d3e4;
+}
+main:has(> div > img[alt="肩を組み合う仲間たち"]) > section:first-of-type {
+  background: transparent;
+}
+main:has(> div > img[alt="肩を組み合う仲間たち"]) > section > section:first-child > div {
+  border-radius: 25px 39px 27px 34px;
+  box-shadow: 3px 4px 0 #d4c29e50;
+}
+main:has(> div > img[alt="肩を組み合う仲間たち"]) > section > section:first-child > div:nth-child(1) { background: #e2f1d8; }
+main:has(> div > img[alt="肩を組み合う仲間たち"]) > section > section:first-child > div:nth-child(2) { background: #fbe1d4; }
+main:has(> div > img[alt="肩を組み合う仲間たち"]) > section > section:nth-child(4) {
+  background-color: #e3f0f9;
+  border-radius: 28px 40px 31px 37px;
+}
+@media (max-width: 920px) {
+  main:has(> nav[aria-label="採用ページ内メニュー"]) > header,
+  main > div:has(> header > div > h1.font-serif) > header {
+    background-image: radial-gradient(ellipse 100% 100% at left top, #f1cd83 0 97%, transparent 99%),
+      radial-gradient(ellipse 100% 100% at right bottom, #c7afe4 0 97%, transparent 99%);
+    background-size: 75px 65px, 100px 75px;
+    background-position: left top, right bottom;
+  }
+  main:has(> header > div > svg) > header { background-size: 75px 65px, 100px 75px; }
+  main > div:has(> header > div > h1.font-serif) > div:first-child,
+  main:has(> div > img[alt="肩を組み合う仲間たち"]) > div:first-child {
+    margin: 8px 9px 15px;
+    border-width: 3px;
+    border-radius: 22px 33px 24px 29px;
+    box-shadow: 3px 4px 0 #edc8a6, -2px -2px 0 #b9d8a7;
+  }
+}
+.dark main:has(> nav[aria-label="採用ページ内メニュー"]),
+.dark main:has(> header > div > svg),
+.dark main:has(> div > img[alt="肩を組み合う仲間たち"]),
+.dark main:has(> div > header > div > h1.font-serif),
+.dark main > div:has(> header > div > h1.font-serif),
+.dark main:has(> nav[aria-label="採用ページ内メニュー"]) > header,
+.dark main:has(> header > div > svg) > header,
+.dark main > div:has(> header > div > h1.font-serif) > header,
+.dark main:has(> nav[aria-label="採用ページ内メニュー"]) > #wanted,
+.dark main:has(> nav[aria-label="採用ページ内メニュー"]) > #openings,
+.dark main > div:has(> header > div > h1.font-serif) > section:nth-of-type(2),
+.dark main:has(> div > img[alt="肩を組み合う仲間たち"]) > section > section:nth-child(4) {
+  background: var(--background);
+}
+.dark main > div:has(> header > div > h1.font-serif) > section:first-of-type > div,
+.dark main > div:has(> header > div > h1.font-serif) > section > ul > li,
+.dark main:has(> div > img[alt="肩を組み合う仲間たち"]) > section > section:first-child > div,
+.dark main > nav[aria-label="採用ページ内メニュー"] > a {
+  background: var(--card);
+  color: var(--foreground);
+}
