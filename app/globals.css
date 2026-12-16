@@ -403,10 +403,10 @@ main > section.relative.isolate.overflow-hidden {
   background-color: #fff7dc;
   background-image:
     url("/ritanowa-smile-flower.svg"),
-    radial-gradient(ellipse at 3% 0%, #f9d66d 0 99%, transparent 100%),
-    radial-gradient(ellipse at 100% 0%, #a9dcf4 0 99%, transparent 100%),
-    radial-gradient(ellipse at 100% 100%, #f9b7a7 0 99%, transparent 100%);
-  background-size: 96px 96px, 240px 160px, 205px 150px, 280px 160px;
+    radial-gradient(ellipse 100% 100% at 3% 0%, #f9d66d 0 99%, transparent 100%),
+    radial-gradient(ellipse 100% 100% at 100% 0%, #a9dcf4 0 99%, transparent 100%),
+    radial-gradient(ellipse 100% 100% at 100% 100%, #f9b7a7 0 99%, transparent 100%);
+  background-size: 96px 96px, 240px 155px, 130px 100px, 200px 130px;
   background-position: 10% 36px, left top, right top, right bottom;
   background-repeat: no-repeat;
 }
@@ -450,34 +450,34 @@ main > #director-message, main > #representative-nurse, main > #recruit {
   background-position: left top, right bottom;
 }
 main > #specialty {
-  background-image: radial-gradient(ellipse at left top, #c8e8bb 0 97%, transparent 99%),
-    radial-gradient(ellipse at right bottom, #f9d66d 0 97%, transparent 99%);
+  background-image: radial-gradient(ellipse 100% 100% at left top, #c8e8bb 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #f9d66d 0 97%, transparent 99%);
 }
 main > #concern-gateway {
-  background-image: radial-gradient(ellipse at left top, #a9dcf4 0 97%, transparent 99%),
-    radial-gradient(ellipse at right bottom, #d9c7f3 0 97%, transparent 99%);
+  background-image: radial-gradient(ellipse 100% 100% at left top, #a9dcf4 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #d9c7f3 0 97%, transparent 99%);
 }
 main > #services {
-  background-image: radial-gradient(ellipse at left top, #f9d66d 0 97%, transparent 99%),
-    radial-gradient(ellipse at right bottom, #f9b7a7 0 97%, transparent 99%);
+  background-image: radial-gradient(ellipse 100% 100% at left top, #f9d66d 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #f9b7a7 0 97%, transparent 99%);
 }
 main > #director-message {
-  background-image: radial-gradient(ellipse at left top, #b8dfac 0 97%, transparent 99%),
-    radial-gradient(ellipse at right bottom, #a9dcf4 0 97%, transparent 99%);
+  background-image: radial-gradient(ellipse 100% 100% at left top, #b8dfac 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #a9dcf4 0 97%, transparent 99%);
 }
 main > #representative-nurse {
-  background-image: radial-gradient(ellipse at left top, #f9b7a7 0 97%, transparent 99%),
-    radial-gradient(ellipse at right bottom, #f9d66d 0 97%, transparent 99%);
+  background-image: radial-gradient(ellipse 100% 100% at left top, #f9b7a7 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #f9d66d 0 97%, transparent 99%);
 }
 main > #recruit {
-  background-image: radial-gradient(ellipse at left top, #d9c7f3 0 97%, transparent 99%),
-    radial-gradient(ellipse at right bottom, #f9d66d 0 97%, transparent 99%);
+  background-image: radial-gradient(ellipse 100% 100% at left top, #d9c7f3 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #f9d66d 0 97%, transparent 99%);
 }
 main > header {
   background-color: #fff4dc;
   background-image: url("/ritanowa-smile-flower.svg"),
-    radial-gradient(ellipse at left top, #f9d66d 0 97%, transparent 99%),
-    radial-gradient(ellipse at right bottom, #a9dcf4 0 97%, transparent 99%);
+    radial-gradient(ellipse 100% 100% at left top, #f9d66d 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #a9dcf4 0 97%, transparent 99%);
   background-size: 86px 86px, 130px 112px, 155px 105px;
   background-position: right 5% top 15px, left top, right bottom;
   background-repeat: no-repeat;
@@ -583,8 +583,8 @@ main nav[aria-label="主要ガイド"] a:nth-child(4) { background-color: #e5f4f
 }
 @media (max-width: 767px) {
   main > section.relative.isolate.overflow-hidden {
-    background-image: radial-gradient(ellipse at left top, #f9d66d 0 97%, transparent 99%),
-      radial-gradient(ellipse at right bottom, #a9dcf4 0 97%, transparent 99%);
+    background-image: radial-gradient(ellipse 100% 100% at left top, #f9d66d 0 97%, transparent 99%),
+      radial-gradient(ellipse 100% 100% at right bottom, #a9dcf4 0 97%, transparent 99%);
     background-size: 90px 100px, 105px 80px;
     background-position: left top, right bottom;
   }
@@ -600,7 +600,7 @@ main nav[aria-label="主要ガイド"] a:nth-child(4) { background-color: #e5f4f
     background-size: 55px 65px, 60px 55px;
   }
   main > header {
-    background-image: radial-gradient(ellipse at left top, #f9d66d 0 97%, transparent 99%);
+    background-image: radial-gradient(ellipse 100% 100% at left top, #f9d66d 0 97%, transparent 99%);
     background-size: 50px 60px;
     background-position: left top;
   }
