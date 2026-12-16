@@ -843,3 +843,113 @@ body > #contact nav[aria-label="主なページ"] { border-radius: 25px 42px 29p
 .dark #concern-gateway li > a, .dark #services article, .dark #specialty article,
 .dark main > section:has(a[href="/age-support#preschool"]) a,
 .dark main > section:has(a[href="/daily"]) a { background: var(--card); color: var(--foreground); }
+
+
+/* Home cover artwork: the selected photo stays intact; decorations are separate. */
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) {
+  background-color: #fff6df;
+  background-image: radial-gradient(ellipse 100% 100% at left top, #f8d66b 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right top, #b9e2f5 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at left bottom, #d5e9b9 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at right bottom, #f9c3c2 0 97%, transparent 99%);
+  background-size: 220px 150px, 160px 115px, 200px 105px, 160px 125px;
+  background-position: left top, right top, left bottom, right bottom;
+  background-repeat: no-repeat;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) > div:first-child {
+  max-width: 1280px;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+  background: transparent;
+  border-radius: 18% 12% 17% 11%;
+  box-shadow: none;
+  margin: 52px 8px 34px;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child > img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 6px solid #fffdf5;
+  border-radius: 18% 12% 17% 11% / 23% 15% 24% 14%;
+  box-shadow: 9px 10px 0 #edaaa8, -8px -7px 0 #b0d09c, 0 7px 20px #bba67728;
+}
+/* The rainbow and flower live outside the selected photo, not over the faces. */
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child::before {
+  content: "";
+  position: absolute;
+  left: 7%;
+  top: -64px;
+  width: 158px;
+  height: 83px;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 100%, transparent 0 35px, #b6d8a3 36px 43px, #8ac4df 44px 51px, #f5ca62 52px 59px, #e98e9a 60px 69px, transparent 70px);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  right: -17px;
+  bottom: -29px;
+  width: 92px;
+  height: 92px;
+  background: url("/ritanowa-smile-flower.svg") center / contain no-repeat;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"])::before {
+  width: 60px;
+  height: 60px;
+  left: 40%;
+  top: 65px;
+  background: repeating-linear-gradient(-22deg, #ffffff60 0 1px, transparent 1px 4px), #e8b74e;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 62% 35%, 100% 39%, 70% 61%, 81% 100%, 50% 76%, 18% 100%, 30% 61%, 0 39%, 37% 35%);
+  transform: rotate(10deg);
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"])::after {
+  left: 3%;
+  top: 95px;
+  background-image: radial-gradient(circle, #b58234 2px, transparent 3px);
+}
+@media (min-width: 1024px) {
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid {
+    grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+}
+@media (max-width: 767px) {
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) {
+    background-size: 100px 90px, 75px 75px, 95px 70px, 80px 90px;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child {
+    margin: 35px 6px 18px;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child > img {
+    border-width: 4px;
+    box-shadow: 5px 6px 0 #edaaa8, -4px -4px 0 #b0d09c;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child::before {
+    top: -48px;
+    left: 5%;
+    width: 158px;
+    height: 83px;
+    transform: scale(.7) rotate(-12deg);
+    transform-origin: left bottom;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child::after {
+    width: 64px;
+    height: 64px;
+    bottom: -19px;
+    right: -10px;
+  }
+}
+.dark main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) {
+  background: var(--background);
+}
