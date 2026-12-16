@@ -1605,3 +1605,37 @@ body > #contact nav[aria-label="主なページ"] a { min-height: 40px; display:
 }
 .dark body > #contact { background-color: var(--background); }
 .dark body > #contact > div:nth-child(2) > div:first-child > div:has(a[href*="lin.ee"]) { background: var(--card); }
+
+
+/* A cheerful, light illustrated cover background; the chosen photo and copy stay readable. */
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) {
+  background-color: #fffdf7;
+  background-image:
+    var(--hand-cloud),
+    var(--hand-stars),
+    var(--hand-rainbow),
+    radial-gradient(ellipse 100% 100% at 2% 2%, #e0f1fa 0 97%, transparent 99%),
+    radial-gradient(ellipse 100% 100% at 100% 100%, #fce5ee 0 96%, transparent 98%),
+    radial-gradient(ellipse 100% 100% at 0% 100%, #ffebaf 0 96%, transparent 98%);
+  background-size: 88px 75px, 58px 58px, 94px 70px, 360px 180px, 210px 150px, 310px 170px;
+  background-position: left 12% top 24px, left 39% top 42px, left 24% bottom 12px, left top, right bottom, left bottom;
+  background-repeat: no-repeat;
+}
+@media (min-width: 1024px) {
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) {
+    background-size: 110px 90px, 70px 70px, 115px 85px, 450px 190px, 220px 150px, 350px 180px;
+  }
+}
+@media (max-width: 1023px) {
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) {
+    background-image:
+      radial-gradient(ellipse 100% 100% at 0% 0%, #e0f1fa 0 97%, transparent 99%),
+      radial-gradient(ellipse 100% 100% at 100% 100%, #fce5ee 0 97%, transparent 99%),
+      radial-gradient(ellipse 100% 100% at 0% 100%, #ffebaf 0 97%, transparent 99%);
+    background-size: 190px 120px, 135px 85px, 160px 100px;
+    background-position: left top, right bottom, left bottom;
+  }
+}
+.dark main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) {
+  background-color: var(--background); background-image: none;
+}
