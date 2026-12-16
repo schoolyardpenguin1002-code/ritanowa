@@ -1859,3 +1859,134 @@ body:has(main > section nav[aria-label="主要ガイド"]) > #contact {
     padding-block: 8px;
   }
 }
+
+/* Calm, playful editorial style: a few illustrated accents, one color per section,
+   unified readable cards and no entrance animation that leaves blank gaps. */
+main:has(> section nav[aria-label="主要ガイド"]) {
+  background-color: #fffdf8;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) {
+  background-color: #fffdf8;
+  background-image: var(--ritanowa-doodle-sun), var(--paper-sky-top);
+  background-size: 76px 76px, 100% auto;
+  background-position: left 1.5% top 8px, center top;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child > img {
+  border: 4px solid #fff;
+  border-radius: 17px;
+  box-shadow: 0 3px 12px #796a4b12;
+}
+/* The background colors themselves define sections. Only one selected accent band
+   appears on the home page after the cover, instead of two on every section. */
+main:has(> section nav[aria-label="主要ガイド"]) > :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit) {
+  background-image: none;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > #specialty { background-color: #f2f6e9; }
+main:has(> section nav[aria-label="主要ガイド"]) > #concern-gateway { background-color: #fffdf8; }
+main:has(> section nav[aria-label="主要ガイド"]) > #services { background-color: #edf5f9; }
+main:has(> section nav[aria-label="主要ガイド"]) > #director-message {
+  background-color: #fffdf8;
+  background-image: var(--paper-garden-top);
+  background-size: 100% auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > #representative-nurse { background-color: #faeee9; }
+main:has(> section nav[aria-label="主要ガイド"]) > #recruit { background-color: #f0edf7; }
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) {
+  background-color: #fff9ed;
+  background-image: none;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]) {
+  background-color: #fffdf8;
+  background-image: none;
+}
+/* Give all option tiles the same calm paper surface and corner radius.
+   Keep the hand-drawn icons to distinguish their meanings. */
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) nav[aria-label="主要ガイド"] a:nth-child(n),
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) a,
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]) a,
+main:has(> section nav[aria-label="主要ガイド"]) #concern-gateway li:nth-child(n) > a,
+main:has(> section nav[aria-label="主要ガイド"]) #specialty .grid > div:nth-child(n) article,
+main:has(> section nav[aria-label="主要ガイド"]) #services .grid > div:nth-child(n) article,
+main:has(> section nav[aria-label="主要ガイド"]) #representative-nurse article {
+  border: 1px solid #dfdbd1;
+  border-radius: 16px;
+  background: #fffefb;
+  box-shadow: 0 2px 5px #62583d09;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > section[aria-label="新規ご利用のご相談"] > div {
+  border: 1px solid #e5d5b0;
+  border-radius: 15px;
+  background: #fff9ec;
+  box-shadow: none;
+}
+main:has(> section nav[aria-label="主要ガイド"]) #director-message > div > div:last-child > div:last-child,
+main:has(> section nav[aria-label="主要ガイド"]) #representative-nurse article p:last-of-type {
+  background: #fffdf8;
+  border: 1px solid #e6ded0;
+  border-radius: 16px;
+  box-shadow: none;
+}
+main:has(> section nav[aria-label="主要ガイド"]) #representative-nurse article > div > div:first-child {
+  border: 3px solid #fff;
+  border-radius: 18px;
+}
+main:has(> section nav[aria-label="主要ガイド"]) :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit) h2::after {
+  width: 44px;
+  height: 4px;
+  background: #c8b782;
+  transform: none;
+  margin-top: 12px;
+  border-radius: 99px;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > section,
+main:has(> section nav[aria-label="主要ガイド"]) :is(#specialty, #services) .grid > div {
+  opacity: 1 !important;
+  transform: none !important;
+}
+main:has(> section nav[aria-label="主要ガイド"]) #concern-gateway li > a:hover,
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) nav[aria-label="主要ガイド"] a:hover {
+  box-shadow: 0 3px 9px #62583d18;
+  border-color: #bca97b;
+}
+main:has(header > .page-container.grid) header:has(> .page-container.grid) {
+  background-image: var(--paper-sky-top);
+  background-size: 100% auto;
+  background-position: top center;
+}
+body > #contact {
+  background-color: #f1f5e9;
+}
+@media (max-width: 767px) {
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) {
+    background-image: var(--paper-sky-top);
+    background-size: 155% auto;
+    background-position: left top;
+  }
+  main:has(> section nav[aria-label="主要ガイド"]) > #director-message {
+    background-size: 150% auto;
+    background-position: left top;
+  }
+}
+.dark main:has(> section nav[aria-label="主要ガイド"]),
+.dark main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]),
+.dark main:has(> section nav[aria-label="主要ガイド"]) > :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit),
+.dark main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]),
+.dark main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]),
+.dark main:has(header > .page-container.grid) header:has(> .page-container.grid),
+.dark body > #contact { background: var(--background); }
+.dark main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) nav[aria-label="主要ガイド"] a:nth-child(n),
+.dark main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) a,
+.dark main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]) a,
+.dark main:has(> section nav[aria-label="主要ガイド"]) #concern-gateway li:nth-child(n) > a,
+.dark main:has(> section nav[aria-label="主要ガイド"]) #specialty .grid > div:nth-child(n) article,
+.dark main:has(> section nav[aria-label="主要ガイド"]) #services .grid > div:nth-child(n) article,
+.dark main:has(> section nav[aria-label="主要ガイド"]) #representative-nurse article,
+.dark main:has(> section nav[aria-label="主要ガイド"]) > section[aria-label="新規ご利用のご相談"] > div,
+.dark main:has(> section nav[aria-label="主要ガイド"]) #director-message > div > div:last-child > div:last-child,
+.dark main:has(> section nav[aria-label="主要ガイド"]) #representative-nurse article p:last-of-type {
+  background: var(--card);
+  color: var(--foreground);
+  border-color: var(--border);
+}
