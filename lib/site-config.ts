@@ -60,7 +60,7 @@ export const siteConfig = {
   /** 公式LINE（https://… を入れるとアイコンがリンク有効になります） */
   lineUrl: "https://lin.ee/tuWuLYJ",
   /** 公式Instagram */
-  instagramUrl: "https://www.instagram.com/ritanowa_gunma",
+  instagramUrl: "https://www.instagram.com/ritanowa.houkan/",
   /** サイト共通：連携先の表記 */
   regionalPartners: "地域の公的機関・行政・NPO",
   regionalPartnersHonorific: "地域の公的機関・行政・NPO様",
