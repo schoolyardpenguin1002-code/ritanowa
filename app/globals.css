@@ -278,150 +278,120 @@
     .blog-article blockquote { padding: 1rem; }
   }
 }
-
-
-/* Ritanowa paper playground — original cut-paper + crayon palette.
-   Decorative backgrounds only; keep content, images and controls intact. */
-:root {
-  --play-paper: #fffdf6;
-  --play-yellow: #f8d66b;
-  --play-peach: #f9b7a7;
-  --play-blue: #a9dcf4;
-  --play-green: #b8dfac;
-  --play-lilac: #d9c7f3;
-}
-
-/* Broad, irregular paper shapes sit toward the outside of the reading column. */
-html:not(.dark) body {
-  background-color: var(--play-paper);
-}
-html:not(.dark) main {
-  background-color: var(--play-paper);
-  background-image:
-    radial-gradient(ellipse 150px 112px at 0 140px, #f9d66d80 97%, transparent 100%),
-    radial-gradient(ellipse 115px 150px at 100% 440px, #a9dcf47d 97%, transparent 100%),
-    radial-gradient(ellipse 140px 100px at 0 740px, #f9b7a77a 97%, transparent 100%),
-    radial-gradient(ellipse 105px 125px at 100% 1000px, #b8dfac88 97%, transparent 100%);
-  background-size: 100% 1200px;
-}
-
-/* Full-width section backgrounds, alternating cheerful paper colors. */
-html:not(.dark) main:has(> #specialty) > section:first-of-type {
-  background-color: #fff4cf;
-  background-image:
-    radial-gradient(ellipse 24% 29% at -2% 12%, #f8d66b 98%, transparent 100%),
-    radial-gradient(ellipse 20% 25% at 99% 2%, #a9dcf4 98%, transparent 100%),
-    radial-gradient(ellipse 21% 19% at 99% 100%, #f9b7a7 98%, transparent 100%);
-}
-html:not(.dark) main > #specialty {
+ 
+/* Ritanowa: cheerful cut-paper and crayon-inspired backgrounds. */
+body {
   background-color: #fffdf6;
-  background-image:
-    radial-gradient(ellipse 12% 22% at 0% 20%, #b8dfac 98%, transparent 100%),
-    radial-gradient(ellipse 13% 17% at 100% 90%, #f8d66b 98%, transparent 100%);
 }
-html:not(.dark) main > #concern-gateway {
+main {
+  background-color: #fffdf6;
+  background-image: radial-gradient(ellipse at 0 18%, #fbe9a5 0, transparent 16%),
+    radial-gradient(ellipse at 100% 44%, #d4effa 0, transparent 15%),
+    radial-gradient(ellipse at 0 75%, #fce0d7 0, transparent 15%);
+  background-size: 100% 1000px;
+}
+main > section:first-of-type {
+  background-color: #fff5d7;
+  background-image: radial-gradient(ellipse at top left, #f9d66d 0, transparent 25%),
+    radial-gradient(ellipse at top right, #a9dcf4 0, transparent 24%),
+    radial-gradient(ellipse at bottom right, #f9b7a7 0, transparent 22%);
+}
+main > #specialty {
+  background-color: #fffdf6;
+  background-image: radial-gradient(ellipse at left center, #c8e8bb 0, transparent 17%),
+    radial-gradient(ellipse at right bottom, #f9d66d 0, transparent 17%);
+}
+main > #concern-gateway {
   background-color: #e5f4fc;
-  background-image:
-    radial-gradient(ellipse 15% 21% at 0% 2%, #a9dcf4 98%, transparent 100%),
-    radial-gradient(ellipse 17% 24% at 100% 98%, #d9c7f3 98%, transparent 100%);
-  border-radius: 5% 9% 3% 7% / 2rem 3rem 2rem 2rem;
+  background-image: radial-gradient(ellipse at left top, #b1e3f8 0, transparent 24%),
+    radial-gradient(ellipse at right bottom, #d9c7f3 0, transparent 23%);
+  border-radius: 32px 56px 30px 45px;
 }
-html:not(.dark) main > #services {
+main > #services {
   background-color: #fff4d2;
-  background-image:
-    radial-gradient(ellipse 14% 22% at 0% 95%, #f8d66b 98%, transparent 100%),
-    radial-gradient(ellipse 13% 20% at 100% 12%, #f9b7a7 98%, transparent 100%);
-  border-radius: 5% 8% 3% 4% / 2rem 2rem 2rem 2rem;
+  background-image: radial-gradient(ellipse at left bottom, #f8d66b 0, transparent 22%),
+    radial-gradient(ellipse at right top, #f9b7a7 0, transparent 21%);
+  border-radius: 42px 26px 50px 28px;
 }
-html:not(.dark) main > #director-message {
+main > #director-message {
   background-color: #edf7e5;
-  background-image: radial-gradient(ellipse 14% 26% at 0% 6%, #b8dfac 98%, transparent 100%);
+  background-image: radial-gradient(ellipse at left top, #b8dfac 0, transparent 22%);
 }
-html:not(.dark) main > #representative-nurse {
+main > #representative-nurse {
   background-color: #fff0ea;
-  background-image: radial-gradient(ellipse 14% 26% at 100% 84%, #f9b7a7 98%, transparent 100%);
+  background-image: radial-gradient(ellipse at right bottom, #f9b7a7 0, transparent 22%);
 }
-html:not(.dark) main > #recruit {
+main > #recruit {
   background-color: #ede7fc;
-  background-image:
-    radial-gradient(ellipse 16% 24% at 0% 100%, #d9c7f3 98%, transparent 100%),
-    radial-gradient(ellipse 14% 22% at 100% 0%, #f8d66b 98%, transparent 100%);
+  background-image: radial-gradient(ellipse at left bottom, #d9c7f3 0, transparent 25%),
+    radial-gradient(ellipse at right top, #f8d66b 0, transparent 20%);
 }
-html:not(.dark) body > #contact {
+body > #contact {
   background-color: #eaf6e3;
-  background-image: radial-gradient(ellipse 15% 24% at 0% 0%, #b8dfac 98%, transparent 100%),
-    radial-gradient(ellipse 15% 20% at 100% 100%, #f8d66b 98%, transparent 100%);
 }
-
-/* Shared page headings: cut-paper corners, with the center kept clear. */
-html:not(.dark) main > header,
-html:not(.dark) main > div:has(> header > .page-container) {
+main > header {
   background-color: #fff1cc;
-  background-image: radial-gradient(ellipse 15% 68% at 0% 0%, #f8d66b 98%, transparent 100%),
-    radial-gradient(ellipse 16% 72% at 100% 100%, #a9dcf4 98%, transparent 100%);
+  background-image: radial-gradient(ellipse at left top, #f9d66d 0, transparent 25%),
+    radial-gradient(ellipse at right bottom, #a9dcf4 0, transparent 24%);
 }
-
-/* Crayon-like striped paper scraps and little dotted marks in the side margin.
-   Pseudo-elements are decorative, cannot receive input and stay behind content. */
-html:not(.dark) main > :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit) {
+#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit {
   position: relative;
   isolation: isolate;
 }
-html:not(.dark) main > :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit)::before,
-html:not(.dark) main > :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit)::after {
+#specialty::before, #concern-gateway::before, #services::before,
+#director-message::before, #representative-nurse::before, #recruit::before {
   content: "";
-  pointer-events: none;
   position: absolute;
-  z-index: -1;
-}
-html:not(.dark) main > :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit)::before {
-  left: 1.5%;
-  bottom: 12%;
-  width: clamp(34px, 6vw, 94px);
-  aspect-ratio: 1.3;
-  border-radius: 39% 61% 46% 54% / 48% 42% 58% 52%;
-  background: repeating-linear-gradient(32deg, #ffffff22 0 2px, transparent 2px 5px), var(--play-peach);
+  left: 1%;
+  bottom: 9%;
+  width: 64px;
+  height: 48px;
+  border-radius: 40% 60% 50% 50%;
+  background: repeating-linear-gradient(33deg, #ffffff44 0 2px, transparent 2px 5px), #f7b7a9;
   transform: rotate(-12deg);
-  opacity: .85;
+  z-index: -1;
+  pointer-events: none;
 }
-html:not(.dark) main > :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit)::after {
-  top: 7%;
+#specialty::after, #concern-gateway::after, #services::after,
+#director-message::after, #representative-nurse::after, #recruit::after {
+  content: "";
+  position: absolute;
+  top: 8%;
   right: 2%;
-  width: clamp(25px, 5vw, 65px);
-  height: 60px;
-  background: radial-gradient(circle at 5px 5px, #c49443 2px, transparent 3px) 0 0 / 15px 15px;
-  transform: rotate(13deg);
-  opacity: .55;
+  width: 54px;
+  height: 45px;
+  background-image: radial-gradient(circle, #d1a243 2px, transparent 3px);
+  background-size: 14px 14px;
+  transform: rotate(12deg);
+  opacity: .6;
+  z-index: -1;
+  pointer-events: none;
 }
-
-/* Paper-cut cards and photo frame without cropping the selected hero photo. */
-html:not(.dark) main:has(> #specialty) > section:first-of-type div[class*="lg:grid-cols-2"] > div:first-child {
-  border-radius: 30px 50px 26px 42px;
-  box-shadow: 8px 9px 0 #f6b6aa, -6px -5px 0 #b8dfac;
-}
-html:not(.dark) main > :is(#specialty, #concern-gateway, #services) :is(article, li > a).bg-card {
-  border-color: #d7cda55e;
-  border-radius: 22px 30px 24px 32px;
+#concern-gateway li > a, #specialty article, #services article {
+  border-radius: 22px 32px 24px 28px;
   box-shadow: 3px 4px 0 #b5aa8030;
 }
-html:not(.dark) main > #concern-gateway li:nth-child(3n+1) > a { border-left: 5px solid var(--play-yellow); }
-html:not(.dark) main > #concern-gateway li:nth-child(3n+2) > a { border-left: 5px solid var(--play-peach); }
-html:not(.dark) main > #concern-gateway li:nth-child(3n) > a { border-left: 5px solid var(--play-green); }
-
-/* Small screens retain the cheerful palette, with quiet margins for reading. */
+#concern-gateway li:nth-child(3n+1) > a {
+  border-left: 5px solid #f8d66b;
+}
+#concern-gateway li:nth-child(3n+2) > a {
+  border-left: 5px solid #f9b7a7;
+}
+#concern-gateway li:nth-child(3n) > a {
+  border-left: 5px solid #b8dfac;
+}
 @media (max-width: 767px) {
-  html:not(.dark) main {
-    background-image:
-      radial-gradient(ellipse 35px 70px at 0 100px, #f8d66b69 96%, transparent 100%),
-      radial-gradient(ellipse 30px 75px at 100% 420px, #a9dcf469 96%, transparent 100%),
-      radial-gradient(ellipse 30px 70px at 0 740px, #f9b7a769 96%, transparent 100%);
-  }
-  html:not(.dark) main > :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit)::before,
-  html:not(.dark) main > :is(#specialty, #concern-gateway, #services, #director-message, #representative-nurse, #recruit)::after {
+  #specialty::before, #concern-gateway::before, #services::before,
+  #director-message::before, #representative-nurse::before, #recruit::before,
+  #specialty::after, #concern-gateway::after, #services::after,
+  #director-message::after, #representative-nurse::after, #recruit::after {
     display: none;
   }
-  html:not(.dark) main:has(> #specialty) > section:first-of-type div[class*="lg:grid-cols-2"] > div:first-child {
-    box-shadow: 4px 5px 0 #f6b6aa, -3px -3px 0 #b8dfac;
-    border-radius: 22px 34px 20px 30px;
+  main > #concern-gateway, main > #services {
+    border-radius: 22px 30px 22px 28px;
   }
+}
+.dark main, .dark main > section, .dark main > header, .dark body > #contact {
+  background-color: var(--background);
+  background-image: none;
 }
