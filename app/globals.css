@@ -2251,3 +2251,159 @@ main:has(> section nav[aria-label="主要ガイド"]) > #director-message { back
 .dark main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child > img,
 .dark #director-message div:has(> img[alt="代表・医師 狩野 遊太"]),
 .dark #representative-nurse div:has(> img[alt="管理者・保健師・看護師 上原 実紅"]) { box-shadow: none; }
+
+/* Editorial home layout: cover, guide, and distinct readable content bands.
+   No photo or original handwritten drawing is removed. */
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) > div:first-child {
+  max-width: 1320px;
+  gap: clamp(22px, 3vw, 40px);
+  padding-block: clamp(30px, 5vw, 68px);
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition { gap: clamp(26px, 4vw, 68px); }
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition > div:first-child { margin: 15px 12px 22px 8px; }
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition > div:first-child > img {
+  border-radius: 19% 3% 18% 4% / 28% 7% 28% 7%;
+  border: 0;
+  box-shadow: 12px 12px 0 #dcecf2, -9px -9px 0 #fae8b3;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition > div:nth-child(2) { padding: 0; }
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.35vw, 3.3rem);
+  line-height: 1.48;
+  letter-spacing: .035em;
+  text-wrap: balance;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition > div:nth-child(2) > p { max-width: 30em; line-height: 1.8; }
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition > div:nth-child(2) > div:last-child {
+  padding: 0;
+  margin-top: 12px;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-intro {
+  display: grid;
+  gap: 16px;
+  max-width: 1000px;
+  width: 100%;
+  margin-inline: auto;
+  border-top: 1px solid #dacdb4;
+  padding: 24px 4px 0;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-intro > p {
+  margin: 0;
+  font-size: clamp(.95rem, 1.3vw, 1.08rem);
+  line-height: 1.9;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-intro > p + p {
+  padding-left: 18px;
+  border-left: 4px solid #dcb856;
+  align-self: center;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) nav[aria-label="主要ガイド"] { margin: 0; }
+main:has(> section nav[aria-label="主要ガイド"]) > :is(#specialty,#concern-gateway,#services,#director-message,#representative-nurse,#recruit) {
+  border: 0;
+  margin-block: 0;
+  border-radius: 0;
+  padding-block: clamp(45px, 5.8vw, 80px);
+}
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]),
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]) {
+  max-width: none;
+  padding-block: clamp(44px, 5vw, 72px);
+  margin-block: 0;
+  border-radius: 0;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) > .grid,
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]) > .grid {
+  max-width: 1060px;
+  margin-inline: auto;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > #specialty { background-color: #fffaee; }
+main:has(> section nav[aria-label="主要ガイド"]) > #concern-gateway { background-color: #fcf0ec; }
+main:has(> section nav[aria-label="主要ガイド"]) > #services { background-color: #edf7fa; }
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) { background-color: #fff8ea; }
+main:has(> section nav[aria-label="主要ガイド"]) > #director-message { background-color: #f6faf5; }
+main:has(> section nav[aria-label="主要ガイド"]) > #representative-nurse { background-color: #fcf2ee; }
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]) { background-color: #fffaf0; }
+main:has(> section nav[aria-label="主要ガイド"]) > #recruit { background-color: #f7f0fa; }
+main:has(> section nav[aria-label="主要ガイド"]) #specialty .grid > div:nth-child(n) article {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 20px 18px;
+  border-bottom: 1px solid #e3d7ba;
+}
+main:has(> section nav[aria-label="主要ガイド"]) #concern-gateway li:nth-child(n) > a {
+  border: 0;
+  border-radius: 22px 8px 24px 10px;
+  box-shadow: none;
+  min-height: 116px;
+  background: #ffffffb8;
+}
+main:has(> section nav[aria-label="主要ガイド"]) #concern-gateway li:nth-child(2n) > a { border-radius: 9px 25px 10px 22px; }
+main:has(> section nav[aria-label="主要ガイド"]) #services .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; }
+main:has(> section nav[aria-label="主要ガイド"]) #services .grid > div:nth-child(n) article {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 6px 18px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #cadae1;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 23px 4px;
+}
+main:has(> section nav[aria-label="主要ガイド"]) #services .grid article > div:first-child { grid-row: 1 / span 2; }
+main:has(> section nav[aria-label="主要ガイド"]) #services .grid article > :is(h3,p) { grid-column: 2; margin: 0; }
+main:has(> section nav[aria-label="主要ガイド"]) #services .grid article > p { line-height: 1.8; }
+main:has(> section nav[aria-label="主要ガイド"]) #director-message > div > div:last-child > div:last-child,
+main:has(> section nav[aria-label="主要ガイド"]) #representative-nurse article {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+main:has(> section nav[aria-label="主要ガイド"]) #director-message > div > div:last-child > div:last-child { padding: 0; }
+main:has(> section nav[aria-label="主要ガイド"]) #representative-nurse article > div > div:first-child { border-radius: 16% 38% 16% 12% / 14% 30% 14% 10%; }
+main:has(> section nav[aria-label="主要ガイド"]) #representative-nurse article p:last-of-type { border: 0; background: transparent; padding-inline: 0; }
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) a {
+  box-shadow: none;
+  border: 0;
+  border-radius: 44% 44% 18% 18% / 36% 36% 16% 16%;
+  min-height: 174px;
+  justify-content: center;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]) a { border: 0; box-shadow: none; border-radius: 28px 12px 24px 12px; }
+main:has(> section nav[aria-label="主要ガイド"]) > section[aria-label="新規ご利用のご相談"] {
+  max-width: none;
+  padding: 18px clamp(16px, 5vw, 60px);
+  background: #f8edd2;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > section[aria-label="新規ご利用のご相談"] > div {
+  max-width: 1040px;
+  margin-inline: auto;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+@media (min-width: 1024px) {
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition { grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-intro { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 767px) {
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition { gap: 18px; }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition > div:first-child { margin: 12px 5px 13px; }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition > div:first-child > img { box-shadow: 7px 7px 0 #dcecf2, -4px -4px 0 #fae8b3; }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) h1 { font-size: clamp(1.7rem, 7.4vw, 2.35rem); line-height: 1.45; }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-intro { padding-top: 18px; }
+  main:has(> section nav[aria-label="主要ガイド"]) #services .grid { grid-template-columns: 1fr; }
+  main:has(> section nav[aria-label="主要ガイド"]) #services .grid > div:nth-child(n) article { grid-template-columns: 54px minmax(0, 1fr); gap: 5px 13px; padding-block: 18px; }
+  main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) a { min-height: 148px; }
+}
+.dark main:has(> section nav[aria-label="主要ガイド"]) > :is(#specialty,#concern-gateway,#services,#director-message,#representative-nurse,#recruit),
+.dark main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]),
+.dark main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]),
+.dark main:has(> section nav[aria-label="主要ガイド"]) > section[aria-label="新規ご利用のご相談"] { background-color: var(--background); }
+.dark main:has(> section nav[aria-label="主要ガイド"]) #concern-gateway li:nth-child(n) > a { background: var(--card); }
+.dark main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition > div:first-child > img { box-shadow: none; }
