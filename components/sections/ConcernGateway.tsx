@@ -1,9 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Backpack, Blocks, Clock, HeartHandshake, Stethoscope, MessageCircle } from "lucide-react";
 
 import { RevealSection } from "@/components/motion/RevealSection";
 import { concernGatewayCards } from "@/lib/concern-gateway-cards";
+
+const concernIllustrations = [
+  { icon: Backpack, paper: "bg-[#ffe4a3] text-[#8a5f18]", rotation: "-rotate-6" },
+  { icon: Blocks, paper: "bg-[#f9d2d9] text-[#9d485c]", rotation: "rotate-3" },
+  { icon: Clock, paper: "bg-[#d7ecc8] text-[#547a43]", rotation: "-rotate-3" },
+  { icon: HeartHandshake, paper: "bg-[#fce0cb] text-[#a26142]", rotation: "rotate-6" },
+  { icon: Stethoscope, paper: "bg-[#d3eaf8] text-[#346a86]", rotation: "-rotate-3" },
+  { icon: MessageCircle, paper: "bg-[#e8daf6] text-[#70548f]", rotation: "rotate-3" },
+] as const;
 
 export function ConcernGateway() {
   return (
@@ -25,22 +34,31 @@ export function ConcernGateway() {
         </div>
 
         <ul className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          {concernGatewayCards.map((c) => (
+          {concernGatewayCards.map((c, index) => {
+            const illustration = concernIllustrations[index % concernIllustrations.length];
+            const Icon = illustration.icon;
+            return (
             <li key={c.href} className="min-w-0">
               <Link
                 href={c.href}
                 className="group flex h-full min-h-[100px] flex-col justify-between rounded-3xl border border-border/80 bg-card p-4 transition-colors hover:border-[var(--ritanowa-gold)]/50 sm:min-h-[120px] sm:p-5"
               >
-                <span className="text-base font-semibold leading-snug text-foreground sm:text-lg">
-                  {c.title}
-                </span>
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                  <span aria-hidden="true" className={`flex size-16 shrink-0 items-center justify-center rounded-[44%_56%_47%_53%] border-2 border-white/90 shadow-sm sm:size-[70px] ${illustration.paper} ${illustration.rotation}`}>
+                    <Icon className="size-9" strokeWidth={1.8} />
+                  </span>
+                  <span className="min-w-0 flex-1 text-base font-bold leading-snug text-foreground sm:text-lg">
+                    {c.title}
+                  </span>
+                </div>
                 <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-[var(--ritanowa-gold-text)] sm:mt-4 sm:text-base">
                   コラムへ
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </span>
               </Link>
             </li>
-          ))}
+            );
+          })}
         </ul>
 
         <div className="mt-8 flex w-full min-w-0 flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
