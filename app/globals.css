@@ -2190,3 +2190,64 @@ main > div:has(> header > div > h1.font-serif) > header {
 .dark main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]),
 .dark main:has(> nav[aria-label="採用ページ内メニュー"]) > header,
 .dark main > div:has(> header > div > h1.font-serif) > header { background: var(--background); }
+
+/* Ritanowa photo composition: soft paper-cut forms, not a framed photo grid.
+   Keep the selected original photos and all original handwritten artwork. */
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child {
+  margin: 24px 14px 30px 8px;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child > img {
+  border: 0;
+  border-radius: 15% 5% 18% 5% / 23% 9% 25% 9%;
+  box-shadow: 12px 12px 0 #dfedf1, -7px -8px 0 #fae7ad;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child::before,
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child::after {
+  z-index: 3;
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) h1 {
+  letter-spacing: .065em;
+  line-height: 1.52;
+  font-size: clamp(1.85rem, 3.15vw, 2.85rem);
+}
+main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:nth-child(2) > p {
+  line-height: 1.85;
+  letter-spacing: .025em;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > section h2,
+main header h1 {
+  letter-spacing: .055em;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+main:has(> section nav[aria-label="主要ガイド"]) > #specialty { background-color: #fffaf0; }
+main:has(> section nav[aria-label="主要ガイド"]) > #concern-gateway { background-color: #f6f2e9; }
+main:has(> section nav[aria-label="主要ガイド"]) > #services { background-color: #f4f9fa; }
+main:has(> section nav[aria-label="主要ガイド"]) > #director-message { background-color: #f8f9f4; }
+/* Different shapes for each portrait, with enough uninterrupted room for faces. */
+#director-message div:has(> img[alt="代表・医師 狩野 遊太"]) {
+  border: 0;
+  border-radius: 46% 46% 10% 12% / 35% 35% 8% 10%;
+  box-shadow: 10px 10px 0 #e3ecde;
+}
+#representative-nurse div:has(> img[alt="管理者・保健師・看護師 上原 実紅"]) {
+  border-radius: 15% 43% 15% 15% / 12% 32% 12% 12%;
+  box-shadow: -8px 8px 0 #f2dcd4;
+}
+@media (max-width: 767px) {
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child {
+    margin: 18px 7px 21px 5px;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child > img {
+    box-shadow: 7px 8px 0 #dfedf1, -4px -5px 0 #fae7ad;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) h1 {
+    font-size: clamp(1.6rem, 6.9vw, 2.05rem);
+    letter-spacing: .04em;
+    line-height: 1.48;
+  }
+}
+.dark main:has(> section nav[aria-label="主要ガイド"]) > :is(#specialty, #concern-gateway, #services, #director-message) { background-color: var(--background); }
+.dark main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .grid > div:first-child > img,
+.dark #director-message div:has(> img[alt="代表・医師 狩野 遊太"]),
+.dark #representative-nurse div:has(> img[alt="管理者・保健師・看護師 上原 実紅"]) { box-shadow: none; }
