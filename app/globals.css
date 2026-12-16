@@ -395,3 +395,222 @@ main > header {
   background-color: var(--background);
   background-image: none;
 }
+
+
+/* Illustrated scrapbook refinement: crisp paper cutouts, handwritten artwork,
+   colored navigation cards and a consistent reading rhythm. */
+main > section.relative.isolate.overflow-hidden {
+  background-color: #fff7dc;
+  background-image:
+    url("/ritanowa-smile-flower.svg"),
+    radial-gradient(ellipse at 3% 0%, #f9d66d 0 99%, transparent 100%),
+    radial-gradient(ellipse at 100% 0%, #a9dcf4 0 99%, transparent 100%),
+    radial-gradient(ellipse at 100% 100%, #f9b7a7 0 99%, transparent 100%);
+  background-size: 96px 96px, 240px 160px, 205px 150px, 280px 160px;
+  background-position: 10% 36px, left top, right top, right bottom;
+  background-repeat: no-repeat;
+}
+main > section.relative.isolate.overflow-hidden > div:first-child {
+  z-index: 1;
+}
+main > section.relative.isolate.overflow-hidden .grid > div:first-child {
+  border-radius: 24px 42px 28px 40px;
+  box-shadow: 6px 7px 0 #f5b6a8, -4px -4px 0 #b8dfac;
+}
+main > section.relative.isolate.overflow-hidden::before {
+  content: "";
+  position: absolute;
+  left: 21%;
+  top: 58px;
+  width: 80px;
+  height: 48px;
+  background: repeating-linear-gradient(30deg, #ffffff55 0 2px, transparent 2px 5px), #b8dfac;
+  border-radius: 42% 58% 38% 62%;
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+main > section.relative.isolate.overflow-hidden::after {
+  content: "";
+  position: absolute;
+  top: 108px;
+  left: 5%;
+  width: 55px;
+  height: 45px;
+  background-image: radial-gradient(circle, #d1a243 2px, transparent 3px);
+  background-size: 13px 13px;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+/* Solid, cut-paper colored corners instead of broad color fades. */
+main > #specialty, main > #concern-gateway, main > #services,
+main > #director-message, main > #representative-nurse, main > #recruit {
+  background-repeat: no-repeat;
+  background-size: 155px 190px, 175px 150px;
+  background-position: left top, right bottom;
+}
+main > #specialty {
+  background-image: radial-gradient(ellipse at left top, #c8e8bb 0 97%, transparent 99%),
+    radial-gradient(ellipse at right bottom, #f9d66d 0 97%, transparent 99%);
+}
+main > #concern-gateway {
+  background-image: radial-gradient(ellipse at left top, #a9dcf4 0 97%, transparent 99%),
+    radial-gradient(ellipse at right bottom, #d9c7f3 0 97%, transparent 99%);
+}
+main > #services {
+  background-image: radial-gradient(ellipse at left top, #f9d66d 0 97%, transparent 99%),
+    radial-gradient(ellipse at right bottom, #f9b7a7 0 97%, transparent 99%);
+}
+main > #director-message {
+  background-image: radial-gradient(ellipse at left top, #b8dfac 0 97%, transparent 99%),
+    radial-gradient(ellipse at right bottom, #a9dcf4 0 97%, transparent 99%);
+}
+main > #representative-nurse {
+  background-image: radial-gradient(ellipse at left top, #f9b7a7 0 97%, transparent 99%),
+    radial-gradient(ellipse at right bottom, #f9d66d 0 97%, transparent 99%);
+}
+main > #recruit {
+  background-image: radial-gradient(ellipse at left top, #d9c7f3 0 97%, transparent 99%),
+    radial-gradient(ellipse at right bottom, #f9d66d 0 97%, transparent 99%);
+}
+main > header {
+  background-color: #fff4dc;
+  background-image: url("/ritanowa-smile-flower.svg"),
+    radial-gradient(ellipse at left top, #f9d66d 0 97%, transparent 99%),
+    radial-gradient(ellipse at right bottom, #a9dcf4 0 97%, transparent 99%);
+  background-size: 86px 86px, 130px 112px, 155px 105px;
+  background-position: right 5% top 15px, left top, right bottom;
+  background-repeat: no-repeat;
+}
+
+/* Recognizable section headings and larger, clearly separated options. */
+#specialty h2::after, #concern-gateway h2::after, #services h2::after,
+#director-message h2::after, #representative-nurse h2::after, #recruit h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 7px;
+  margin: 12px auto 0;
+  border-radius: 45% 35% 55% 35%;
+  background: repeating-linear-gradient(-8deg, #ffffff55 0 1px, transparent 1px 4px), #f2c756;
+  transform: rotate(-2deg);
+}
+main > header h1::after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 6px;
+  margin-top: 12px;
+  background-color: #e8b943;
+  border-radius: 45% 35% 55% 35%;
+  transform: rotate(-2deg);
+}
+main nav[aria-label="主要ガイド"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+main nav[aria-label="主要ガイド"] a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 14px;
+  text-align: center;
+  border-radius: 20px 26px 18px 24px;
+  background-color: #fffefa;
+  border: 1px solid #ded5b8;
+  color: #215b71;
+  box-shadow: 2px 3px 0 #d4c5a340;
+}
+main nav[aria-label="主要ガイド"] a:nth-child(2) { background-color: #ffede6; }
+main nav[aria-label="主要ガイド"] a:nth-child(3) { background-color: #ebf7e3; }
+main nav[aria-label="主要ガイド"] a:nth-child(4) { background-color: #e5f4fc; }
+#concern-gateway li > a {
+  min-height: 114px;
+  background: #fffefa;
+  padding: 20px;
+}
+#concern-gateway li:nth-child(3n+1) > a { background-color: #fffdfa; border-left-color: #e7b641; }
+#concern-gateway li:nth-child(3n+2) > a { background-color: #fff7f4; border-left-color: #e89b9b; }
+#concern-gateway li:nth-child(3n) > a { background-color: #f6fbef; border-left-color: #91c584; }
+#concern-gateway li > a > span:first-child {
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+#concern-gateway li > a > span:last-child {
+  align-self: flex-end;
+  color: #235f75;
+  font-size: .875rem;
+}
+#services article {
+  border: 1px solid #d9c6a2;
+  padding: 22px 24px;
+  background-color: #fffefa;
+}
+#services article h3, #specialty article h3 {
+  font-weight: 700;
+  line-height: 1.5;
+}
+#services article p, #specialty article p {
+  line-height: 1.85;
+  color: #51463e;
+}
+#services .grid > div:nth-child(3n+1) article > div:first-child {
+  background-color: #ffeab3;
+  color: #765719;
+}
+#services .grid > div:nth-child(3n+2) article > div:first-child {
+  background-color: #d8edf8;
+  color: #215e79;
+}
+#services .grid > div:nth-child(3n) article > div:first-child {
+  background-color: #f8d9d7;
+  color: #963e50;
+}
+#specialty article {
+  border-top: 5px solid #e6bb53;
+  background-color: #fffefa;
+}
+#specialty .grid > div:nth-child(2) article {
+  border-top-color: #7bb2d0;
+}
+@media (min-width: 1024px) {
+  main nav[aria-label="主要ガイド"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  main > section.relative.isolate.overflow-hidden {
+    background-image: radial-gradient(ellipse at left top, #f9d66d 0 97%, transparent 99%),
+      radial-gradient(ellipse at right bottom, #a9dcf4 0 97%, transparent 99%);
+    background-size: 90px 100px, 105px 80px;
+    background-position: left top, right bottom;
+  }
+  main > section.relative.isolate.overflow-hidden::before,
+  main > section.relative.isolate.overflow-hidden::after {
+    display: none;
+  }
+  main > section.relative.isolate.overflow-hidden .grid > div:first-child {
+    box-shadow: 3px 4px 0 #f5b6a8, -2px -2px 0 #b8dfac;
+  }
+  main > #specialty, main > #concern-gateway, main > #services,
+  main > #director-message, main > #representative-nurse, main > #recruit {
+    background-size: 55px 65px, 60px 55px;
+  }
+  main > header {
+    background-image: radial-gradient(ellipse at left top, #f9d66d 0 97%, transparent 99%);
+    background-size: 50px 60px;
+    background-position: left top;
+  }
+  #concern-gateway li > a { min-height: 92px; padding: 16px; }
+  #services article { padding: 18px; }
+  main nav[aria-label="主要ガイド"] a { padding: 9px 8px; }
+}
+.dark main nav[aria-label="主要ガイド"] a, .dark #services article,
+.dark #concern-gateway li > a, .dark #specialty article {
+  background: var(--card);
+  color: var(--foreground);
+}
+.dark #services article p, .dark #specialty article p { color: var(--foreground); }
