@@ -43,14 +43,13 @@ export default function Home() {
       <SoftWave />
 
       {latestColumns.length > 0 && (
-        <section id="latest-columns" className="bg-[#f9eae5] py-12 dark:bg-background md:py-20">
+        <section id="latest-columns" className="bg-[#faf6ed] py-12 dark:bg-background md:py-20">
           <div className="mx-auto max-w-6xl px-4 md:px-8">
-            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2 className="font-bold text-2xl md:text-4xl">りたのわのコラム</h2>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">お子さまとの暮らしや、こころのケアのヒントをお届けします。</p>
-              </div>
-              <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#b59a89] bg-card px-5 py-2 font-semibold hover:bg-secondary">コラム一覧を見る<ArrowRight aria-hidden className="size-4" /></Link>
+            <div className="relative mx-auto mb-9 max-w-5xl text-center">
+              <div aria-hidden="true" className="pointer-events-none absolute -left-2 top-0 hidden h-24 w-40 bg-contain bg-left bg-no-repeat mix-blend-multiply lg:block dark:hidden" style={{ backgroundImage: "url(/columns/column-flower.webp)" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -right-2 -top-4 hidden h-28 w-28 bg-contain bg-right bg-no-repeat mix-blend-multiply lg:block dark:hidden" style={{ backgroundImage: "url(/columns/column-sun.webp)" }} />
+              <h2 className="inline-block border-b-4 border-[#eac66e] pb-2 font-bold text-3xl md:text-4xl">りたのわのコラム</h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">お子さまとの暮らしや、こころのケアのヒントをお届けします。</p>
             </div>
             <ul aria-label="新着コラム" className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3 lg:gap-6">
               {latestColumns.map((item) => (
@@ -59,6 +58,9 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <div className="mt-6 text-center">
+              <Link href="/blog" className="inline-flex min-h-12 items-center gap-3 rounded-full border border-[#a48970] bg-card px-7 py-3 font-bold hover:bg-secondary">コラム一覧を見る<ArrowRight aria-hidden className="size-4" /></Link>
+            </div>
           </div>
         </section>
       )}

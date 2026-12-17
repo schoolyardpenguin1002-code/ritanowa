@@ -43,7 +43,7 @@ export default async function BlogPage({ searchParams }: Props) {
         title="ブログ・コラム"
         description="小児精神科訪問看護や、お子さま・ご家族向けの読み物を掲載しています。"
       />
-      <section className="bg-[#fcf3ed] py-10 dark:bg-background md:py-14"><div className="mx-auto max-w-6xl px-4 md:px-8">
+      <section className="bg-[#faf6ed] py-10 dark:bg-background md:py-14"><div className="mx-auto max-w-6xl px-4 md:px-8">
         <form action="/blog" method="get" className="mb-6 flex flex-wrap items-center gap-2 rounded-3xl border border-border/60 bg-card p-3">
           <Search aria-hidden className="ml-2 size-5 shrink-0 text-[#58755d]" />
           <input name="q" aria-label="コラムを検索" defaultValue={query} placeholder="気になるキーワードから探す" className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base outline-offset-2" />
