@@ -733,9 +733,9 @@ main > div.pointer-events-none.mx-auto > svg path { stroke-width: 4; stroke-line
   box-shadow: inset 0 0 0 3px #ffffff7a;
 }
 #services .grid article > div:first-child svg { width: 33px; height: 33px; }
-#services .grid > div:nth-child(4) article > div:first-child { background: #e3f2d7; color: #4c7543; }
-#services .grid > div:nth-child(5) article > div:first-child { background: #fbe3d5; color: #a35b42; }
-#services .grid > div:nth-child(6) article > div:first-child { background: #efe3fa; color: #725591; }
+#services .grid > div:nth-child(4) article > div:first-child { background-color: #e3f2d7; color: #4c7543; }
+#services .grid > div:nth-child(5) article > div:first-child { background-color: #fbe3d5; color: #a35b42; }
+#services .grid > div:nth-child(6) article > div:first-child { background-color: #efe3fa; color: #725591; }
 
 /* Additional storybook accents using Ritanowa's existing handmade art. */
 main > section:has(a[href="/age-support#preschool"]),
@@ -2407,3 +2407,16 @@ main:has(> section nav[aria-label="主要ガイド"]) > section[aria-label="新�
 .dark main:has(> section nav[aria-label="主要ガイド"]) > section[aria-label="新規ご利用のご相談"] { background-color: var(--background); }
 .dark main:has(> section nav[aria-label="主要ガイド"]) #concern-gateway li:nth-child(n) > a { background: var(--card); }
 .dark main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-composition > div:first-child > img { box-shadow: none; }
+
+/* Keep all six original hand-drawn service pictograms visible, independent of
+   the card background or the grid/list layout. */
+#services .grid > div:nth-child(n) article > div:first-child {
+  background-image: var(--doodle-art, var(--hand-heart));
+  background-position: center;
+  background-size: 88% 88%;
+  background-repeat: no-repeat;
+  background-color: transparent;
+}
+#services .grid article > div:first-child:has(> .lucide-heart) {
+  --doodle-art: var(--hand-heart);
+}
