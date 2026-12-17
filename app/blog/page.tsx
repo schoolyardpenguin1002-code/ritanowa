@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search, ArrowRight, School, HeartHandshake, CalendarDays, Gamepad2, Users, BookOpen, Puzzle, House, Moon, Heart, MessageCircle, Pill } from "lucide-react";
+import { Search } from "lucide-react";
+import { ColumnCard } from "@/components/ColumnCard";
 
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SubpageHeader } from "@/components/SubpageHeader";
@@ -15,37 +16,6 @@ export const metadata: Metadata = { alternates: { canonical: "/blog" },
 type Props = {
   searchParams: Promise<{ category?: string; sort?: string; q?: string }>;
 };
-
-/** カテゴリごとに固定した淡い背景色 */
-const CATEGORY_TINTS: Record<string, string> = {
-  "発達特性": "#e5edf2",
-  "ご家族向け": "#f3e4e1",
-  "不登校・学校生活": "#e5eddf",
-  "家庭での関わり方": "#f4e6d8",
-  "訪問看護・連携": "#eee9f3",
-  "制度・相談先": "#EFE5D8",
-};
-
-function coverIcon(title: string, category: string) {
-  if (/ゲーム|タブレット/.test(title)) return Gamepad2;
-  if (/予定|切り替え/.test(title)) return CalendarDays;
-  if (/睡眠|昼夜|眠/.test(title)) return Moon;
-  if (/服薬|薬/.test(title)) return Pill;
-  if (/連携|支援者/.test(title)) return Users;
-  if (/自立支援|制度|医療費/.test(title)) return BookOpen;
-  if (/不登校|登校|学校/.test(title)) return School;
-  if (/お母さん|保護者|親|家族/.test(title)) return HeartHandshake;
-  if (/発達|感覚|こだわり/.test(title)) return Puzzle;
-  if (/気持ち|不安/.test(title)) return Heart;
-  if (/相談|会話/.test(title)) return MessageCircle;
-  if (/訪問看護/.test(title)) return House;
-  if (/不登校|学校/.test(category)) return School;
-  if (/発達/.test(category)) return Puzzle;
-  if (/家族/.test(category)) return HeartHandshake;
-  if (/制度/.test(category)) return BookOpen;
-  if (/連携/.test(category)) return Users;
-  return BookOpen;
-}
 
 export default async function BlogPage({ searchParams }: Props) {
   const { category, sort, q } = await searchParams;
@@ -73,7 +43,7 @@ export default async function BlogPage({ searchParams }: Props) {
         title="ブログ・コラム"
         description="小児精神科訪問看護や、お子さま・ご家族向けの読み物を掲載しています。"
       />
-      <section className="mx-auto max-w-5xl px-4 py-10 md:px-8 md:py-14">
+      <section className="bg-[#fcf3ed] py-10 dark:bg-background md:py-14"><div className="mx-auto max-w-6xl px-4 md:px-8">
         <form action="/blog" method="get" className="mb-6 flex flex-wrap items-center gap-2 rounded-3xl border border-border/60 bg-card p-3">
           <Search aria-hidden className="ml-2 size-5 shrink-0 text-[#58755d]" />
           <input name="q" aria-label="コラムを検索" defaultValue={query} placeholder="気になるキーワードから探す" className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base outline-offset-2" />
@@ -134,40 +104,13 @@ export default async function BlogPage({ searchParams }: Props) {
           </span>
         </div>
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((item) => {
-            const tint = CATEGORY_TINTS[item.frontmatter.category] ?? "#F0ECE7";
-            const CoverIcon = coverIcon(item.frontmatter.title, item.frontmatter.category);
-            return (
-              <li key={item.slug} className="h-full">
-                <Link
-                  href={`/blog/${item.slug}`}
-                  className="flex h-full flex-col overflow-hidden rounded-3xl border border-border/80 bg-card transition-colors hover:border-[#91a69b]"
-                >
-                  <div
-                    className="flex min-h-44 flex-col items-center justify-center gap-3 p-5 text-center"
-                    style={{ background: tint, color: "#393632" }}
-                  >
-                    <CoverIcon aria-hidden className="size-10 shrink-0 text-[#697b68]" strokeWidth={1.5} />
-                    <h2 className="text-lg font-bold leading-snug">
-                      {item.frontmatter.title}
-                    </h2>
-                  </div>
-                  <div className="flex flex-1 flex-col gap-2 p-5">
-                    <span className="text-sm font-semibold text-[var(--ritanowa-gold)]">
-                      {item.frontmatter.category}
-                    </span>
-                    <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                      {item.frontmatter.excerpt}
-                    </p>
-                    <span className="mt-auto pt-2 text-sm font-medium text-[var(--ritanowa-terracotta)]">
-                      <span className="inline-flex items-center gap-2">記事を読む<ArrowRight aria-hidden className="size-4" /></span>
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
+        <h2 className="sr-only">コラム一覧</h2>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {posts.map((item) => (
+            <li key={item.slug} className="h-full min-w-0">
+              <ColumnCard slug={item.slug} frontmatter={item.frontmatter} />
+            </li>
+          ))}
         </ul>
 
         {posts.length === 0 ? (
@@ -175,6 +118,7 @@ export default async function BlogPage({ searchParams }: Props) {
             該当する記事がありません。
           </p>
         ) : null}
+        </div>
       </section>
     </SiteLayout>
   );
