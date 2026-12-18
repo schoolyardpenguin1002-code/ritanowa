@@ -22,10 +22,10 @@ export const contactNavLink = {
   label: "お問い合わせ",
 } as const;
 
-/** ヘッダー「採用サイト」用 */
+/** ヘッダー「働きたい方へ」用 */
 export const recruitNavLink = {
   href: "/recruit",
-  label: "採用サイト",
+  label: "働きたい方へ",
 } as const;
 
 /** ヘッダー・フッター共通の階層ナビ */
