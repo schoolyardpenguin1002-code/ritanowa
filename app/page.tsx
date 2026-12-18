@@ -46,8 +46,8 @@ export default function Home() {
         <section id="latest-columns" className="bg-[#faf6ed] py-12 dark:bg-background md:py-20">
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <div className="relative mx-auto mb-9 max-w-5xl text-center">
-              <div aria-hidden="true" className="pointer-events-none absolute -left-2 top-0 hidden h-24 w-40 bg-contain bg-left bg-no-repeat mix-blend-multiply lg:block dark:hidden" style={{ backgroundImage: "url(/columns/column-flower.webp)" }} />
-              <div aria-hidden="true" className="pointer-events-none absolute -right-2 -top-4 hidden h-28 w-28 bg-contain bg-right bg-no-repeat mix-blend-multiply lg:block dark:hidden" style={{ backgroundImage: "url(/columns/column-sun.webp)" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -left-2 top-0 hidden h-24 w-40 bg-contain bg-left bg-no-repeat mix-blend-multiply lg:block dark:hidden" style={{ backgroundImage: "url(/columns/column-flower.webp)", filter: "brightness(1.10)" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute -right-2 -top-4 hidden h-28 w-28 bg-contain bg-right bg-no-repeat mix-blend-multiply lg:block dark:hidden" style={{ backgroundImage: "url(/columns/column-sun.webp)", filter: "brightness(1.10)" }} />
               <h2 className="inline-block border-b-4 border-[#eac66e] pb-2 font-bold text-3xl md:text-4xl">りたのわのコラム</h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">お子さまとの暮らしや、こころのケアのヒントをお届けします。</p>
             </div>
