@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { ColumnCard } from "@/components/ColumnCard";
+import { alternateColumnCovers } from "@/lib/column-order";
 
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SubpageHeader } from "@/components/SubpageHeader";
@@ -25,14 +26,14 @@ export default async function BlogPage({ searchParams }: Props) {
   const matching = all.filter((p) => !query || query.toLocaleLowerCase().split(/\s+/).every((word) => `${p.frontmatter.title} ${p.frontmatter.excerpt} ${p.frontmatter.category} ${p.content}`.toLocaleLowerCase().includes(word)));
   const filtered = category ? matching.filter((p) => p.frontmatter.category === category) : matching;
   const posts =
-    sort === "asc" ? [...filtered].reverse() : filtered;
+    sort === "asc" ? [...filtered].reverse() : sort === "desc" ? filtered : alternateColumnCovers(filtered);
   const countOf = (c?: string) =>
     c ? matching.filter((p) => p.frontmatter.category === c).length : matching.length;
   const buildHref = (c?: string, s?: string) => {
     const params = new URLSearchParams();
     if (c) params.set("category", c);
     if (query) params.set("q", query);
-    if (s === "asc") params.set("sort", "asc");
+    if (s === "asc" || s === "desc") params.set("sort", s);
     const q = params.toString();
     return q ? `/blog?${q}` : "/blog";
   };
@@ -48,7 +49,7 @@ export default async function BlogPage({ searchParams }: Props) {
           <Search aria-hidden className="ml-2 size-5 shrink-0 text-[#58755d]" />
           <input name="q" aria-label="コラムを検索" defaultValue={query} placeholder="気になるキーワードから探す" className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base outline-offset-2" />
           {category && <input type="hidden" name="category" value={category} />}
-          {sort === "asc" && <input type="hidden" name="sort" value="asc" />}
+          {(sort === "asc" || sort === "desc") && <input type="hidden" name="sort" value={sort} />}
           <button type="submit" className="rounded-full bg-[#e3eadb] px-5 py-3 font-semibold text-[#52694f]">検索</button>
           {query && <Link href="/blog" className="px-2 text-sm underline">検索を解除</Link>}
         </form>
@@ -78,13 +79,19 @@ export default async function BlogPage({ searchParams }: Props) {
           ))}
         </div>
 
-        <div className="mb-8 flex items-center justify-between text-base text-muted-foreground">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-2 text-base text-muted-foreground">
           <span>{posts.length}件</span>
-          <span className="flex gap-3">
+          <span className="flex flex-wrap gap-3">
             <Link
               href={buildHref(category)}
+              className={sort !== "asc" && sort !== "desc" ? "font-semibold text-foreground underline underline-offset-4" : "hover:underline"}
+            >
+              ミックス
+            </Link>
+            <Link
+              href={buildHref(category, "desc")}
               className={
-                sort !== "asc"
+                sort === "desc"
                   ? "font-semibold text-foreground underline underline-offset-4"
                   : "hover:underline"
               }

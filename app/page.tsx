@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HeartHandshake, Flower2, ArrowRight, Blocks, Backpack, BookOpen, Sprout } from "lucide-react";
 import { getAllBlogPosts } from "@/lib/content";
 import { ColumnCard } from "@/components/ColumnCard";
+import { alternateColumnCovers } from "@/lib/column-order";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { ConcernGateway } from "@/components/sections/ConcernGateway";
 import { DirectorMessage } from "@/components/sections/DirectorMessage";
@@ -20,7 +21,7 @@ function SoftWave() {
 }
 
 export default function Home() {
-  const latestColumns = getAllBlogPosts().slice(0, 3);
+  const latestColumns = alternateColumnCovers(getAllBlogPosts().slice(0, 6)).slice(0, 3);
   return (
     <SiteLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c") }} />
