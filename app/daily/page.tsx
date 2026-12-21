@@ -20,6 +20,8 @@ const toys = [
   { title: "図形パズル", image: "/daily/shapes-puzzle.webp", body: "色や形を組み合わせて、自由に考えたり試したりする時間を楽しみます。" },
   { title: "トランプ", image: "/daily/playing-cards.webp", body: "神経衰弱やババ抜きなど、年齢や好みに合わせて遊び方を選びます。" },
   { title: "オセロ（リバーシ）", image: "/daily/reversi.webp", body: "どこに置こうか一緒に考えながら、順番や相手とのやり取りを楽しみます。" },
+  { title: "バランスウッド", image: "/daily/balance-wood.webp", body: "木の人形を積み重ねて、バランスを考えながら遊びます。崩れても、もう一度試すことを一緒に楽しみます。" },
+  { title: "ぐらぐらブロック", image: "/daily/wobbly-blocks.webp", body: "倒れないようにブロックを積むゲーム。どこに置くか考えたり、順番を守って一緒に遊んだりします。" },
 ];
 
 export default function DailyPage() {
