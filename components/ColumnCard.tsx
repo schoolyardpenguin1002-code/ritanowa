@@ -14,6 +14,10 @@ const categoryColors: Record<string, string> = {
 
 // Dedicated editorial image per article. Never reuse the website's decorative drawings.
 const articlePhotos: Record<string, string> = {
+  "exhausted-by-child-mood": "/columns/exhausted-by-child-mood.webp",
+  "play-as-nursing-support": "/columns/play-as-nursing-support.webp",
+  "consult-before-diagnosis": "/columns/consult-before-diagnosis.webp",
+  "what-happens-during-child-nursing-visit": "/columns/what-happens-during-child-nursing-visit.webp",
   "family-support-coordination-burden": "/columns/family-support-coordination-burden.webp",
   "group-activities-developmental-traits": "/columns/group-activities-developmental-traits.webp",
   "parent-anxiety-child-future": "/columns/parent-anxiety-illustration.webp",
@@ -75,6 +79,10 @@ const articlePhotos: Record<string, string> = {
 
 // Short headline composed into each cover; the original full article title remains below.
 const coverCopy: Record<string, { lead: string; focus: string; tail: string; accent: string; paper: string; position?: string }> = {
+  "exhausted-by-child-mood": { lead: "子どもの機嫌に", focus: "振り回されて疲れたら", tail: "親の気持ちも大切に", accent: "#a65759", paper: "#faeae3", position: "70% center" },
+  "play-as-nursing-support": { lead: "ゲームや遊びも", focus: "看護の支援？", tail: "遊びの中で見えること", accent: "#467763", paper: "#f1f4df", position: "70% center" },
+  "consult-before-diagnosis": { lead: "診断がなくても", focus: "相談できる？", tail: "ご相談から利用まで", accent: "#795f91", paper: "#f4edf5", position: "70% center" },
+  "what-happens-during-child-nursing-visit": { lead: "おうちに来る看護師", focus: "実際に何をするの？", tail: "訪問の時間をご紹介", accent: "#99703a", paper: "#fff1db", position: "70% center" },
   "family-support-coordination-burden": { lead: "支援先が増えて", focus: "親が疲れたとき", tail: "負担を軽くするヒント", accent: "#ad533f", paper: "#fff3df", position: "65% center" },
   "group-activities-developmental-traits": { lead: "発達特性のある子", focus: "集団行動が苦手", tail: "その理由と関わり方", accent: "#47745c", paper: "#edf4e4", position: "70% center" },
   "parent-anxiety-child-future": { lead: "子どもの将来が", focus: "不安なとき", tail: "今できることから", accent: "#b15b6b", paper: "#fce8e5", position: "78% center" },
