@@ -34,15 +34,15 @@ export function ConcernGateway() {
             <li key={c.href} className="min-w-0">
               <Link
                 href={c.href}
-                className="group flex h-full min-h-[174px] flex-col items-center justify-center gap-2 rounded-[26px] p-3 text-center text-[#49372d] shadow-[0_3px_12px_#6346240b] transition-transform hover:-translate-y-1 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 sm:min-h-[126px] sm:flex-row sm:gap-4 sm:p-5 sm:text-left"
+                className="group flex h-full min-h-[174px] flex-col items-center justify-center gap-2 rounded-[26px] p-3 text-center text-[#49372d] shadow-[0_3px_12px_#6346240b] transition-transform hover:-translate-y-1 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 sm:min-h-[126px] md:flex-row md:gap-4 md:p-5 md:text-left"
                 style={{ backgroundColor: c.paper }}
               >
                 <Image src={c.image} alt="" width={256} height={256} unoptimized className="size-[76px] shrink-0 select-none object-contain mix-blend-multiply sm:size-24" style={{ maskImage: "linear-gradient(to right, transparent, black 7%, black 93%, transparent), linear-gradient(to bottom, transparent, black 7%, black 93%, transparent)", maskComposite: "intersect" }} />
-                <div className="flex min-w-0 flex-1 flex-col items-center gap-2 sm:items-start">
-                  <span className="text-[.95rem] font-bold leading-snug sm:text-lg">{c.title}</span>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold sm:text-sm" style={{ color: c.accent }}>
+                <div className="flex min-w-0 flex-1 flex-col items-center gap-2 md:items-start">
+                  <div className="w-full text-[.95rem] font-bold leading-snug sm:text-lg">{c.title}</div>
+                  <div className="inline-flex items-center gap-1 text-xs font-bold sm:text-sm" style={{ color: c.accent }}>
                     コラムを読む <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                  </span>
+                  </div>
                 </div>
               </Link>
             </li>
