@@ -28,6 +28,20 @@ const toys = [
 export default function DailyPage() {
  return <SiteLayout><SubpageHeader title="りたのわの日常" description="一人ひとりのペースを大切に。小さな日々の積み重ねをご紹介します。" />
 
+ <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-14">
+   <h2 className="mb-7 text-center text-2xl font-bold md:text-3xl"><span className="inline-block border-b-4 border-[#eac66e] pb-2">一緒に楽しむ、訪問のひとこま</span></h2>
+   <article className="mx-auto grid max-w-3xl items-center gap-5 rounded-[28px] bg-[#f8ede3] p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-7 sm:p-6 dark:bg-card">
+     <div className="relative aspect-square overflow-hidden rounded-[20px] bg-[#fffdf9]">
+       <Image src="/daily/omurice.webp" alt="ケチャップで笑顔を描いた、手作りのオムライス" fill unoptimized sizes="(max-width: 640px) 90vw, 340px" className="object-cover" />
+     </div>
+     <div className="flex flex-col gap-3 px-2 pb-3 sm:pb-0">
+       <p className="text-sm font-bold text-[#9f644d]">クッキング</p>
+       <h3 className="text-xl font-bold leading-snug md:text-2xl">一緒に作ったオムライス</h3>
+       <p className="leading-relaxed text-muted-foreground">ケチャップでにっこり笑顔を描いたオムライス。作る楽しさや、小さな「できた！」を大切にしながら、一緒に過ごす時間を楽しんでいます。</p>
+     </div>
+   </article>
+ </section>
+
  <section className="bg-[#faf5e9] py-10 dark:bg-background md:py-16">
    <div className="mx-auto max-w-5xl px-4 sm:px-6">
      <h2 className="mb-3 text-center text-2xl font-bold md:text-3xl"><span className="inline-block border-b-4 border-[#eac66e] pb-2">訪問で使っているおもちゃ</span></h2>
