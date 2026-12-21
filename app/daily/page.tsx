@@ -22,6 +22,7 @@ const toys = [
   { title: "オセロ（リバーシ）", image: "/daily/reversi.webp", body: "どこに置こうか一緒に考えながら、順番や相手とのやり取りを楽しみます。" },
   { title: "バランスウッド", image: "/daily/balance-wood.webp", body: "木の人形を積み重ねて、バランスを考えながら遊びます。崩れても、もう一度試すことを一緒に楽しみます。" },
   { title: "ぐらぐらブロック", image: "/daily/wobbly-blocks.webp", body: "倒れないようにブロックを積むゲーム。どこに置くか考えたり、順番を守って一緒に遊んだりします。" },
+  { title: "ナインタイル ポケモンドコダ！", image: "/daily/nine-tiles-pokemon.webp", body: "お題に合わせてポケモンのタイルを並べるゲーム。絵をよく見たり、向きや位置を考えたりしながら楽しく取り組みます。" },
 ];
 
 export default function DailyPage() {
