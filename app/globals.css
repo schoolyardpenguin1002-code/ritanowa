@@ -2420,3 +2420,86 @@ main:has(> section nav[aria-label="主要ガイド"]) > section[aria-label="新�
 #services .grid article > div:first-child:has(> .lucide-heart) {
   --doodle-art: var(--hand-heart);
 }
+
+
+/* Mobile readability: preserve desktop artwork and colors. */
+@media (max-width: 767px) {
+  html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body > header > div:first-child { padding: 8px 12px; gap: 8px; }
+  body > header > div:first-child > a > span {
+    font-size: clamp(.75rem, 3.45vw, .91rem);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  body > header > div:first-child > button[aria-label*="メニュー"] {
+    display: flex; flex-direction: column; gap: 2px;
+    width: 52px; height: 50px; padding: 3px; border-radius: 12px;
+  }
+  body > header > div:first-child > button[aria-label*="メニュー"]::after {
+    content: "メニュー"; font-size: 10px; line-height: 1; font-weight: 700;
+  }
+  body > header > div:first-child > button[aria-expanded="true"]::after { content: "閉じる"; }
+  body > header nav[aria-label="メインナビゲーション"] li > a {
+    min-height: 44px; display: flex; align-items: center;
+    line-height: 1.55; overflow-wrap: anywhere;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) > div:first-child {
+    padding-block: 20px 28px; gap: 22px;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) h1 {
+    font-size: clamp(1.55rem, 7vw, 2rem); line-height: 1.43; letter-spacing: .015em;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) .hero-intro > p {
+    font-size: 1rem; line-height: 1.85;
+  }
+  main > section.relative.isolate.overflow-hidden:has(nav[aria-label="主要ガイド"]) nav[aria-label="主要ガイド"] a {
+    min-height: 88px; font-size: .9rem; line-height: 1.45; gap: 4px;
+    padding: 10px 6px; text-align: center; text-wrap: balance;
+  }
+  main:has(> section nav[aria-label="主要ガイド"]) > :is(#specialty,#concern-gateway,#services,#director-message,#representative-nurse,#recruit),
+  main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]),
+  main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/daily"]),
+  main > #latest-columns {
+    padding-block: 36px;
+  }
+  main:has(> section nav[aria-label="主要ガイド"]) > section h2 {
+    text-wrap: balance; line-height: 1.5;
+  }
+  #concern-gateway > div > div:first-child { padding-inline: 0; }
+  main:has(> section nav[aria-label="主要ガイド"]) #concern-gateway li:nth-child(n) > a {
+    min-height: 164px; padding: 12px 8px; gap: 5px;
+  }
+  #concern-gateway li > a > img { width: 70px; height: 70px; }
+  #concern-gateway li > a > div { width: 100%; justify-content: space-between; }
+  #concern-gateway li > a > div > div:first-child {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 2.8em; font-size: .95rem; line-height: 1.4; text-wrap: balance;
+  }
+  #concern-gateway li > a > div > div:last-child { font-size: .78rem; white-space: nowrap; }
+  #concern-gateway > div > div:last-child > a { min-height: 48px; }
+  main:has(> section nav[aria-label="主要ガイド"]) #services .grid > div:nth-child(n) article {
+    grid-template-columns: 46px minmax(0,1fr); gap: 6px 10px;
+    padding: 18px 0;
+  }
+  #services .grid article h3 { font-size: 1.06rem; line-height: 1.55; text-wrap: pretty; }
+  #services .grid article p { font-size: 1rem; line-height: 1.8; }
+  main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) a {
+    padding-inline: 10px; gap: 8px;
+  }
+  main:has(> section nav[aria-label="主要ガイド"]) > section:has(a[href="/age-support#preschool"]) a p { text-wrap: balance; }
+  #latest-columns [aria-label="新着コラム"] {
+    display: grid; grid-template-columns: minmax(0,1fr);
+    margin-inline: 0; padding-inline: 0; overflow: visible; gap: 16px;
+  }
+  #latest-columns [aria-label="新着コラム"] > li { width: 100%; max-width: none; min-width: 0; }
+  #latest-columns [aria-label="新着コラム"] h3 { font-size: 1.05rem; line-height: 1.65; text-wrap: pretty; }
+  .blog-article { font-size: 1rem; line-height: 1.9; }
+  body > #contact { padding-bottom: max(90px, calc(80px + env(safe-area-inset-bottom))); }
+  [aria-label="クイック相談"] > a { min-height: 48px; padding: 7px 12px; gap: 6px; font-size: .8rem; }
+  [aria-label="クイック相談"] > a > span:first-child { width: 28px; height: 28px; font-size: .65rem; }
+}
+@media (max-width: 359px) {
+  main:has(> section nav[aria-label="主要ガイド"]) #concern-gateway li:nth-child(n) > a { padding-inline: 6px; }
+  #concern-gateway li > a > div > div:first-child { font-size: .9rem; }
+  #concern-gateway li > a > div > div:last-child { font-size: .72rem; }
+}
