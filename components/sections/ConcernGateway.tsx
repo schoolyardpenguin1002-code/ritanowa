@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, HeartHandshake } from "lucide-react";
 
 import { RevealSection } from "@/components/motion/RevealSection";
 
@@ -54,6 +54,15 @@ export function ConcernGateway() {
           <Link href="/blog/consult-before-diagnosis" className="inline-flex min-h-12 items-center justify-center rounded-full border border-border/80 bg-card px-6 py-3 text-base font-semibold text-foreground transition-colors hover:bg-secondary">診断前のご相談について</Link>
           <Link href="/guide" className="inline-flex min-h-12 items-center justify-center rounded-full border border-border/80 bg-card px-6 py-3 text-base font-semibold text-foreground transition-colors hover:bg-secondary">ご相談のヒント（一覧）</Link>
           <Link href="/faq" className="text-center text-base font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">よくある質問へ</Link>
+        </div>
+        <div className="mx-auto mt-7 flex w-full max-w-3xl flex-col items-center justify-between gap-4 rounded-[24px] border border-[#e7ccbe] bg-[#fffaf5] px-5 py-5 text-center sm:flex-row sm:px-7 sm:text-left">
+          <div className="min-w-0">
+            <p className="flex items-center justify-center gap-2 font-bold text-[#684b40] sm:justify-start"><HeartHandshake className="size-5 shrink-0 text-[#a76b66]" aria-hidden /> ひとりで抱え込まなくて大丈夫。</p>
+            <p className="mt-1 text-sm leading-relaxed text-[#68554b]">まずは今のお悩みを聞かせてください。</p>
+          </div>
+          <Link href="/contact" className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#a43e5a] px-5 py-3 text-base font-bold text-white hover:bg-[#91344e] focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-auto">
+            無料で相談する <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </div>
       </div>
     </RevealSection>

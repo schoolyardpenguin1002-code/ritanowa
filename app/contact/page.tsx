@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail } from "lucide-react";
+import { Mail, MessageCircle, Phone, ArrowDown } from "lucide-react";
 
 import { ContactGoogleForm } from "@/components/contact/ContactGoogleForm";
 import { ContactLinePrimary } from "@/components/contact/ContactLinePrimary";
@@ -20,9 +20,20 @@ export default function ContactPage() {
     <SiteLayout>
       <SubpageHeader
         title="お問い合わせ"
-        description="LINEからのお問い合わせが便利です。なんでもお気軽にどうぞ。くわしい内容は下記フォーム、お急ぎの場合はお電話ください。"
+        description="ご利用を迷っている段階でも大丈夫です。お気軽にご相談ください。"
       />
       <RevealSection className="mx-auto max-w-4xl px-4 py-10 md:px-8 md:py-14">
+        <nav aria-label="お問い合わせ方法を選ぶ" className="mb-7 grid w-full min-w-0 gap-3 sm:grid-cols-3">
+          <a href="#line-consult" className="flex min-h-[60px] items-center gap-3 rounded-2xl bg-[#e4efe1] px-4 py-3 text-[#315f43] hover:bg-[#d6e8d1] sm:flex-col sm:justify-center sm:text-center">
+            <MessageCircle className="size-6 shrink-0" aria-hidden /><span className="min-w-0 flex-1 font-bold sm:flex-none">LINEで相談</span><ArrowDown className="size-4 shrink-0" aria-hidden />
+          </a>
+          <a href="#inquiry-form" className="flex min-h-[60px] items-center gap-3 rounded-2xl bg-[#fbece6] px-4 py-3 text-[#91434d] hover:bg-[#f8dfd7] sm:flex-col sm:justify-center sm:text-center">
+            <Mail className="size-6 shrink-0" aria-hidden /><span className="min-w-0 flex-1 font-bold sm:flex-none">フォームで相談</span><ArrowDown className="size-4 shrink-0" aria-hidden />
+          </a>
+          <a href="#phone-consult" className="flex min-h-[60px] items-center gap-3 rounded-2xl bg-[#e6eff5] px-4 py-3 text-[#40647b] hover:bg-[#dae8f1] sm:flex-col sm:justify-center sm:text-center">
+            <Phone className="size-6 shrink-0" aria-hidden /><span className="min-w-0 flex-1 font-bold sm:flex-none">電話で相談</span><ArrowDown className="size-4 shrink-0" aria-hidden />
+          </a>
+        </nav>
         <ContactLinePrimary />
 
         <ContactGoogleForm />

@@ -7,7 +7,7 @@ export function ContactGoogleForm() {
   return (
     <section
       id="inquiry-form"
-      className="scroll-mt-44 mt-8 rounded-3xl border border-border/60 bg-card p-4 sm:p-7"
+      className="scroll-mt-4 md:scroll-mt-44 mt-8 rounded-3xl border border-border/60 bg-card p-4 sm:p-7"
       aria-labelledby="inquiry-form-heading"
     >
       <h2
@@ -26,9 +26,9 @@ export function ContactGoogleForm() {
           href={siteConfig.googleContactFormUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#f4e6d8] px-4 py-2 text-base font-semibold text-[#795c42] hover:underline sm:text-lg"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#a43e5a] px-4 py-3 text-center text-base font-bold text-white hover:bg-[#91344e] sm:w-auto sm:px-6 sm:text-lg"
         >
-          フォームを新しいタブで開く
+          フォームを開いて相談する
           <ExternalLink className="size-4" aria-hidden />
         </Link>
       </p>

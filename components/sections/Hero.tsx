@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, MessageCircle } from "lucide-react";
 
 import { RevealSection } from "@/components/motion/RevealSection";
 import { buttonVariants } from "@/lib/button-variants";
@@ -48,8 +49,12 @@ export function Hero() {
               "flex min-h-[3.25rem] w-full items-center justify-center rounded-3xl px-6 py-5 text-base shadow-md sm:w-auto sm:px-8 sm:py-6 sm:text-lg"
             )}
           >
-            ご家族の相談（無料）
+            無料相談・お問い合わせ <ArrowRight className="size-5 shrink-0" aria-hidden />
           </Link>
+          <Link href={siteConfig.lineUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-3xl border border-[#b2ceae] bg-[#e7f3e4] px-6 py-3 text-base font-bold text-[#285e42] hover:bg-[#d9ecd5] focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-auto sm:px-8 sm:text-lg">
+            <MessageCircle className="size-5 shrink-0" aria-hidden /> 公式LINEで相談
+          </Link>
+          <p className="w-full text-sm leading-relaxed text-muted-foreground">ご利用を迷っている段階でも、お気軽にご相談ください。</p>
         </div>
 
         <div className="hero-intro">

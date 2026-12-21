@@ -11,13 +11,13 @@ const lineReady =
 export function ContactLinePrimary() {
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-[#cbd6c3] bg-[#e8efe4] p-5 dark:bg-card sm:p-8">
+      <div id="line-consult" className="scroll-mt-4 md:scroll-mt-44 rounded-3xl border border-[#cbd6c3] bg-[#e8efe4] p-5 dark:bg-card sm:p-8">
         <p className="text-sm font-semibold tracking-wide text-[#52694f] dark:text-foreground">
-          いちばんおすすめ
+          LINEでのご相談
         </p>
         <p className="mt-3 text-pretty text-lg leading-relaxed text-foreground sm:text-xl">
           <strong className="font-bold">LINEからのお問い合わせが便利です。</strong>
-          なんでもお気軽にお問い合わせください。お急ぎの場合はお電話ください。
+          相談だけでも大歓迎です。お子さまやご家族のお困りごとをお聞かせください。
         </p>
 
         {lineReady ? (
@@ -47,12 +47,18 @@ export function ContactLinePrimary() {
         )}
       </div>
 
-      <div className="rounded-3xl border border-border/60 bg-card p-5 sm:p-8">
+      <div id="phone-consult" className="scroll-mt-4 md:scroll-mt-44 rounded-3xl border border-border/60 bg-card p-5 sm:p-8">
         <p className="flex items-center gap-2 text-base font-semibold text-foreground sm:text-lg">
           <Phone className="size-5 shrink-0 text-[var(--ritanowa-terracotta)]" aria-hidden />
           お急ぎの方はお電話ください
         </p>
         <ul className="mt-4 space-y-2">
+          <li>
+            <a href={`tel:${siteConfig.phone}`} className="flex min-h-[64px] w-full flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#e6eff5] px-4 py-3 text-[#315b76] hover:bg-[#d8e9f2]">
+              <span className="min-w-0"><span className="block text-sm font-medium">携帯電話（優先）</span><span className="block text-xl font-bold">{siteConfig.phoneDisplay}</span></span>
+              <Phone className="size-5 shrink-0" aria-hidden />
+            </a>
+          </li>
           <li>
             <a
               href={`tel:${siteConfig.phoneLandline}`}
