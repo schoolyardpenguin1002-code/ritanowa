@@ -170,7 +170,6 @@ export function ColumnCard({ slug, frontmatter }: { slug: string; frontmatter: B
       <div className={photo ? "flex flex-1 flex-col gap-3 px-5 pb-5 pt-4" : "flex flex-1 flex-col gap-3 p-5 sm:p-6"}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="border-b-2 border-[#b5906a]/40 pb-1 text-xs font-bold text-[#624d3d]">{frontmatter.category}</span>
-          {frontmatter.date && <time dateTime={frontmatter.date} className="text-xs text-[#715c4d]">{frontmatter.date.replace(/-/g, ".")}</time>}
         </div>
         <h3 className="text-[1.05rem] font-bold leading-[1.6] text-[#442f20] sm:text-[1.15rem]">{frontmatter.title}</h3>
         {!photo && <p className="line-clamp-2 text-sm leading-relaxed text-[#6e594b]">{frontmatter.excerpt}</p>}
